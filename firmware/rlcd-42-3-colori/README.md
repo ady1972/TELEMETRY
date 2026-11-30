@@ -1,6 +1,7 @@
 # GOATS RT — RLCD 4.2 a tre colori
 
-Versione **V0.40.5 BOOT FAST + FONT TEST**, per ESP32-S3 con display
+## Versione **V0.40.5 BOOT FAST + FONT TEST**, per ESP32-S3 con display
+
 riflettivo ST7306 rosso/nero/bianco. Importata dall'archivio
 `GOATS_V0405_BOOT_FAST_FONT_TEST_2026_11_03.zip` fornito dall'utente.
 
@@ -35,6 +36,12 @@ Disponibile anche [V0.40.6 TEST26](GOATS_V0406_TEST26/README.md), sviluppata
 su richiesta dell'utente: GNSS passivo e logiche/menu della RLCD TEST26,
 con driver ST7306 tricolore, quattro pulsanti e microSD SDMMC.
 La V0.40.5 originale qui descritta rimane invariata.
+
+## Versione STEP 3B - SMOOTH
+
+Versione con telemetria testata e funzionante. DA correggere in merito al colore
+( passare da nero a rosso per i delta) e sfarfallio schermo ancora presente da 
+sistemare. TENERE COME BASE
 
 ## Apertura del progetto
 
