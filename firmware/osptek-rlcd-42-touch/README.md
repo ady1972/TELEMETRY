@@ -1,6 +1,57 @@
 # GOATS RT · Osptek RLCD 4,2″ touch
 
-Progetto ESPHome per il lap timer ESP32-S3 con pannello monocromatico riflettivo YDP420HT004-V3, 300 × 400 pixel, display ST7305 via SPI e touch FT3269 via I²C. Questa cartella ospiterà gli YAML e i sorgenti per versione. Stato iniziale: pianificazione, collaudo hardware da eseguire.
+Progetto ESPHome per ESP32-S3 e pannello monocromatico riflettivo
+**YDP420HT004-V3** con display ST7305 via SPI e touch FT3269 via I²C.
+La **V0.0.1** è la prima build da banco per il pannello in orizzontale (400 × 300).
+
+## V0.0.1 · Collaudo da banco
+
+- **Display.** All’avvio, bianco, nero e scacchiera. Verificare bordi, orientamento e uniformità.
+- **Touch.** Nella pagina BANCO, toccare al centro e sui quattro bersagli.
+  La croce deve seguire il dito e sparire al rilascio. Confrontare le coordinate
+  RAW/LCD e i due contatori. Tenere premuto e ripetere con un tocco breve.
+- **Racing.** Toccare **RACING** in alto a destra. Toccare **CAMBIA** in basso
+  per passare tra LAP TIME e DELTA, oppure **BANCO** per tornare al collaudo.
+  Le schermate usano la geometria dei riquadri e il font della tricolore
+  RC3.3 STEP3B SMOOTH, con tempi e delta simulati.
+- **GNSS.** Collegare il MG902 già configurato. In BANCO, attendere almeno due
+  secondi per osservare la frequenza NAV-PVT, attesa intorno a 25 Hz anche
+  prima del fix. Con fix, il valore velocità in Racing proviene dal ricevitore.
+- **microSD.** Con scheda FAT32 inserita, toccare **SD: NON PROVATA**.
+  Attendere **SD: FAT OK** oppure leggere il dettaglio dell’errore nel log USB.
+- **USB.** Collegarsi alla porta USB nativa dell’ESP32-S3 per caricamento e log.
+
+[Schema dei collegamenti e numerazione H1](COLLEGAMENTI.md).
+
+Con ESPHome 2026.11.1, dal checkout del repository, aprire
+`goats_osptek_42_touch_v001.yaml`. La build usa il font della tricolore
+STEP3B SMOOTH e il parser passivo MG902 della tricolore V0.40.6 TEST26
+dalle cartelle affiancate. Il profilo assume una ESP32-S3 con almeno 8 MB
+di flash. Adattare `board` e `flash_size` al modello ricevuto prima del flash.
+
+```sh
+cd firmware/osptek-rlcd-42-touch
+esphome compile goats_osptek_42_touch_v001.yaml
+esphome run goats_osptek_42_touch_v001.yaml --device /dev/ttyACM0
+```
+
+Scaricare il [binario factory V0.0.1](GOATS_OSPTEK_V001/download/GOATS_OSPTEK_V001.factory.bin)
+e caricarlo a `0x0` sulla ESP32-S3 da almeno 8 MB di flash.
+[Checksum SHA-256](GOATS_OSPTEK_V001/download/SHA256SUMS.txt).
+
+```sh
+python -m esptool --chip esp32s3 --port /dev/ttyACM0 write-flash 0x0 GOATS_OSPTEK_V001.factory.bin
+```
+
+Sostituire `/dev/ttyACM0` con la porta rilevata sul PC. Compilazione verificata
+con ESPHome 2026.11.1 ed ESP-IDF 5.5.6.
+Cronometraggio in pista,
+registrazione sessioni, comandi Manager e funzioni del menu fanno parte del
+porting successivo. Verifica al banco sull’hardware ricevuto da eseguire.
+
+Driver ST7305, packing e trasformazione touch adattati dalla demo ESP32-S3
+di Osptek, © OSPTEK, CC BY 4.0. La V0.0.1 usa ESPHome, SPI a 8 MHz
+e polling I²C. [Sorgente Osptek della revisione usata](https://github.com/osptek/display-rlcd-4.2inch-300x400/tree/b79ce55f16f542d92d843eb70df323da3fec2d87/examples/esp32s3-4.2-st7305-bringup) · [Licenza CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Riferimenti per Codex
 
