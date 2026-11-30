@@ -1,0 +1,16 @@
+# RACING DELTA TEST 01 — 30 novembre 2026
+
+- Base separata STEP3N stabile (`12ffa14`); nessun parametro LCD/contrasto,
+  frequenza di refresh o configurazione GNSS modificato.
+- DELTA predefinita e persistente durante le sessioni; LAP TIME conservata.
+- Verificati avvisi originali: DELTA post-giro 5 s/500 ms, NEW BEST LAP a
+  schermo intero 3 s/500 ms, ritorno DELTA senza sospendere GPS o timer.
+- AUTO sempre ON: primo passaggio valido, stop dopo 60 s senza movimento,
+  riarmo automatico per sessioni successive. Input BOOT/menu sospeso nel loop,
+  metodi conservati.
+- Nuovi file CSV essenziali per giri, senza punti GPS/traccia persistenti.
+  Data/ora, circuito, giro, tempo, S1/S2/S3, delta, best e vmax.
+- Esteso l'archivio append-only esistente, senza formattare o cambiare gli
+  slot OTA. Recupero dei file precedenti e gestione memoria piena/record interrotti.
+- Incluso downloader USB da PC con controllo lunghezza/CRC, senza joystick.
+- Prove software native e grafica verificata; collaudo in pista pendente.
