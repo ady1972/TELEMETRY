@@ -1,5 +1,19 @@
 # GOATS RT — RLCD 4.2 a tre colori
 
+## RC3.3 STEP3H — delta rossi e cronometro corrente
+
+[STEP3H](GOATS_DIAG3_RC33_STEP3H_RACING/README.md) sostituisce con il rosso
+il fondo nero dei delta negativi. Il tempo corrente resta visibile e avanza
+durante il lampeggio post-giro, usando il clock monotono UI già presente;
+tempi registrati, settori e GNSS restano invariati. Compilazione e test software
+passati, prova hardware da eseguire. Sfarfallio noto lasciato in sospeso.
+
+[YAML Racing FULL](goats_42_diag3_rc33_step3h_racing.yaml) ·
+[YAML Info GPS FULL](goats_42_diag3_rc33_step3h_diag.yaml) ·
+[ZIP ESPHome](GOATS_DIAG3_RC33_STEP3H_RACING/download/GOATS_DIAG3_RC33_STEP3H_RACING_ESPHOME.zip).
+La [STEP3B originale è pubblicata come base di riferimento](https://github.com/ady1972/TELEMETRY/releases/tag/rlcd-rc33-step3b-smooth-base),
+con note sul cambio colore richiesto e sullo sfarfallio ancora presente.
+
 ## RC3.3 STEP3G — calcoli del core riutilizzati senza approssimazioni
 
 [STEP3G](GOATS_DIAG3_RC33_STEP3G_CORELOAD/README.md) riusa i coseni degli
