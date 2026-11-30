@@ -5,6 +5,7 @@ for p in old.iterdir():
  if p.is_file() and p.name!='goats_spi_diag.cpp':assert (new/p.name).read_text()==p.read_text().replace('STEP3H','STEP3J'),p.name
 s=(new/'goats_spi_diag.cpp').read_text();o=(old/'goats_spi_diag.cpp').read_text()
 n=s.replace('STEP3J','STEP3H').replace('cmd_(0xB2); data_(0x13); // HFRA unchanged; LFRA=3: LPM 2 Hz.','cmd_(0xB2); data_(fast_display_?0x15:0x12);').replace('now-last_ui_>=500u','now-last_ui_>=(fast_display_?125u:100u)')
+n=n.replace('// LFRA=3 selects nominal LPM 2 Hz, verified with the static diagnostic.','// LFRA=5 -> LPM 8Hz; legacy LFRA=2 limited the panel to 1Hz.')
 assert n==o,'only frequency/cadence and version may change'
 def init(s):return s[s.index('void GoatsSpiDiag::controller_init_()'):s.index('#include "goats_font_bitmap.h"')]
 code='''#include <vector>

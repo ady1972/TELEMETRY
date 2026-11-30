@@ -37,7 +37,7 @@ void GoatsSpiDiag::controller_init_() {
   cmd_(0xC2); for (int i=0;i<4;i++) data_(0x26);
   cmd_(0xC4); for (int i=0;i<4;i++) data_(0x42);
   cmd_(0xC5); for (int i=0;i<4;i++) data_(0x32);
-  // LFRA=5 -> LPM 8Hz; legacy LFRA=2 limited the panel to 1Hz.
+  // LFRA=3 selects nominal LPM 2 Hz, verified with the static diagnostic.
   cmd_(0xB2); data_(0x13); // HFRA unchanged; LFRA=3: LPM 2 Hz.
   const uint8_t b3[] = {0xE5,0xF6,0x05,0x46,0x77,0x77,0x77,0x77,0x76,0x45};
   cmd_(0xB3); for (uint8_t v : b3) data_(v);
