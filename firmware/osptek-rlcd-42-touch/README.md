@@ -1,10 +1,15 @@
 # GOATS RT · Osptek RLCD 4,2″ touch
 
-Progetto ESPHome per ESP32-S3 e pannello monocromatico riflettivo
-**YDP420HT004-V3** con display ST7305 via SPI e touch FT3269 via I²C.
-La **V0.0.1** è la prima build da banco per il pannello in orizzontale (400 × 300).
+Il pannello Osptek 4,2″ touch ricevuto è riflettivo a tre colori
+**bianco, nero e rosso**. La variante tricolore touch documentata da Osptek è
+la **YDP420HT005-V3**, con ST7306 via SPI e FT3269 via I²C. Verificare la sigla
+sul flat del pannello ricevuto. [Scheda Osptek della variante tricolore](https://github.com/osptek/display-rlcd-4.2inch-300x400/tree/main/versions/YDP420HT005-V3).
 
-## V0.0.1 · Collaudo da banco
+> **Prima del flash.** La build V0.0.1 in questa cartella è per la variante
+> monocromatica YDP420HT004-V3 con ST7305. Per il pannello tricolore serve
+> una build dedicata con driver ST7306 e una prova dei tre colori.
+
+## V0.0.1 · Collaudo da banco della variante monocromatica
 
 - **Display.** All’avvio, bianco, nero e scacchiera. Verificare bordi, orientamento e uniformità.
 - **Touch.** Nella pagina BANCO, toccare al centro e sui quattro bersagli.
@@ -63,10 +68,10 @@ e polling I²C. [Sorgente Osptek della revisione usata](https://github.com/ospte
 ## Roadmap di allineamento
 
 - [ ] **Identificare l’hardware.** Annotare modello della scheda ESP32-S3, revisione adattatore e orientamento del flat. Risolvere la discrepanza 2,8/3,3 V verificando alimentazione e livelli logici sullo schema della revisione ricevuta. Documentare i GPIO disponibili per display, touch, GNSS, SD e USB.
-- [ ] **Collaudare il pannello al banco.** Partire dalla demo Osptek, registrando la revisione usata. Verificare nero, bianco, orientamento orizzontale 400 × 300, bordi e leggibilità. Controllare tocco e rilascio al centro e ai quattro angoli. Salvare pinout, configurazione e risultati.
+- [ ] **Collaudare il pannello al banco.** Partire dalla demo Osptek, registrando la revisione usata. Verificare nero, bianco, rosso, orientamento orizzontale 400 × 300, bordi e leggibilità. Controllare tocco e rilascio al centro e ai quattro angoli. Salvare pinout, configurazione e risultati.
 - [ ] **Preparare il target ESPHome.** Creare nella cartella progetto uno YAML di ingresso e una cartella GOATS dedicata alla versione con driver e risorse. Verificare compilazione, avvio dopo spegnimento e ripetibilità dei test display/touch.
 - [ ] **Portare il cronometraggio.** Identificare il commit RLCD ufficiale collaudato al momento del porting e annotarlo. Usare TEST26 come riferimento per traguardo e settori. Conservare MG902/M9N, UBX NAV-PVT a 25 Hz e 230400 baud. Confrontare sugli stessi punti GNSS circuito rilevato, attraversamenti, tempi giro, settori, delta e best lap.
-- [ ] **Allineare schermate e comandi.** Riprendere layout monocromatico, modalità DELTA/LAP TIME, sessione libera, menu e riepiloghi della versione ufficiale scelta. Usare il Guition come riferimento per navigazione touch e conferme. Verificare che un singolo tocco generi una sola azione e che gli aggiornamenti grafici consentano l’acquisizione a 25 Hz.
+- [ ] **Allineare schermate e comandi.** Adattare il layout alla variante tricolore, modalità DELTA/LAP TIME, sessione libera, menu e riepiloghi della versione ufficiale scelta. Usare il Guition come riferimento per navigazione touch e conferme. Verificare che un singolo tocco generi una sola azione e che gli aggiornamenti grafici consentano l’acquisizione a 25 Hz.
 - [ ] **Allineare sessioni e trasferimenti.** Verificare microSD, nomi file, data/ora, formato CSV e flusso USB con i Manager ufficiali. Provare salvataggio, riapertura dopo riavvio e importazione di una sessione. Confrontare numero di punti e intervalli temporali con il riferimento.
 - [ ] **Validare in pista.** Affiancare il prototipo a un RLCD ufficiale, confrontare giri e settori con il timing pista e verificare la registrazione durante uno stint. Annotare versioni, durata, scarti osservati, eventuali riavvii e punti mancanti. Preparare lo ZIP completo di YAML, sorgenti e dipendenze dopo il collaudo.
 

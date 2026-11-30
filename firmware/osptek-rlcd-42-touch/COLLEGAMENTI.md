@@ -1,7 +1,13 @@
 # Collegamenti per il collaudo Osptek 4,2″
 
 Pinout per **ESP32-S3 DevKitC-1** e connettore **H1 a 14 pin** dell’adattatore Osptek
-V1.0 «2.9 & 4.2 TP», con pannello monocromatico **YDP420HT004-V3**.
+V1.0 «2.9 & 4.2 TP». La tabella accompagna la build monocromatica
+**YDP420HT004-V3 / ST7305**. Per il pannello ricevuto a tre colori
+**bianco, nero e rosso**, il riferimento Osptek è **YDP420HT005-V3 / ST7306**.
+Osptek pubblica lo stesso schema H1 per entrambe le varianti. Verificare la
+sigla sul flat e la revisione dell’adattatore ricevuto prima di cablare.
+Per il tricolore serve una build ST7306 dedicata.
+[Documentazione Osptek del tricolore touch](https://github.com/osptek/display-rlcd-4.2inch-300x400/tree/main/versions/YDP420HT005-V3).
 Verificare le sigle del materiale ricevuto e individuare il pin 1 dalla serigrafia o dal
 disegno del connettore. I numeri H1 qui sotto appartengono all’header a 2,54 mm.
 A USB scollegata, inserire il flat nell’alloggiamento per il 4,2″ con i contatti
