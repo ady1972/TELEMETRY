@@ -1,13 +1,9 @@
 # Collegamenti per il collaudo Osptek 4,2″
 
 Pinout per **ESP32-S3 DevKitC-1** e connettore **H1 a 14 pin** dell’adattatore Osptek
-V1.0 «2.9 & 4.2 TP». La tabella accompagna la build monocromatica
-**YDP420HT004-V3 / ST7305**. Per il pannello ricevuto a tre colori
-**bianco, nero e rosso**, il riferimento Osptek è **YDP420HT005-V3 / ST7306**.
-Osptek pubblica lo stesso schema H1 per entrambe le varianti. Verificare la
-sigla sul flat e la revisione dell’adattatore ricevuto prima di cablare.
-Per il tricolore serve una build ST7306 dedicata.
-[Documentazione Osptek del tricolore touch](https://github.com/osptek/display-rlcd-4.2inch-300x400/tree/main/versions/YDP420HT005-V3).
+V1.0 «2.9 & 4.2 TP» con pannello **YDP420HT005-V3 / ST7306** a tre colori,
+**bianco, nero e rosso**. Il cablaggio corrisponde alla build GOATS V0.0.2.
+Osptek pubblica lo stesso schema H1 per le due varianti touch da 4,2″.
 Verificare le sigle del materiale ricevuto e individuare il pin 1 dalla serigrafia o dal
 disegno del connettore. I numeri H1 qui sotto appartengono all’header a 2,54 mm.
 A USB scollegata, inserire il flat nell’alloggiamento per il 4,2″ con i contatti
@@ -23,7 +19,7 @@ dal lato indicato dal connettore e chiudere il fermo.
 | 4 | TP_SDA | GPIO40 | Dati I²C touch |
 | 5 | TP_RESET | GPIO42 | Reset touch, attivo basso |
 | 6 | GND | GND | Massa |
-| 7 | **RS** | **GPIO9** | Comando/dati ST7305 del 4,2″ |
+| 7 | **RS** | **GPIO9** | Comando/dati ST7306 del 4,2″ |
 | 8 | VDD_3V3 | 3V3 | Alimentazione dell’adattatore |
 | 9 | TE | Libero | Sincronismo display |
 | 10 | D/C | Libero | Comando/dati sul connettore FPC del 2,9″ |
@@ -42,7 +38,7 @@ e livelli prima di accendere. Tenere i segnali a 3,3 V e il 5 V USB sul lato ESP
 ```text
  PC ── USB dati nativa ── ESP32-S3
                           ├─ 3V3 e massa ─────── H1/8 e H1/1,6
-                          ├─ SPI + RS/RESET ─── H1/7,11,12,13,14 ── ST7305
+                          ├─ SPI + RS/RESET ─── H1/7,11,12,13,14 ── ST7306
                           ├─ I²C + TP_RESET ─── H1/3,4,5 ────────── FT3269
                           ├─ UART RX GPIO1 ◄─── TX MG902            opzionale
                           └─ SDMMC a 1 bit ──── socket microSD      opzionale
@@ -68,4 +64,4 @@ I numeri microSD sono quelli **dei contatti della scheda**. Sul modulo seguire l
 sigle CLK/CMD/DAT0. Per il test usare una microSD FAT32. In questo collaudo le
 operazioni richieste sono montaggio e smontaggio, senza formattazione o scrittura di file.
 
-Fonte per H1 e flat. [Schema e datasheet Osptek YDP420HT004-V3](https://github.com/osptek/display-rlcd-4.2inch-300x400/tree/b79ce55f16f542d92d843eb70df323da3fec2d87/versions/YDP420HT004-V3)
+Fonte per H1 e flat. [Schema e datasheet Osptek YDP420HT005-V3](https://github.com/osptek/display-rlcd-4.2inch-300x400/tree/b79ce55f16f542d92d843eb70df323da3fec2d87/versions/YDP420HT005-V3)

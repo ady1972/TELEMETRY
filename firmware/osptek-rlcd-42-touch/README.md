@@ -5,13 +5,10 @@ Il pannello Osptek 4,2″ touch ricevuto è riflettivo a tre colori
 la **YDP420HT005-V3**, con ST7306 via SPI e FT3269 via I²C. Verificare la sigla
 sul flat del pannello ricevuto. [Scheda Osptek della variante tricolore](https://github.com/osptek/display-rlcd-4.2inch-300x400/tree/main/versions/YDP420HT005-V3).
 
-> **Prima del flash.** La build V0.0.1 in questa cartella è per la variante
-> monocromatica YDP420HT004-V3 con ST7305. Per il pannello tricolore serve
-> una build dedicata con driver ST7306 e una prova dei tre colori.
+## V0.0.2 · Collaudo da banco del pannello tricolore
 
-## V0.0.1 · Collaudo da banco della variante monocromatica
-
-- **Display.** All’avvio, bianco, nero e scacchiera. Verificare bordi, orientamento e uniformità.
+- **Display.** All’avvio, schermate intere bianca, nera e rossa, poi una
+  scacchiera a tre colori. Verificare bordi, orientamento e uniformità.
 - **Touch.** Nella pagina BANCO, toccare al centro e sui quattro bersagli.
   La croce deve seguire il dito e sparire al rilascio. Confrontare le coordinate
   RAW/LCD e i due contatori. Tenere premuto e ripetere con un tocco breve.
@@ -29,23 +26,23 @@ sul flat del pannello ricevuto. [Scheda Osptek della variante tricolore](https:/
 [Schema dei collegamenti e numerazione H1](COLLEGAMENTI.md).
 
 Con ESPHome 2026.11.1, dal checkout del repository, aprire
-`goats_osptek_42_touch_v001.yaml`. La build usa il font della tricolore
+`goats_osptek_42_touch_v002.yaml`. La build usa il font della tricolore
 STEP3B SMOOTH e il parser passivo MG902 della tricolore V0.40.6 TEST26
 dalle cartelle affiancate. Il profilo assume una ESP32-S3 con almeno 8 MB
 di flash. Adattare `board` e `flash_size` al modello ricevuto prima del flash.
 
 ```sh
 cd firmware/osptek-rlcd-42-touch
-esphome compile goats_osptek_42_touch_v001.yaml
-esphome run goats_osptek_42_touch_v001.yaml --device /dev/ttyACM0
+esphome compile goats_osptek_42_touch_v002.yaml
+esphome run goats_osptek_42_touch_v002.yaml --device /dev/ttyACM0
 ```
 
-Scaricare il [binario factory V0.0.1](GOATS_OSPTEK_V001/download/GOATS_OSPTEK_V001.factory.bin)
+Scaricare il [binario factory V0.0.2](GOATS_OSPTEK_V002/download/GOATS_OSPTEK_V002.factory.bin)
 e caricarlo a `0x0` sulla ESP32-S3 da almeno 8 MB di flash.
-[Checksum SHA-256](GOATS_OSPTEK_V001/download/SHA256SUMS.txt).
+[Checksum SHA-256](GOATS_OSPTEK_V002/download/SHA256SUMS.txt).
 
 ```sh
-python -m esptool --chip esp32s3 --port /dev/ttyACM0 write-flash 0x0 GOATS_OSPTEK_V001.factory.bin
+python -m esptool --chip esp32s3 --port /dev/ttyACM0 write-flash 0x0 GOATS_OSPTEK_V002.factory.bin
 ```
 
 Sostituire `/dev/ttyACM0` con la porta rilevata sul PC. Compilazione verificata
@@ -54,15 +51,16 @@ Cronometraggio in pista,
 registrazione sessioni, comandi Manager e funzioni del menu fanno parte del
 porting successivo. Verifica al banco sull’hardware ricevuto da eseguire.
 
-Driver ST7305, packing e trasformazione touch adattati dalla demo ESP32-S3
-di Osptek, © OSPTEK, CC BY 4.0. La V0.0.1 usa ESPHome, SPI a 8 MHz
-e polling I²C. [Sorgente Osptek della revisione usata](https://github.com/osptek/display-rlcd-4.2inch-300x400/tree/b79ce55f16f542d92d843eb70df323da3fec2d87/examples/esp32s3-4.2-st7305-bringup) · [Licenza CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+La V0.0.2 riusa il packing e la sequenza ST7306 della tricolore V0.40.6
+TEST26, con SPI a 4 MHz e refresh nominale LPM a 8 Hz come STEP3B SMOOTH.
+La trasformazione touch è adattata dalla demo ESP32-S3 Osptek, © OSPTEK,
+CC BY 4.0. [Sorgente Osptek](https://github.com/osptek/display-rlcd-4.2inch-300x400/tree/b79ce55f16f542d92d843eb70df323da3fec2d87/examples/esp32s3-4.2-st7305-bringup) · [Licenza CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Riferimenti per Codex
 
 - [Repository Osptek su Gitee](https://gitee.com/osptek/display-rlcd-4.2inch-300x400)
-- [Demo ESP32-S3 con ST7305 e FT3269](https://gitee.com/osptek/display-rlcd-4.2inch-300x400/tree/main/examples/esp32s3-4.2-st7305-bringup)
-- [Documentazione della variante touch e schema dell’adattatore](https://github.com/osptek/display-rlcd-4.2inch-300x400/tree/main/versions/YDP420HT004-V3)
+- [Demo SPI ESP32-S3 per ST7306](https://github.com/osptek/display-rlcd-4.2inch-300x400/tree/main/examples/esp32s3-st7306-spi-demo)
+- [Documentazione della variante touch e schema dell’adattatore](https://github.com/osptek/display-rlcd-4.2inch-300x400/tree/main/versions/YDP420HT005-V3)
 - [Firmware RLCD GOATS](../rlcd-42/README.md), [firmware Guition](../guition-43/README.md), [roadmap ufficiale](../../ROADMAP.md) e [istruzioni di sviluppo](../../AGENTS.md).
 
 ## Roadmap di allineamento

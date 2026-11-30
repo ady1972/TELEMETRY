@@ -19,7 +19,7 @@ CONFIG_SCHEMA = (
         }
     )
     .extend(cv.polling_component_schema("100ms"))
-    .extend(spi.spi_device_schema(cs_pin_required=True, default_data_rate=8000000))
+    .extend(spi.spi_device_schema(cs_pin_required=True, default_data_rate=4000000))
     .extend(i2c.i2c_device_schema(0x38))
 )
 

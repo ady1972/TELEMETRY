@@ -1,14 +1,15 @@
 #include "goats_osptek.h"
+#include "pixel_pack.h"
 #include "esphome/core/hal.h"
 #include "esphome/core/log.h"
 #include <algorithm>
+#include <cstring>
 
 namespace esphome::goats_osptek {
 
 static constexpr auto TAG = "goats_osptek";
 
-// ST7305 command sequence and packing adapted from the Osptek ESP32-S3 demo.
-// Osptek, CC BY 4.0. See the project README for the source revision.
+// ST7306 sequence and pixel packing follow the GOATS tricolor TEST26 driver.
 void OsptekPanel::command_(uint8_t value, std::initializer_list<uint8_t> params) {
   dc_->digital_write(false);
   this->enable();
@@ -23,35 +24,30 @@ void OsptekPanel::command_(uint8_t value, std::initializer_list<uint8_t> params)
 }
 
 void OsptekPanel::init_lcd_() {
-  this->command_(0xD6, {0x13, 0x02});
+  this->command_(0xD6, {0x17, 0x02});
   this->command_(0xD1, {0x01});
-  this->command_(0xC0, {0x12, 0x0A});
-  this->command_(0xC1, {0x73, 0x3E, 0x3C, 0x3C});
-  this->command_(0xC2, {0x00, 0x21, 0x23, 0x23});
-  this->command_(0xC4, {0x32, 0x5C, 0x5A, 0x5A});
-  this->command_(0xC5, {0x32, 0x35, 0x37, 0x37});
-  this->command_(0xD8, {0x80, 0xE9});
-  this->command_(0xB2, {0x12});
-  this->command_(0xB3, {0xE5, 0xF6, 0x17, 0x77, 0x77, 0x77, 0x77, 0x77, 0x77, 0x71});
-  this->command_(0xB4, {0x05, 0x46, 0x77, 0x77, 0x77, 0x77, 0x76, 0x45});
-  this->command_(0x62, {0x32, 0x03, 0x1F});
+  this->command_(0xC0, {0x08, 0x00});
+  this->command_(0xC1, {0x2C, 0x2C, 0x2C, 0x2C});
+  this->command_(0xC2, {0x26, 0x26, 0x26, 0x26});
+  this->command_(0xC4, {0x42, 0x42, 0x42, 0x42});
+  this->command_(0xC5, {0x32, 0x32, 0x32, 0x32});
+  this->command_(0xB2, {0x15});  // 8 Hz LPM, as in STEP3B SMOOTH.
+  this->command_(0xB3, {0xE5, 0xF6, 0x05, 0x46, 0x77, 0x77, 0x77, 0x77, 0x76, 0x45});
+  this->command_(0xB4, {0x05, 0x46, 0x77, 0x77, 0x77, 0x77, 0x77, 0x76, 0x45});
   this->command_(0xB7, {0x13});
   this->command_(0xB0, {0x64});
-  this->command_(0x11);
-  delay(120);
   this->command_(0xC9, {0x00});
-  this->command_(0x36, {0x48});
+  this->command_(0x11);
+  delay(400);
+  this->command_(0x36, {0x80});
   this->command_(0x3A, {0x11});
   this->command_(0xB9, {0x20});
-  this->command_(0xB8, {0x29});
-  this->command_(0x2A, {0x12, 0x2A});
-  this->command_(0x2B, {0x00, 0xC7});
-  this->command_(0x35, {0x00});
+  this->command_(0xB8, {0x09});
   this->command_(0xD0, {0xFF});
-  this->command_(0x38);
+  this->command_(0x72, {0x13});
+  this->command_(0x39);
   this->command_(0x29);
-  this->command_(0x20);
-  this->command_(0xBB, {0x4F});
+  delay(200);
 }
 
 void OsptekPanel::setup() {
@@ -67,8 +63,8 @@ void OsptekPanel::setup() {
   reset_->digital_write(false);
   delay(20);
   touch_reset_->digital_write(true);
+  delay(180);
   reset_->digital_write(true);
-  delay(10);
   this->init_lcd_();
 
   this->set_timeout(300, [this] {
@@ -115,31 +111,42 @@ void OsptekPanel::read_touch_() {
 }
 
 void OsptekPanel::draw_absolute_pixel_internal(int x, int y, Color color) {
-  if (x < 0 || x >= WIDTH || y < 0 || y >= HEIGHT)
-    return;
-
-  const int inverted_y = HEIGHT - 1 - y;
-  const int index = (x / 2) * (HEIGHT / 4) + inverted_y / 4;
-  const uint8_t mask = 0x80 >> (2 * (inverted_y % 4) + x % 2);
-  if (color.is_on())
-    pixels_[index] |= mask;
-  else
-    pixels_[index] &= ~mask;
+  const bool red = color.r > color.g && color.r > color.b;
+  goats_st7306::pack_pixel(pixels_.data(), x, y, red ? 2 : (color.is_on() ? 1 : 0));
 }
 
 void OsptekPanel::update() {
   this->do_update_();
-  if (!first_frame_ && pixels_ == sent_)
-    return;
 
-  this->command_(0x2A, {0x12, 0x2A});
-  this->command_(0x2B, {0x00, 0xC7});
-  this->command_(0x2C);
-  dc_->digital_write(true);
-  this->enable();
-  this->write_array(pixels_);
-  this->disable();
-  sent_ = pixels_;
+  // The controller addresses groups of 6 × 2 physical pixels.
+  constexpr int columns = HEIGHT / 6;
+  constexpr int bytes_per_group = 3;
+  constexpr int bytes_per_row = columns * bytes_per_group;
+  for (int row = 0; row < WIDTH / 2; ++row) {
+    const int row_start = row * bytes_per_row;
+    int left = columns;
+    int right = -1;
+    for (int column = 0; column < columns; ++column) {
+      const int offset = row_start + column * bytes_per_group;
+      if (first_frame_ || std::memcmp(&pixels_[offset], &sent_[offset], bytes_per_group) != 0) {
+        left = std::min(left, column);
+        right = column;
+      }
+    }
+    if (right < left)
+      continue;
+
+    this->command_(0x2A, {uint8_t(0x05 + left), uint8_t(0x05 + right)});
+    this->command_(0x2B, {uint8_t(row), uint8_t(row)});
+    this->command_(0x2C);
+    const int offset = row_start + left * bytes_per_group;
+    const int length = (right - left + 1) * bytes_per_group;
+    dc_->digital_write(true);
+    this->enable();
+    this->write_array(&pixels_[offset], length);
+    this->disable();
+    std::memcpy(&sent_[offset], &pixels_[offset], length);
+  }
   first_frame_ = false;
 }
 

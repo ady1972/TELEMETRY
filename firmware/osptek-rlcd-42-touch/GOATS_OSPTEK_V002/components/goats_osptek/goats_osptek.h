@@ -10,7 +10,7 @@ namespace esphome::goats_osptek {
 
 class OsptekPanel : public display::DisplayBuffer,
                     public spi::SPIDevice<spi::BIT_ORDER_MSB_FIRST, spi::CLOCK_POLARITY_LOW,
-                                          spi::CLOCK_PHASE_LEADING, spi::DATA_RATE_8MHZ>,
+                                          spi::CLOCK_PHASE_LEADING, spi::DATA_RATE_4MHZ>,
                     public i2c::I2CDevice {
  public:
   static constexpr int WIDTH = 400;
@@ -31,7 +31,7 @@ class OsptekPanel : public display::DisplayBuffer,
   void set_touch_reset_pin(GPIOPin *pin) { touch_reset_ = pin; }
   void setup() override;
   void update() override;
-  display::DisplayType get_display_type() override { return display::DISPLAY_TYPE_BINARY; }
+  display::DisplayType get_display_type() override { return display::DISPLAY_TYPE_COLOR; }
   Touch &touch() { return touch_; }
 
  protected:
@@ -43,8 +43,8 @@ class OsptekPanel : public display::DisplayBuffer,
   void read_touch_();
 
   GPIOPin *dc_{}, *reset_{}, *touch_reset_{};
-  std::array<uint8_t, WIDTH * HEIGHT / 8> pixels_{};
-  std::array<uint8_t, WIDTH * HEIGHT / 8> sent_{};
+  std::array<uint8_t, WIDTH * HEIGHT / 4> pixels_{};
+  std::array<uint8_t, WIDTH * HEIGHT / 4> sent_{};
   bool first_frame_{true};
   Touch touch_;
 };
