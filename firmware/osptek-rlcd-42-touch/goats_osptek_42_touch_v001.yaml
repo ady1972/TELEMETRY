@@ -1,0 +1,156 @@
+esphome:
+  name: goats-osptek-42-touch
+  friendly_name: GOATS Osptek 4.2 Touch V0.0.1
+  project:
+    name: goats_rt.osptek_42_touch
+    version: "0.0.1"
+  includes:
+    - ../rlcd-42-3-colori/GOATS_V0406_TEST26/m9n_passive.h
+    - GOATS_OSPTEK_V001/banco.h
+  on_loop:
+    then:
+      - lambda: goats_diag::poll(id(gps_uart));
+
+esp32:
+  board: esp32-s3-devkitc-1
+  flash_size: 8MB
+  framework:
+    type: esp-idf
+    advanced:
+      include_builtin_idf_components: [fatfs]
+
+logger:
+  level: INFO
+  hardware_uart: USB_SERIAL_JTAG
+
+external_components:
+  - source:
+      type: local
+      path: GOATS_OSPTEK_V001/components
+    components: [goats_osptek]
+
+spi:
+  clk_pin: GPIO12
+  mosi_pin: GPIO11
+
+i2c:
+  sda: GPIO40
+  scl: GPIO41
+  frequency: 100kHz
+  scan: false
+
+uart:
+  id: gps_uart
+  rx_pin: GPIO1
+  baud_rate: 230400
+  rx_buffer_size: 8192
+
+font:
+  - file: ../rlcd-42-3-colori/GOATS_DIAG3_RC33_STEP3B_SMOOTH/fonts/RobotoCondensed-Bold.ttf
+    id: label_font
+    size: 20
+    bpp: 1
+  - file: ../rlcd-42-3-colori/GOATS_DIAG3_RC33_STEP3B_SMOOTH/fonts/RobotoCondensed-Bold.ttf
+    id: time_font
+    size: 64
+    bpp: 1
+
+display:
+  - platform: goats_osptek
+    id: panel
+    cs_pin: GPIO10
+    dc_pin: GPIO9
+    reset_pin: GPIO8
+    touch_reset_pin: GPIO42
+    lambda: |-
+      using display::COLOR_OFF;
+      using display::COLOR_ON;
+      using display::TextAlign;
+      static const uint32_t start = millis();
+      static uint8_t page = 0;  // 0: banco, 1: LAP TIME, 2: DELTA
+      auto &touch = id(panel).touch();
+      const uint32_t now = millis();
+      const uint32_t elapsed = now - start;
+      const bool tap = touch.tap;
+      touch.tap = false;
+
+      if (elapsed < 900) {
+        it.fill(COLOR_OFF);
+        return;
+      }
+      if (elapsed < 1800) {
+        it.fill(COLOR_ON);
+        return;
+      }
+      if (elapsed < 2700) {
+        for (int y = 0; y < 300; y += 20)
+          for (int x = 0; x < 400; x += 20)
+            if ((x / 20 + y / 20) % 2)
+              it.filled_rectangle(x, y, 20, 20, COLOR_ON);
+        return;
+      }
+
+      if (tap) {
+        if (page == 0 && touch.tap_y < 44 && touch.tap_x >= 286) {
+          page = 1;
+        } else if (page != 0 && touch.tap_y >= 267 && touch.tap_x >= 300) {
+          page = 0;
+        } else if (page != 0 && touch.tap_y >= 267 && touch.tap_x >= 185) {
+          page = page == 1 ? 2 : 1;
+        } else if (page == 0 && touch.tap_y >= 252 && touch.tap_x >= 96 && touch.tap_x < 304) {
+          osptek_banco::check_sd();
+        }
+      }
+
+      const auto &gps = goats_diag::data();
+      const bool pvt = gps.last_pvt != 0 && now - gps.last_pvt < 2000;
+      if (page != 0) {
+        it.fill(COLOR_ON);
+        it.rectangle(1, 1, 398, 128, COLOR_OFF);
+        it.rectangle(1, 133, 185, 64, COLOR_OFF);
+        it.rectangle(1, 200, 185, 64, COLOR_OFF);
+        it.rectangle(189, 133, 210, 131, COLOR_OFF);
+        it.print(9, 4, id(label_font), COLOR_OFF, page == 1 ? "LAP TIME" : "DELTA");
+        it.print(200, 69, id(time_font), COLOR_OFF, TextAlign::CENTER,
+                 page == 1 ? "0:42.318" : "+0.245");
+        it.print(10, 137, id(label_font), COLOR_OFF, page == 1 ? "DELTA" : "LAP TIME");
+        it.print(94, 176, id(label_font), COLOR_OFF, TextAlign::CENTER,
+                 page == 1 ? "+0.245" : "0:42.318");
+        it.print(10, 204, id(label_font), COLOR_OFF, "BEST LAP");
+        it.print(94, 243, id(label_font), COLOR_OFF, TextAlign::CENTER, "0:42.073");
+        it.print(197, 138, id(label_font), COLOR_OFF, "VELOCITA'");
+        if (pvt && gps.fix_type >= 2) {
+          it.printf(294, 201, id(time_font), COLOR_OFF, TextAlign::CENTER, "%.0f", gps.speed_kmh);
+        } else {
+          it.print(294, 201, id(time_font), COLOR_OFF, TextAlign::CENTER, "--");
+        }
+        it.print(389, 258, id(label_font), COLOR_OFF, TextAlign::BOTTOM_RIGHT, "km/h");
+        it.printf(7, 273, id(label_font), COLOR_OFF, "GPS %s", pvt ? "PVT" : "--");
+        it.print(196, 273, id(label_font), COLOR_OFF, "CAMBIA");
+        it.print(389, 4, id(label_font), COLOR_OFF, TextAlign::TOP_RIGHT, "SIMULAZIONE");
+        it.print(390, 273, id(label_font), COLOR_OFF, TextAlign::TOP_RIGHT, "BANCO");
+        return;
+      }
+
+      it.rectangle(0, 0, 400, 300, COLOR_ON);
+      it.print(10, 9, id(label_font), COLOR_ON, "GOATS OSPTEK V0.0.1");
+      it.rectangle(286, 1, 113, 43, COLOR_ON);
+      it.print(342, 22, id(label_font), COLOR_ON, TextAlign::CENTER, "RACING");
+      for (int x : {23, 377})
+        for (int y : {65, 276})
+          it.circle(x, y, 14, COLOR_ON);
+      it.circle(200, 150, 14, COLOR_ON);
+      it.printf(200, 92, id(label_font), COLOR_ON, TextAlign::CENTER, "FT3269 %s  %s",
+                touch.online ? "ONLINE" : "OFFLINE", touch.down ? "PREMUTO" : "RILASCIATO");
+      it.printf(200, 120, id(label_font), COLOR_ON, TextAlign::CENTER, "RAW %u,%u  LCD %d,%d",
+                touch.raw_x, touch.raw_y, touch.x, touch.y);
+      it.printf(200, 180, id(label_font), COLOR_ON, TextAlign::CENTER, "TOCCHI %lu  RILASCI %lu",
+                (unsigned long) touch.presses, (unsigned long) touch.releases);
+      it.printf(200, 215, id(label_font), COLOR_ON, TextAlign::CENTER, "NAV-PVT %.1f Hz  FIX %u",
+                pvt ? gps.pvt_hz : 0.0f, pvt ? gps.fix_type : 0);
+      it.rectangle(96, 252, 208, 47, COLOR_ON);
+      it.print(200, 275, id(label_font), COLOR_ON, TextAlign::CENTER, osptek_banco::sd_status);
+      if (touch.online && touch.down) {
+        it.line(touch.x - 9, touch.y, touch.x + 9, touch.y, COLOR_ON);
+        it.line(touch.x, touch.y - 9, touch.x, touch.y + 9, COLOR_ON);
+      }
