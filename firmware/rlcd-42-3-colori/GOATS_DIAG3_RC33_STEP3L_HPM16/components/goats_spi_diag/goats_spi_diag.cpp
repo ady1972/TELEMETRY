@@ -46,7 +46,7 @@ void GoatsSpiDiag::controller_init_() {
   cmd_(0xB0); data_(0x64);
   cmd_(0xC9); data_(0x00);
   cmd_(0x11); delay(400);
-  // ST7306 sections 8.2.3/8.2.23: HFRA=1 + OSC 0x80,E9 -> HPM 16Hz.
+  // ST7306 sections 8.2.3/8.2.23: HFRA=0 + OSC A6,E9 -> HPM 16Hz.
   // Program once after sleep-out; never toggle power modes during RAMWR.
   if(lcd_high_power_){cmd_(0xD8);data_(0xA6);data_(0xE9);}
   cmd_(0x36); data_(0x80);
