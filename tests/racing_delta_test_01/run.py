@@ -34,4 +34,3 @@ with tempfile.TemporaryDirectory(prefix='racing-delta-') as tmp:
   print('PASS: shipped PC USB downloader lists/downloads actual essential CSV with size/CRC validation')
  finally:
   proc.stdin.close();proc.wait(timeout=10);assert proc.returncode==0
-
