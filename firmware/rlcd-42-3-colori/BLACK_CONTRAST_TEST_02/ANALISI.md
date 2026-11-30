@@ -79,3 +79,20 @@ La Racing con DELTA predefinito resta sospesa fino alla validazione visiva.
 Riscontro 01: nero spento, 00 piu chiaro di 11, Osptek piu nero alle stesse condizioni.
 Unico registro modificato: 3Ah, 01 -> 11 (DTFORM originale Osptek).
 Non implica automaticamente aumento di contrasto. Esito hardware pendente.
+
+## Esito hardware e nuovo riferimento STEP3B
+Test 02 negativo: nero ancora sbiadito, caratteri nuovamente disallineati.
+Scartare DTFORM 11, ripristinare 01. L'utente riferisce nero più vivo nella
+STEP3B: riferimento disponibile nel repository, senza richiedere altro firmware.
+Confronto con STEP3N:
+- C0: STEP3B 08 00; stabile 12 0A.
+- C1: STEP3B 2C x4; stabile 73 3E 3C 3C.
+- C2: STEP3B 26 x4; stabile 00 21 23 23.
+- C4: STEP3B 42 x4; stabile 32 5C 5A 5A.
+- C5: STEP3B 32 x4; stabile 32 35 37 37.
+- B8: STEP3B 09; stabile 29.
+- STEP3B LPM 8 Hz, stabile Osptek HPM 32 Hz: frequenze e temporizzazioni diverse.
+Le tensioni STEP3B non sono tutte più alte: non è giustificato aumentare
+semplicemente C1. Il prossimo gruppo da isolare può essere Panel Setting B8
+29 -> 09, mantenendo tensioni e HPM32 stabili, senza reintrodurre DTFORM11.
+Questo resta un esperimento da preparare/validare, non una causa dimostrata.
