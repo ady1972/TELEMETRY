@@ -50,6 +50,8 @@ int main(){
   unsigned offset=(k*19391)%30000;s.framebuffer_[offset]^=255;
   s.spi_.bytes=0;s.flush_row_=0;s.flush_tile_=0;finish();assert(s.spi_.bytes==3);
  }
+ s.framebuffer_[80*150]^=255;s.framebuffer_[80*150+147]^=255;
+ s.spi_.bytes=0;s.flush_row_=0;s.flush_tile_=0;finish();assert(s.spi_.bytes==6);
  memset(s.framebuffer_,0x55,30000);s.flush_row_=0;s.flush_tile_=0;finish();
  s.sent_valid_=false;s.flush_row_=0;s.flush_tile_=0;s.spi_.bytes=0;finish();assert(s.spi_.bytes==30000);
  puts("PASS: actual racing_flush_ RAMWR addressing and payload reconstruct panel; unchanged frame, single tile, full popup and recovery");
