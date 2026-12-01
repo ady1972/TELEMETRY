@@ -14,3 +14,9 @@
   slot OTA. Recupero dei file precedenti e gestione memoria piena/record interrotti.
 - Incluso downloader USB da PC con controllo lunghezza/CRC, senza joystick.
 - Prove software native e grafica verificata; collaudo in pista pendente.
+
+## Stato del 1 dicembre 2026
+
+Designata dall’utente come base funzionante con profilo Osptek stabile e
+basso contrasto noto. Aggiunto STATO.md con integrazioni e collaudi ancora
+pendenti. Nessuna modifica a sorgenti firmware, binari o ZIP originale.

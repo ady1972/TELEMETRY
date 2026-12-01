@@ -1,5 +1,9 @@
 # RACING DELTA TEST 01
 
+**Base funzionante di riferimento con profilo Osptek stabile e basso contrasto noto**,
+su indicazione dell’utente del 1 dicembre 2026.
+Funzioni presenti, integrazioni mancanti e collaudi pendenti in [STATO.md](STATO.md).
+
 Variante separata della STEP3N stabile, conservata inalterata. I test di
 contrasto sono sospesi: non vengono recuperati B8/DTFORM dei test negativi.
 Inizializzazione Osptek HPM32, tensioni, SPI 4 MHz, invio Racing ogni 125 ms

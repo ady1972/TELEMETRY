@@ -1,8 +1,9 @@
 # GOATS RT — RLCD 4.2 a tre colori
 
-## RACING DELTA TEST 01 — test pista senza pulsanti e senza SD
+## RACING DELTA TEST 01 — base funzionante, basso contrasto noto
 
-[Nuova variante](RACING_DELTA_TEST_01/README.md) basata sulla STEP3N stabile:
+[Base funzionante di riferimento](RACING_DELTA_TEST_01/README.md), designata dall’utente il 1 dicembre 2026. Profilo Osptek stabile, basso contrasto noto.
+[Stato e integrazioni pendenti](RACING_DELTA_TEST_01/STATO.md). Basata sulla STEP3N:
 DELTA predefinita, avvisi originali post-giro/BEST LAP, AUTO SESSION con
 timeout 60 s e riarmo. Nessuna modifica a profilo LCD, contrasto, refresh o GNSS.
 Nuovi CSV riepilogativi dei soli giri, archivio flash esistente da 2 MiB
