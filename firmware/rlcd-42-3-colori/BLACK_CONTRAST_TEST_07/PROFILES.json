@@ -1,0 +1,10 @@
+{
+  "step3b": {
+    "source_folder": "GOATS_DIAG3_RC33_STEP3B_SMOOTH",
+    "init_source_sha256": "4368b36ba06d1d5c61a1724699ea8cba8f4d3affd751d72e734d471da14e2aae"
+  },
+  "osptek": {
+    "source_folder": "GOATS_DIAG3_RC33_STEP3N_RACING",
+    "init_source_sha256": "f9bedc3ccf3fe9d818160e9b1556adc1027285159ff61deb05ce4d962e6ca881"
+  }
+}
