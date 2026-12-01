@@ -8,3 +8,6 @@
 
 Il test sospende la presentazione, non l'acquisizione. Osservare A e B sul
 pannello dopo il fix. Nessuna eliminazione dello sfarfallio dichiarata.
+
+Compilazione ESPHome 2026.7.3 superata. Sorgenti C++ compilati confrontati
+byte per byte con quelli consegnati. ZIP con CRC/SHA256 e YAML estratto verificati.
