@@ -1,3 +1,6 @@
+> **DA NON UTILIZZARE:** test hardware negativo, indirizzamento MY errato.
+> Usare la nuova TEST04 PARTIAL MY per la prova successiva.
+
 # RACING DELTA TEST 03 PARTIAL
 
 Variante di prova contro lo sfarfallio della TEST02. Profilo Osptek HPM32,

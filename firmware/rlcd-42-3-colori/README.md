@@ -1,5 +1,13 @@
 # GOATS RT — RLCD 4.2 a tre colori
 
+## Correzione del test parziale: TEST04
+
+[RACING DELTA TEST 04 PARTIAL MY](RACING_DELTA_TEST_04_PARTIAL_MY/README.md)
+compensa l ordine decrescente MY=1 del pannello.
+[YAML ESPHome](goats_racing_delta_test_04_partial_my.yaml).
+TEST03 ha prodotto schermata disallineata ed e da scartare. TEST04 ancora
+in prova hardware; TEST01 e TEST02 conservate.
+
 ## Prova di refresh parziale
 
 [RACING DELTA TEST 03 PARTIAL](RACING_DELTA_TEST_03_PARTIAL/README.md) invia
