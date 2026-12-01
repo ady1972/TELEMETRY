@@ -1,5 +1,12 @@
 # GOATS RT — RLCD 4.2 a tre colori
 
+## Variante OSPTEK BOLD da provare
+
+[RACING DELTA TEST 02 OSPTEK BOLD](RACING_DELTA_TEST_02_OSPTEK_BOLD/README.md):
+profilo Osptek HPM32 della base stabile, con tutti i tratti del testo rinforzati.
+[YAML ESPHome](goats_racing_delta_test_02_osptek_bold.yaml).
+Validazione ottica sul dispositivo ancora necessaria; TEST01 conservata.
+
 ## RACING DELTA TEST 01 — base funzionante
 
 Disponibile la [RACING DELTA TEST 01](RACING_DELTA_TEST_01/README.md), con
