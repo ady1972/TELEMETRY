@@ -7,13 +7,13 @@ profilo Osptek HPM32 della base stabile, con tutti i tratti del testo rinforzati
 [YAML ESPHome](goats_racing_delta_test_02_osptek_bold.yaml).
 Validazione ottica sul dispositivo ancora necessaria; TEST01 conservata.
 
-## RACING DELTA TEST 01 — base funzionante
+## RACING DELTA TEST 01 BOLD — base con caratteri rinforzati
 
-Disponibile la [RACING DELTA TEST 01](RACING_DELTA_TEST_01/README.md), con
+Disponibile la [RACING DELTA TEST 01 BOLD](RACING_DELTA_TEST_01/README.md), con
 profilo Osptek stabile e **basso contrasto noto**. Gestione GNSS e refresh
 conservati; i test sperimentali di contrasto restano separati.
 
-- [YAML ESPHome](goats_racing_delta_test_01.yaml) e [pacchetto completo](RACING_DELTA_TEST_01/download/RACING_DELTA_TEST_01_ESPHOME.zip).
+- [YAML ESPHome](goats_racing_delta_test_01.yaml) e [pacchetto completo](RACING_DELTA_TEST_01/download/RACING_DELTA_TEST_01_BOLD_ESPHOME.zip).
 - [Stato, limiti e integrazioni pendenti](RACING_DELTA_TEST_01/STATO.md).
 - [Salvataggio CSV e recupero USB](RACING_DELTA_TEST_01/STORAGE.md).
 

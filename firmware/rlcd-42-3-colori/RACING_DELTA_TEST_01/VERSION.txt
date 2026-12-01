@@ -1,4 +1,5 @@
-RACING DELTA TEST 01
+RACING DELTA TEST 01 BOLD
 Base: RLCD RC3.3 STEP3N, consegna 12ffa14
 Profilo LCD: Osptek HPM32, invariato
 GNSS: DIAG3 UBX NAV-PVT 25 Hz, invariato
+Revisione 01/12/2026: soli caratteri rinforzati, refresh TEST01 invariato.
