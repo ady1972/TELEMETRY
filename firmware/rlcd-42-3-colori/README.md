@@ -1,5 +1,12 @@
 # GOATS RT — RLCD 4.2 a tre colori
 
+## Diagnosi TEST06: display fermo / live
+
+[RACING DELTA TEST 06 FREEZE AB](RACING_DELTA_TEST_06_FREEZE_AB/README.md)
+alterna 15s LIVE e 15s FERMO sulla scena racing mantenendo GPS/core attivi.
+[YAML ESPHome](goats_racing_delta_test_06_freeze_ab.yaml). Solo diagnostica,
+non una versione da usare per la presentazione continua in pista.
+
 ## Prova TEST05: solo blocchi cambiati
 
 [RACING DELTA TEST 05 SPARSE](RACING_DELTA_TEST_05_SPARSE/README.md) evita

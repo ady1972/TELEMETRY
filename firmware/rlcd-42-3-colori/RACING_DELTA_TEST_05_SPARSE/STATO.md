@@ -1,4 +1,4 @@
-# Stato
+# Stato TEST05
 
-TEST04 allineata: conferma utente. Sfarfallio residuo nella zona centrale.
-TEST05 sperimentale: invio solo tile cambiate, da validare sul pannello.
+Esito utente negativo: continua lo sfarfallio nella stessa zona.
+TEST06 FREEZE AB per distinguere invii SPI da persistenza con immagine ferma.
