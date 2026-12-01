@@ -1,5 +1,12 @@
 # GOATS RT — RLCD 4.2 a tre colori
 
+## Prova TEST05: solo blocchi cambiati
+
+[RACING DELTA TEST 05 SPARSE](RACING_DELTA_TEST_05_SPARSE/README.md) evita
+le tile invariate fra campi dinamici lontani. Conserva MY=1 corretto della TEST04.
+[YAML ESPHome](goats_racing_delta_test_05_sparse.yaml). Allineamento TEST04
+confermato, sfarfallio residuo: TEST05 da verificare sul pannello.
+
 ## Correzione del test parziale: TEST04
 
 [RACING DELTA TEST 04 PARTIAL MY](RACING_DELTA_TEST_04_PARTIAL_MY/README.md)
