@@ -112,7 +112,9 @@ void OsptekPanel::read_touch_() {
 
 void OsptekPanel::draw_absolute_pixel_internal(int x, int y, Color color) {
   const bool red = color.r > color.g && color.r > color.b;
-  goats_st7306::pack_pixel(pixels_.data(), x, y, red ? 2 : (color.is_on() ? 1 : 0));
+  // Compensate for horizontal mirroring in the panel’s landscape orientation.
+  const int wire_x = WIDTH - 1 - x;
+  goats_st7306::pack_pixel(pixels_.data(), wire_x, y, red ? 2 : (color.is_on() ? 1 : 0));
 }
 
 void OsptekPanel::update() {

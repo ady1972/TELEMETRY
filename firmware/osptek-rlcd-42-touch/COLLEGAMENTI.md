@@ -2,7 +2,7 @@
 
 Pinout per **ESP32-S3 DevKitC-1** e connettore **H1 a 14 pin** dell’adattatore Osptek
 V1.0 «2.9 & 4.2 TP» con pannello **YDP420HT005-V3 / ST7306** a tre colori,
-**bianco, nero e rosso**. Il cablaggio corrisponde alla build GOATS V0.0.2.
+**bianco, nero e rosso**. Il cablaggio corrisponde alla build GOATS V0.0.3.
 Osptek pubblica lo stesso schema H1 per le due varianti touch da 4,2″.
 Verificare le sigle del materiale ricevuto e individuare il pin 1 dalla serigrafia o dal
 disegno del connettore. I numeri H1 qui sotto appartengono all’header a 2,54 mm.
