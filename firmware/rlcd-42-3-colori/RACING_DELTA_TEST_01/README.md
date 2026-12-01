@@ -1,4 +1,4 @@
-# RACING DELTA TEST 01
+# RACING DELTA TEST 01 BOLD
 
 **Base funzionante di riferimento con profilo Osptek stabile e basso contrasto noto**,
 su indicazione dell’utente del 1 dicembre 2026.
@@ -95,3 +95,16 @@ Scaricare i file e confrontare tempi/settori con i valori mostrati. Build e
 test software superati separatamente dal collaudo hardware, che non è stato
 eseguito dall'agente. La stabilità della STEP3N non certifica automaticamente
 questa variante. Risultati e limiti in [VERIFICA.md](VERIFICA.md).
+
+## Revisione BOLD — 01/12/2026
+
+Su richiesta, la cartella TEST01 usa ora i caratteri rinforzati della TEST02:
+passaggio orizzontale +1 pixel nel framebuffer, incluse cifre e scritte verticali.
+Baseline, advance e ancoraggi conservati; scelta del font tiene conto del pixel.
+GNSS, motore racing, storage, Osptek e refresh completo della TEST01 invariati.
+Nessun test parziale o diagnostico A/B incorporato. Sfarfallio lasciato in pausa.
+
+[Nuovo pacchetto completo TEST01 BOLD](download/RACING_DELTA_TEST_01_BOLD_ESPHOME.zip).
+Il vecchio ZIP RACING_DELTA_TEST_01_ESPHOME.zip rimane congelato senza grassetto
+aggiuntivo; per questa revisione usare il nuovo ZIP BOLD. Il tag
+`rlcd-racing-delta-test01-base` conserva anche i sorgenti originali.

@@ -756,5 +756,5 @@ void GoatsSpiDiag::gps_diag_draw_(){
  region_(0,0,400,300,"GPS-DIAG3");
 }
 
-void GoatsSpiDiag::dump_config(){ESP_LOGCONFIG(TAG,"RACING DELTA TEST 01: mode %s, LCD %s, NO SD/ADC",goats_postfix::name(),lcd_high_power_?"HPM 32Hz Osptek":"LPM");}
+void GoatsSpiDiag::dump_config(){ESP_LOGCONFIG(TAG,"RACING DELTA TEST 01 BOLD: mode %s, LCD %s, NO SD/ADC",goats_postfix::name(),lcd_high_power_?"HPM 32Hz Osptek":"LPM");}
 }}

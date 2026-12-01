@@ -1,3 +1,13 @@
+# Stato revisione TEST01 BOLD
+
+Richiesta utente: interrompere per ora le prove di sfarfallio e modificare
+in grassetto la cartella TEST01. Soli caratteri rinforzati, da verificare
+visivamente; non dichiarare risolto lo sfarfallio. GNSS/racing/refresh invariati.
+ZIP originale congelato e tag base preservati. Nuovo pacchetto BOLD separato.
+Per funzioni presenti e integrazioni pendenti vedere README.md e STORAGE.md.
+
+## Stato e integrazioni della base originale (storico)
+
 # RACING DELTA TEST 01 — base funzionante
 
 Stato aggiornato il 1 dicembre 2026 su indicazione dell'utente.

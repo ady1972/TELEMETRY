@@ -34,3 +34,11 @@ la variante già collaudata sul kart.
 
 Build finale: ESPHome 2026.7.3 / Arduino 3.3.10 / IDF 5.5.5. App 618815 byte,
 RAM statica 151943 byte, config hash 0x6911b5e6. Factory e app generate.
+
+## Revisione TEST01 BOLD
+
+Driver LCD/refresh identico salvo nome versione nel log; GNSS, racing e
+storage invariati. Solo glifi, passaggio bold e identificativi modificati.
+
+Compilazione TEST01 BOLD con ESPHome 2026.7.3 superata. Renderer/glifi reali,
+DELTA, blink e BEST LAP verificati. Sorgenti compilati confrontati byte per byte.

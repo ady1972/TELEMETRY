@@ -34,6 +34,17 @@ class GoatsSpiDiag : public Component {
    public:
     explicit Canvas(GoatsSpiDiag *owner):owner_(owner){}
     void update() override {}
+    // Bold raster pass only: same anchor/baseline and color; framebuffer only.
+    // No second frame, SPI transfer, fill or change to the controller refresh.
+    template<typename... Args> void print(int x,int y,Args... args) {
+      esphome::display::Display::print(x,y,args...);
+      esphome::display::Display::print(x+1,y,args...);
+    }
+    template<typename... Args> void printf(int x,int y,Args... args) {
+      esphome::display::Display::printf(x,y,args...);
+      esphome::display::Display::printf(x+1,y,args...);
+    }
+
     void draw_pixel_at(int x,int y,Color c) override {owner_->pixel_(x,y,(c.red==255 && c.green==0 && c.blue==0)?RED:(c.is_on()?BLACK:WHITE));}
     esphome::display::DisplayType get_display_type() override {return esphome::display::DISPLAY_TYPE_COLOR;}
    protected:

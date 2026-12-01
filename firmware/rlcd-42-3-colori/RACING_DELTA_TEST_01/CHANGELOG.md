@@ -1,5 +1,11 @@
 # RACING DELTA TEST 01 — 30 novembre 2026
 
+## TEST01 BOLD — 01/12/2026
+
+- Caratteri rinforzati come TEST02, anche velocita, delta e testi verticali.
+- Driver e refresh completo originali TEST01, GNSS e racing invariati.
+- Nuovo ZIP BOLD; archivio originale preservato.
+
 - Base separata STEP3N stabile (`12ffa14`); nessun parametro LCD/contrasto,
   frequenza di refresh o configurazione GNSS modificato.
 - DELTA predefinita e persistente durante le sessioni; LAP TIME conservata.
