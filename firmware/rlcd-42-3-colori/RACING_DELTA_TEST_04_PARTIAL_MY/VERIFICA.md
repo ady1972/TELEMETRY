@@ -9,3 +9,6 @@ La prova software non certifica l eliminazione dello sfarfallio.
   al frame completo, frame invariato senza invii, popup e ripristino.
 - Codice TEST03 rifiutato dal test contro MY=1 (regressione riprodotta).
 - Init Osptek, grafica/bold, GNSS, racing e storage invariati.
+
+Compilazione ESPHome 2026.7.3 superata. Sorgenti C++ compilati confrontati
+byte per byte con quelli consegnati. ZIP con CRC/SHA256 e YAML estratto verificati.
