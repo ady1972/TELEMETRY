@@ -5,6 +5,49 @@ Il pannello Osptek 4,2″ touch ricevuto è riflettivo a tre colori
 la **YDP420HT005-V3**, con ST7306 via SPI e FT3269 via I²C. Verificare la sigla
 sul flat del pannello ricevuto. [Scheda Osptek della variante tricolore](https://github.com/osptek/display-rlcd-4.2inch-300x400/tree/main/versions/YDP420HT005-V3).
 
+## V0.0.5 · Lap timer RC3.3 con touch
+
+Porting di [RLCD RC3.3](../rlcd-42/goats_rlcd_rc3_3.yaml) dalla revisione
+`eb6df7e368c3ec98372b1afad95c62da3667a81a`. Include cronometraggio GNSS,
+riconoscimento circuito e settori, best lap, schermate LAP TIME e DELTA,
+menu, riepiloghi e archiviazione delle sessioni, CSV su microSD,
+trasferimenti Manager e USB Mass Storage. Il MG902 lavora in ricezione
+passiva su GPIO1 a 230400 baud con UBX NAV-PVT attesi a 25 Hz.
+
+- Toccare il riquadro superiore della schermata Racing per alternare
+  **LAP TIME** e **DELTA**. I delta negativi hanno sfondo rosso e testo
+  bianco nel riquadro DELTA, nei settori e nel popup post-giro.
+- Toccare **MENU** in basso a destra per aprire il menu RC3.3. Toccare
+  una voce oppure usare **PREV**, **SUCC**, **OK** e **INDIETRO**.
+- Tenere premuto **MENU** per almeno tre secondi e rilasciare per aprire
+  la conferma di fine sessione.
+- Verificare che **INFO GPS** mostri circa 25 Hz. Dopo aver salvato una
+  sessione, controllare riepilogo, CSV, importazione via Manager e
+  riapertura dopo il riavvio. Per USB Mass Storage, chiudere la sessione
+  e poi seguire la conferma del menu.
+- La batteria è indicata come non misurata nella pagina INFO GPS.
+  Il cablaggio Osptek documentato è privo dell'ingresso ADC calibrato
+  sulla scheda della RC3.3.
+
+[Schema dei collegamenti](COLLEGAMENTI.md). In questa build la porta USB
+nativa è riservata al Manager e alla condivisione microSD. I log escono
+da UART0, disponibile sulla porta USB-UART delle DevKitC-1 che la espongono.
+
+[Binario factory V0.0.5 per flash USB a `0x0`](GOATS_OSPTEK_V005/download/GOATS_OSPTEK_V005.factory.bin)
+· [ZIP ESPHome V0.0.5](GOATS_OSPTEK_V005/download/GOATS_OSPTEK_V005_ESPHOME.zip)
+· [Checksum SHA-256](GOATS_OSPTEK_V005/download/SHA256SUMS.txt).
+
+Il binario è per ESP32-S3 con almeno 8 MB di flash. Per compilare in
+ESPHome 2026.11.1, estrarre lo ZIP nel workspace lasciando allo stesso
+livello il file `goats_osptek_42_touch_v005.yaml` e la cartella
+`GOATS_OSPTEK_V005`. Il pacchetto contiene i sorgenti, il font e lo splash.
+In compilazione ESPHome scarica il framework e la dipendenza TinyUSB
+dichiarata nello YAML.
+
+La V0.0.5 è una build di collaudo. La verifica su pista e le prove
+hardware di archiviazione, USB e frequenza GNSS durante il refresh
+vanno eseguite sul prototipo.
+
 ## V0.0.4 · Collaudo da banco del pannello tricolore
 
 La V0.0.4 allinea il touch al display ruotando le coordinate FT3269 di 180°.
