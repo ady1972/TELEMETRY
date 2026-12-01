@@ -16,3 +16,6 @@ Validare in hardware anche rosso, popup e assenza di residui/colonne spostate.
 - Test del metodo racing_flush_ reale contro un simulatore RAMWR SPI: indirizzi,
   payload e ricostruzione verificati per singoli blocchi, popup e ripristino.
 - Renderer con glifi ESPHome reali: DELTA, bold, blink e BEST LAP verificati.
+
+Compilazione ESPHome 2026.7.3 superata, config hash 0xbd537db5.
+Sorgenti C++ compilati confrontati byte per byte con quelli consegnati.
