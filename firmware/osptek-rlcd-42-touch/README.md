@@ -5,9 +5,10 @@ Il pannello Osptek 4,2″ touch ricevuto è riflettivo a tre colori
 la **YDP420HT005-V3**, con ST7306 via SPI e FT3269 via I²C. Verificare la sigla
 sul flat del pannello ricevuto. [Scheda Osptek della variante tricolore](https://github.com/osptek/display-rlcd-4.2inch-300x400/tree/main/versions/YDP420HT005-V3).
 
-## V0.0.3 · Collaudo da banco del pannello tricolore
+## V0.0.4 · Collaudo da banco del pannello tricolore
 
-La V0.0.3 compensa la specchiatura orizzontale osservata sul pannello.
+La V0.0.4 allinea il touch al display ruotando le coordinate FT3269 di 180°.
+La correzione della specchiatura del display è stata verificata sul pannello con la V0.0.3.
 In BANCO verificare che la scritta sia leggibile, che il tasto RACING
 sia in alto a destra e che la croce coincida con il dito sui quattro bersagli.
 
@@ -29,10 +30,10 @@ sia in alto a destra e che la croce coincida con il dito sui quattro bersagli.
 
 [Schema dei collegamenti e numerazione H1](COLLEGAMENTI.md).
 
-Scaricare lo [ZIP ESPHome V0.0.3](GOATS_OSPTEK_V003/download/GOATS_OSPTEK_V003_ESPHOME.zip)
+Scaricare lo [ZIP ESPHome V0.0.4](GOATS_OSPTEK_V004/download/GOATS_OSPTEK_V004_ESPHOME.zip)
 ed estrarlo nella cartella ESPHome. Su Windows, per esempio, il file YAML
-`goats_osptek_42_touch_v003.yaml` e la cartella `GOATS_OSPTEK_V003` devono
-trovarsi entrambi in `C:\Users\ady19\esphome`. Aprire lo YAML V0.0.3 in ESPHome.
+`goats_osptek_42_touch_v004.yaml` e la cartella `GOATS_OSPTEK_V004` devono
+trovarsi entrambi in `C:\Users\ady19\esphome`. Aprire lo YAML V0.0.4 in ESPHome.
 Componenti, header e font sono inclusi nella cartella di supporto.
 
 La build include copie del font della tricolore STEP3B SMOOTH e del parser
@@ -42,16 +43,16 @@ e `flash_size` al modello ricevuto prima del flash.
 
 ```sh
 cd firmware/osptek-rlcd-42-touch
-esphome compile goats_osptek_42_touch_v003.yaml
-esphome run goats_osptek_42_touch_v003.yaml --device /dev/ttyACM0
+esphome compile goats_osptek_42_touch_v004.yaml
+esphome run goats_osptek_42_touch_v004.yaml --device /dev/ttyACM0
 ```
 
-Scaricare il [binario factory V0.0.3](GOATS_OSPTEK_V003/download/GOATS_OSPTEK_V003.factory.bin)
+Scaricare il [binario factory V0.0.4](GOATS_OSPTEK_V004/download/GOATS_OSPTEK_V004.factory.bin)
 e caricarlo a `0x0` sulla ESP32-S3 da almeno 8 MB di flash.
-[Checksum SHA-256](GOATS_OSPTEK_V003/download/SHA256SUMS.txt).
+[Checksum SHA-256](GOATS_OSPTEK_V004/download/SHA256SUMS.txt).
 
 ```sh
-python -m esptool --chip esp32s3 --port /dev/ttyACM0 write-flash 0x0 GOATS_OSPTEK_V003.factory.bin
+python -m esptool --chip esp32s3 --port /dev/ttyACM0 write-flash 0x0 GOATS_OSPTEK_V004.factory.bin
 ```
 
 Sostituire `/dev/ttyACM0` con la porta rilevata sul PC. Compilazione verificata
@@ -60,7 +61,7 @@ Cronometraggio in pista,
 registrazione sessioni, comandi Manager e funzioni del menu fanno parte del
 porting successivo. Verifica al banco sull’hardware ricevuto da eseguire.
 
-La V0.0.3 riusa il packing e la sequenza ST7306 della tricolore V0.40.6
+La V0.0.4 riusa il packing e la sequenza ST7306 della tricolore V0.40.6
 TEST26, con SPI a 4 MHz e refresh nominale LPM a 8 Hz come STEP3B SMOOTH.
 La trasformazione touch è adattata dalla demo ESP32-S3 Osptek, © OSPTEK,
 CC BY 4.0. [Sorgente Osptek](https://github.com/osptek/display-rlcd-4.2inch-300x400/tree/b79ce55f16f542d92d843eb70df323da3fec2d87/examples/esp32s3-4.2-st7305-bringup) · [Licenza CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

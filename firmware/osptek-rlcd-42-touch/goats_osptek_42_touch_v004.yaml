@@ -1,13 +1,13 @@
 esphome:
   name: goats-osptek-42-touch
-  friendly_name: GOATS Osptek 4.2 Touch V0.0.3
+  friendly_name: GOATS Osptek 4.2 Touch V0.0.4
   project:
     name: goats_rt.osptek_42_touch
-    version: "0.0.3"
+    version: "0.0.4"
   includes:
-    - GOATS_OSPTEK_V003/include/m9n_passive.h
-    - GOATS_OSPTEK_V003/include/pixel_pack.h
-    - GOATS_OSPTEK_V003/banco.h
+    - GOATS_OSPTEK_V004/include/m9n_passive.h
+    - GOATS_OSPTEK_V004/include/pixel_pack.h
+    - GOATS_OSPTEK_V004/banco.h
   on_loop:
     then:
       - lambda: goats_diag::poll(id(gps_uart));
@@ -27,7 +27,7 @@ logger:
 external_components:
   - source:
       type: local
-      path: GOATS_OSPTEK_V003/components
+      path: GOATS_OSPTEK_V004/components
     components: [goats_osptek]
 
 spi:
@@ -47,11 +47,11 @@ uart:
   rx_buffer_size: 8192
 
 font:
-  - file: GOATS_OSPTEK_V003/fonts/RobotoCondensed-Bold.ttf
+  - file: GOATS_OSPTEK_V004/fonts/RobotoCondensed-Bold.ttf
     id: label_font
     size: 20
     bpp: 1
-  - file: GOATS_OSPTEK_V003/fonts/RobotoCondensed-Bold.ttf
+  - file: GOATS_OSPTEK_V004/fonts/RobotoCondensed-Bold.ttf
     id: time_font
     size: 64
     bpp: 1
@@ -139,7 +139,7 @@ display:
       }
 
       it.rectangle(0, 0, 400, 300, COLOR_ON);
-      it.print(10, 9, id(label_font), COLOR_ON, "GOATS OSPTEK V0.0.3");
+      it.print(10, 9, id(label_font), COLOR_ON, "GOATS OSPTEK V0.0.4");
       it.rectangle(286, 1, 113, 43, COLOR_ON);
       it.print(342, 22, id(label_font), COLOR_ON, TextAlign::CENTER, "RACING");
       for (int x : {23, 377})

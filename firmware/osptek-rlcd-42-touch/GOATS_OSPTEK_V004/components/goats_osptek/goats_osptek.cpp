@@ -91,9 +91,9 @@ void OsptekPanel::read_touch_() {
   if (down) {
     touch_.raw_x = ((report[1] & 0x0F) << 8) | report[2];
     touch_.raw_y = ((report[3] & 0x0F) << 8) | report[4];
-    // Default landscape transform from Osptek: swap axes and mirror Y.
-    touch_.x = std::min<int>(touch_.raw_y, WIDTH - 1);
-    touch_.y = HEIGHT - 1 - std::min<int>(touch_.raw_x, HEIGHT - 1);
+    // FT3269 landscape coordinates require a 180-degree rotation from the vendor demo.
+    touch_.x = WIDTH - 1 - std::min<int>(touch_.raw_y, WIDTH - 1);
+    touch_.y = std::min<int>(touch_.raw_x, HEIGHT - 1);
   }
 
   if (down && !touch_.down) {
