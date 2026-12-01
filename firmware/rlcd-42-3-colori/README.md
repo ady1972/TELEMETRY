@@ -1,5 +1,18 @@
 # GOATS RT — RLCD 4.2 a tre colori
 
+## RACING DELTA TEST 01 — base funzionante
+
+Disponibile la [RACING DELTA TEST 01](RACING_DELTA_TEST_01/README.md), con
+profilo Osptek stabile e **basso contrasto noto**. Gestione GNSS e refresh
+conservati; i test sperimentali di contrasto restano separati.
+
+- [YAML ESPHome](goats_racing_delta_test_01.yaml) e [pacchetto completo](RACING_DELTA_TEST_01/download/RACING_DELTA_TEST_01_ESPHOME.zip).
+- [Stato, limiti e integrazioni pendenti](RACING_DELTA_TEST_01/STATO.md).
+- [Salvataggio CSV e recupero USB](RACING_DELTA_TEST_01/STORAGE.md).
+
+Le funzioni racing sono verificate in software; resta necessario il collaudo
+in pista descritto nelle note. Le versioni precedenti rimangono inalterate.
+
 ## Versione **V0.40.5 BOOT FAST + FONT TEST**, per ESP32-S3 con display
 
 riflettivo ST7306 rosso/nero/bianco. Importata dall'archivio
