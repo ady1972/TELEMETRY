@@ -1,5 +1,20 @@
 # GOATS RT — RLCD 4.2 a tre colori
 
+## RACING DELTA TEST 01 — base funzionante, basso contrasto noto
+
+[Base funzionante di riferimento](RACING_DELTA_TEST_01/README.md), designata dall’utente il 1 dicembre 2026. Profilo Osptek stabile, basso contrasto noto.
+[Stato e integrazioni pendenti](RACING_DELTA_TEST_01/STATO.md). Basata sulla STEP3N:
+DELTA predefinita, avvisi originali post-giro/BEST LAP, AUTO SESSION con
+timeout 60 s e riarmo. Nessuna modifica a profilo LCD, contrasto, refresh o GNSS.
+Nuovi CSV riepilogativi dei soli giri, archivio flash esistente da 2 MiB
+senza formattazione; downloader USB da PC incluso. I CSV non contengono
+tracce GPS e richiedono un lettore di riepiloghi, non l'importatore cartografico.
+
+[YAML ESPHome](goats_racing_delta_test_01.yaml) ·
+[ZIP completo](RACING_DELTA_TEST_01/download/RACING_DELTA_TEST_01_ESPHOME.zip) ·
+[Changelog](RACING_DELTA_TEST_01/CHANGELOG.md).
+Build e test software distinti dal collaudo hardware, ancora necessario.
+
 ## RC3.3 STEP3H — delta rossi e cronometro corrente
 
 [STEP3H](GOATS_DIAG3_RC33_STEP3H_RACING/README.md) sostituisce con il rosso
