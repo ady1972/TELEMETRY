@@ -13,3 +13,7 @@ Riscontri precedenti: 00 piu chiaro di11; DTFORM11 disallinea, B8 09 non
 migliora, tensioni STEP3B combinate conHPM32 peggiorano e sfarfallano.
 Il test05 verifica una possibile differenza di bianco e rosso, senza
 presumere un aumento della profondita fisica del nero. Esito visivo pendente.
+
+## Riscontro hardware
+Utente: nero percepito leggermente migliore con B, ma rosso non rosso.
+Non trasferire la palette B completa alla Racing. Test06 isola il solo bianco.
