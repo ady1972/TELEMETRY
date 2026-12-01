@@ -2,7 +2,7 @@
 
 Pinout per **ESP32-S3 DevKitC-1** e connettore **H1 a 14 pin** dell’adattatore Osptek
 V1.0 «2.9 & 4.2 TP» con pannello **YDP420HT005-V3 / ST7306** a tre colori,
-**bianco, nero e rosso**. Il cablaggio corrisponde alla build GOATS V0.0.4.
+**bianco, nero e rosso**. Il cablaggio corrisponde alle build GOATS V0.0.4 e V0.0.5.
 Osptek pubblica lo stesso schema H1 per le due varianti touch da 4,2″.
 Verificare le sigle del materiale ricevuto e individuare il pin 1 dalla serigrafia o dal
 disegno del connettore. I numeri H1 qui sotto appartengono all’header a 2,54 mm.
@@ -58,10 +58,11 @@ Collegare questi moduli dopo la prova display/touch. Usare una massa comune.
 | microSD | DAT0 (contatto 7) ↔ GPIO39 | Pull-up esterno 10 kΩ a 3V3 |
 | microSD | VDD (4) → 3V3, VSS (6) → GND | Socket/modulo SDMMC a 3,3 V, con disaccoppiamento vicino |
 | microSD | DAT1 (8), DAT2 (1), DAT3 (2) | Pull-up 10 kΩ a 3V3 se assenti sul socket |
-| USB | Porta USB nativa della DevKit | Programmazione e log USB Serial/JTAG, D− GPIO19 e D+ GPIO20 già cablati sulla DevKit |
+| USB | Porta USB nativa della DevKit | Programmazione, Manager e Mass Storage V0.0.5. D− GPIO19 e D+ GPIO20 sono già cablati sulla DevKit |
 
 I numeri microSD sono quelli **dei contatti della scheda**. Sul modulo seguire le
-sigle CLK/CMD/DAT0. Per il test usare una microSD FAT32. In questo collaudo le
-operazioni richieste sono montaggio e smontaggio, senza formattazione o scrittura di file.
+sigle CLK/CMD/DAT0. Usare una microSD FAT32. La V0.0.5 scrive le sessioni sulla scheda.
+Per i log della V0.0.5 usare UART0 tramite la porta USB-UART della scheda,
+se disponibile. La V0.0.4 usa i log su USB Serial/JTAG.
 
 Fonte per H1 e flat. [Schema e datasheet Osptek YDP420HT005-V3](https://github.com/osptek/display-rlcd-4.2inch-300x400/tree/b79ce55f16f542d92d843eb70df323da3fec2d87/versions/YDP420HT005-V3)
