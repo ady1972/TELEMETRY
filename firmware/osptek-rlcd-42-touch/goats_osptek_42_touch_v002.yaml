@@ -5,8 +5,8 @@ esphome:
     name: goats_rt.osptek_42_touch
     version: "0.0.2"
   includes:
-    - ../rlcd-42-3-colori/GOATS_V0406_TEST26/m9n_passive.h
-    - ../rlcd-42-3-colori/GOATS_V0406_TEST26/components/goats_st7306/pixel_pack.h
+    - GOATS_OSPTEK_V002/include/m9n_passive.h
+    - GOATS_OSPTEK_V002/include/pixel_pack.h
     - GOATS_OSPTEK_V002/banco.h
   on_loop:
     then:
@@ -47,11 +47,11 @@ uart:
   rx_buffer_size: 8192
 
 font:
-  - file: ../rlcd-42-3-colori/GOATS_DIAG3_RC33_STEP3B_SMOOTH/fonts/RobotoCondensed-Bold.ttf
+  - file: GOATS_OSPTEK_V002/fonts/RobotoCondensed-Bold.ttf
     id: label_font
     size: 20
     bpp: 1
-  - file: ../rlcd-42-3-colori/GOATS_DIAG3_RC33_STEP3B_SMOOTH/fonts/RobotoCondensed-Bold.ttf
+  - file: GOATS_OSPTEK_V002/fonts/RobotoCondensed-Bold.ttf
     id: time_font
     size: 64
     bpp: 1
