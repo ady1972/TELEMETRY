@@ -25,11 +25,16 @@ sul flat del pannello ricevuto. [Scheda Osptek della variante tricolore](https:/
 
 [Schema dei collegamenti e numerazione H1](COLLEGAMENTI.md).
 
-Con ESPHome 2026.11.1, dal checkout del repository, aprire
-`goats_osptek_42_touch_v002.yaml`. La build usa il font della tricolore
-STEP3B SMOOTH e il parser passivo MG902 della tricolore V0.40.6 TEST26
-dalle cartelle affiancate. Il profilo assume una ESP32-S3 con almeno 8 MB
-di flash. Adattare `board` e `flash_size` al modello ricevuto prima del flash.
+Scaricare lo [ZIP ESPHome V0.0.2](GOATS_OSPTEK_V002/download/GOATS_OSPTEK_V002_ESPHOME.zip)
+ed estrarlo nella cartella ESPHome. Su Windows, per esempio, il file YAML
+`goats_osptek_42_touch_v002.yaml` e la cartella `GOATS_OSPTEK_V002` devono
+trovarsi entrambi in `C:\Users\ady19\esphome`. Sostituire lo YAML precedente
+con quello dello ZIP. Componenti, header e font sono inclusi nella cartella di supporto.
+
+La build include copie del font della tricolore STEP3B SMOOTH e del parser
+passivo MG902 e del packing ST7306 della tricolore V0.40.6 TEST26.
+Il profilo assume una ESP32-S3 con almeno 8 MB di flash. Adattare `board`
+e `flash_size` al modello ricevuto prima del flash.
 
 ```sh
 cd firmware/osptek-rlcd-42-touch
