@@ -10,3 +10,6 @@
 
 Eseguire `python RACING_DELTA_TEST_05_SPARSE/tests/run.py` con g++ installato.
 Le prove software non certificano la stabilita ottica del pannello.
+
+Compilazione ESPHome 2026.7.3 superata. Sorgenti C++ compilati confrontati
+byte per byte con quelli consegnati. ZIP con CRC/SHA256 e YAML estratto verificati.
