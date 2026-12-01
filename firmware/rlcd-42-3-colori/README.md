@@ -1,5 +1,12 @@
 # GOATS RT — RLCD 4.2 a tre colori
 
+## Prova di refresh parziale
+
+[RACING DELTA TEST 03 PARTIAL](RACING_DELTA_TEST_03_PARTIAL/README.md) invia
+solo le finestre RAM cambiate, mantenendo Osptek HPM32 e bold della TEST02.
+[YAML ESPHome](goats_racing_delta_test_03_partial.yaml). Variante sperimentale:
+assenza di sfarfallio da verificare sul display, precedenti versioni conservate.
+
 ## Variante OSPTEK BOLD da provare
 
 [RACING DELTA TEST 02 OSPTEK BOLD](RACING_DELTA_TEST_02_OSPTEK_BOLD/README.md):
