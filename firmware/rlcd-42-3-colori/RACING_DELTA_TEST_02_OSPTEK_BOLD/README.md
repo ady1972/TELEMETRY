@@ -19,3 +19,6 @@ Per il recupero dei CSV vedere STORAGE.md e tools/scarica_csv.py.
 
 La TEST01 su main rimane disponibile. Variante da validare sul dispositivo:
 controllare leggibilita dei caratteri piccoli, separatori, rosso e stabilita.
+
+[Scarica il pacchetto completo](download/RACING_DELTA_TEST_02_OSPTEK_BOLD_ESPHOME.zip).
+Binario USB `bin/firmware.factory.bin`, offset 0x0; conservare i dati flash.

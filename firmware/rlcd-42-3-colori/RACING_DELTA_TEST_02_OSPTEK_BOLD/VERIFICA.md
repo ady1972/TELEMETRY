@@ -10,3 +10,6 @@
 
 Il test software non misura contrasto ottico, sfarfallio o latenza sul dispositivo.
 Collaudo hardware ancora necessario. Nessuna modifica di registri o tensioni.
+
+Compilazione ESPHome 2026.7.3 completata. Config hash 0xdc2b39a5.
+Sorgenti C++ compilati confrontati byte per byte con quelli consegnati.
