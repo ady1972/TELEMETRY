@@ -9,3 +9,6 @@
 - Test gate ripetibile: python RLCD_LINE_TEST_01/tests/run.py (richiede g++).
 
 Nessuna stabilita ottica certificata: osservazione a occhio sul pannello richiesta.
+
+Compilazione ESPHome 2026.7.3 superata. Sorgenti compilati confrontati
+byte per byte; integrita ZIP/SHA256 e configurazione ESPHome estratta verificate.
