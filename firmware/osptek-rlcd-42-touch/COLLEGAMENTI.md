@@ -28,7 +28,8 @@ dal lato indicato dal connettore e chiudere il fermo.
 | 13 | SDA | GPIO11 | MOSI SPI display |
 | 14 | RESET | GPIO8 | Reset display, attivo basso |
 
-H1 pin 8 va al **3V3 regolato**, con massa comune. Lo schema Osptek V1.0 collega
+H1 pin 8 va al **3V3 regolato**. H1/1 e H1/6 condividono la massa
+dell’adattatore. Basta collegarne uno al GND dell’ESP32-S3. Lo schema Osptek V1.0 collega
 VDD LCD e TP-VDD a quella linea e mostra pull-up I²C da 4,7 kΩ verso 3V3.
 Il datasheet del flat riporta 2,8 V tipici e 3,3 V massimi per VDD, mentre lo
 schema dell’adattatore etichetta l’ingresso VDD_3V3. Il collegamento a 3V3 vale per
@@ -36,33 +37,50 @@ l’adattatore dello schema. Con una revisione differente verificare alimentazio
 e livelli prima di accendere. Tenere i segnali a 3,3 V e il 5 V USB sul lato ESP32.
 
 ```text
- PC ── USB dati nativa ── ESP32-S3
-                          ├─ 3V3 e massa ─────── H1/8 e H1/1,6
-                          ├─ SPI + RS/RESET ─── H1/7,11,12,13,14 ── ST7306
-                          ├─ I²C + TP_RESET ─── H1/3,4,5 ────────── FT3269
-                          ├─ UART RX GPIO1 ◄─── TX MG902            opzionale
-                          └─ SDMMC a 1 bit ──── socket microSD      opzionale
+PC ── USB dati nativa ── ESP32-S3
+                         ├─ 3V3 e GND ───────── H1/8 e H1/1 o H1/6
+                         ├─ SPI + RS/RESET ──── H1/7,11,12,13,14 ── ST7306
+                         ├─ I²C + TP_RESET ──── H1/3,4,5 ────────── FT3269
+                         ├─ GPIO1 (RX) ◄─────── TX MG902
+                         └─ SDMMC ───────────── socket microSD
 ```
 
-## GNSS MG902, microSD e USB
+## GPS MG902 / u-blox M9N
 
-Collegare questi moduli dopo la prova display/touch. Usare una massa comune.
-
-| Periferica | Collegamento | Dettaglio |
+| Pin sul MG902 | Collegamento | Dettaglio |
 |---|---|---|
-| MG902 | TX del modulo → GPIO1 | UART RX a 230400 baud, livelli logici 3,3 V |
-| MG902 | GND → GND | Alimentare VCC secondo la specifica della scheda MG902 ricevuta |
-| MG902 | RX libero | Ricevitore già configurato per UBX NAV-PVT a 25 Hz |
-| microSD | CLK (contatto 5) → GPIO38 | SDMMC a 1 bit |
-| microSD | CMD (contatto 3) ↔ GPIO21 | Pull-up esterno 10 kΩ a 3V3 |
-| microSD | DAT0 (contatto 7) ↔ GPIO39 | Pull-up esterno 10 kΩ a 3V3 |
-| microSD | VDD (4) → 3V3, VSS (6) → GND | Socket/modulo SDMMC a 3,3 V, con disaccoppiamento vicino |
-| microSD | DAT1 (8), DAT2 (1), DAT3 (2) | Pull-up 10 kΩ a 3V3 se assenti sul socket |
-| USB | Porta USB nativa della DevKit | Programmazione, Manager e Mass Storage V0.0.5. D− GPIO19 e D+ GPIO20 sono già cablati sulla DevKit |
+| TX / TXD | **GPIO1 (RX ESP32-S3)** | UART a 230400 baud, segnale a 3,3 V |
+| RX / RXD | Lasciare libero | La V0.0.5 legge il ricevitore in modalità passiva |
+| GND | **GND ESP32-S3** | Massa comune con display e microSD |
+| VCC | Alimentazione prevista dal modulo | Verificare la tensione sulla scheda MG902 ricevuta |
 
-I numeri microSD sono quelli **dei contatti della scheda**. Sul modulo seguire le
-sigle CLK/CMD/DAT0. Usare una microSD FAT32. La V0.0.5 scrive le sessioni sulla scheda.
-Per i log della V0.0.5 usare UART0 tramite la porta USB-UART della scheda,
-se disponibile. La V0.0.4 usa i log su USB Serial/JTAG.
+Il MG902 deve essere già configurato per **UBX NAV-PVT a 25 Hz**. A cablaggio
+ultimato, aprire **MENU → INFO GPS** e controllare il valore NAV-PVT.
+
+## Lettore microSD in SDMMC a 1 bit
+
+| Segnale sul lettore | Contatto microSD | Collegamento | Dettaglio |
+|---|---:|---|---|
+| CLK | 5 | **GPIO38 → CLK** | Clock dall’ESP32-S3, senza pull-up |
+| CMD | 3 | **GPIO21 ↔ CMD** | Pull-up da 10 kΩ a 3V3 |
+| DAT0 / D0 | 7 | **GPIO39 ↔ DAT0** | Pull-up da 10 kΩ a 3V3 |
+| VDD | 4 | **3V3 regolato** | Lettore o socket compatibile con segnali a 3,3 V |
+| VSS / GND | 6 | **GND ESP32-S3** | Massa comune |
+| DAT1 / D1 | 8 | Pull-up da 10 kΩ a 3V3 | Nessun GPIO |
+| DAT2 / D2 | 1 | Pull-up da 10 kΩ a 3V3 | Nessun GPIO |
+| DAT3 / D3 | 2 | Pull-up da 10 kΩ a 3V3 | Nessun GPIO |
+
+I numeri si riferiscono ai **contatti della scheda microSD**. Sul lettore
+seguire le sigle dei segnali. Se il lettore ha già i pull-up, usare quelli
+presenti. Scegliere un lettore che esponga **CLK, CMD e DAT0** per SDMMC.
+Il bus SPI del display è separato. Inserire una microSD **FAT32** per la
+registrazione delle sessioni con la V0.0.5.
+
+## USB
+
+Usare la porta USB nativa della DevKit per programmazione, Manager e Mass
+Storage V0.0.5. D− (GPIO19) e D+ (GPIO20) sono già cablati sulla DevKit.
+Per i log della V0.0.5 usare la porta USB-UART collegata a UART0, se
+disponibile. La V0.0.4 usa i log su USB Serial/JTAG.
 
 Fonte per H1 e flat. [Schema e datasheet Osptek YDP420HT005-V3](https://github.com/osptek/display-rlcd-4.2inch-300x400/tree/b79ce55f16f542d92d843eb70df323da3fec2d87/versions/YDP420HT005-V3)
