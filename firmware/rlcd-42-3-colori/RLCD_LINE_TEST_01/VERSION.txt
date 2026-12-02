@@ -1,0 +1,2 @@
+RLCD LINE TEST 01
+02/12/2026 — Osptek HPM32; scena statica 1/2/3/4 pixel.

@@ -1,5 +1,12 @@
 # GOATS RT — RLCD 4.2 a tre colori
 
+## Diagnostico statico degli spessori
+
+[RLCD LINE TEST 01](RLCD_LINE_TEST_01/README.md): verticali e orizzontali
+nere/rosse da 1 a 4 pixel, disegno singolo senza invii periodici al display.
+[YAML ESPHome](goats_rlcd_line_test_01.yaml). Racing TEST01 BOLD invariata.
+
+
 ## Variante OSPTEK BOLD da provare
 
 [RACING DELTA TEST 02 OSPTEK BOLD](RACING_DELTA_TEST_02_OSPTEK_BOLD/README.md):
