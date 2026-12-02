@@ -56,3 +56,6 @@ DELTA, blink e BEST LAP verificati. Sorgenti compilati confrontati byte per byte
 
 La stabilita del test statico e stata confermata dall'utente; la nuova griglia
 racing deve essere verificata sul pannello prima di dichiarare risolto lo sfarfallio.
+
+Compilazione TEST01 BOLD con ESPHome 2026.7.3 superata. Renderer/glifi reali,
+DELTA, blink e BEST LAP verificati. Sorgenti compilati confrontati byte per byte.
