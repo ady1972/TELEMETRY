@@ -42,3 +42,20 @@ storage invariati. Solo glifi, passaggio bold e identificativi modificati.
 
 Compilazione TEST01 BOLD con ESPHome 2026.7.3 superata. Renderer/glifi reali,
 DELTA, blink e BEST LAP verificati. Sorgenti compilati confrontati byte per byte.
+
+## TEST01 BOLD 4PX — 02/12/2026
+
+- Pixel del renderer reale controllati lungo l'intera estensione dei divisori:
+  singoli tratti 4px, incroci pieni, assenza dei vecchi bordi affiancati.
+- Fondi rossi arrivano alla nuova griglia senza sovrascriverne le linee.
+- Anteprima DELTA con glifi ESPHome reali ispezionata; testi nei riquadri.
+- DELTA, blink 5s/500ms, BEST LAP 3s e ritorno DELTA verificati in software.
+- Sender/controller e GNSS/core/storage identici salvo nome revisione nel log.
+- Compilazione ESPHome 2026.7.3 superata, config hash 0x610c205a.
+- ZIP precedenti originali e BOLD congelati e SHA256 verificati.
+
+La stabilita del test statico e stata confermata dall'utente; la nuova griglia
+racing deve essere verificata sul pannello prima di dichiarare risolto lo sfarfallio.
+
+Compilazione TEST01 BOLD con ESPHome 2026.7.3 superata. Renderer/glifi reali,
+DELTA, blink e BEST LAP verificati. Sorgenti compilati confrontati byte per byte.

@@ -1,7 +1,7 @@
 esphome:
   name: goats-racing-delta-test01
-  friendly_name: GOATS RACING DELTA TEST 01 BOLD
-  comment: "RACING DELTA TEST 01 BOLD: AUTO 60s, CSV riepilogo giri senza tracce GPS"
+  friendly_name: GOATS RACING DELTA TEST 01 BOLD 4PX
+  comment: "RACING DELTA TEST 01 BOLD 4PX: AUTO 60s, CSV riepilogo giri senza tracce GPS"
 
 esp32:
   board: esp32-s3-devkitc-1
