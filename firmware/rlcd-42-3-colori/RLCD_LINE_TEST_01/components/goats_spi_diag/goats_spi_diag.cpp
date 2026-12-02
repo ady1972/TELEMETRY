@@ -1,6 +1,6 @@
-#include "goats_line_pattern.h"
 #define GOATS_RC33_STEP1_IMPL
 #include "goats_spi_diag.h"
+#include "goats_line_pattern.h"
 #include "esphome/core/log.h"
 #include "goats_track_catalog.h"
 #include "goats_laptimer.h"
