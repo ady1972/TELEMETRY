@@ -1,5 +1,13 @@
 # RACING DELTA TEST 01 — 30 novembre 2026
 
+## TEST01 BOLD 4PX — 02/12/2026
+
+- Tutti i divisori orizzontali/verticali e bordo esterno: singoli tratti 4px.
+- Rimossi bordi delle singole celle e doppi tratti affiancati.
+- Fondi rossi disegnati entro la nuova griglia; popup bordato 4px.
+- Bold, GNSS, core, sessioni, CSV, profilo LCD e refresh invariati.
+
+
 ## TEST01 BOLD — 01/12/2026
 
 - Caratteri rinforzati come TEST02, anche velocita, delta e testi verticali.

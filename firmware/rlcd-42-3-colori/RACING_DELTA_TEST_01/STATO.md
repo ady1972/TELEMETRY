@@ -1,3 +1,10 @@
+# Stato revisione TEST01 BOLD 4PX
+
+Utente: nessuna linea del diagnostico statico 1/2/3/4px sfarfalla.
+Richiesta: griglia racing con singole linee 4px al posto dei bordi sottili
+adiacenti. Implementata; conferma hardware sulla racing ancora necessaria.
+Il risultato statico non certifica la stabilita del disegno dinamico.
+
 # Stato revisione TEST01 BOLD
 
 Richiesta utente: interrompere per ora le prove di sfarfallio e modificare

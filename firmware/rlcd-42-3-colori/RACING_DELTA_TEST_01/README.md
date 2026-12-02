@@ -1,4 +1,4 @@
-# RACING DELTA TEST 01 BOLD
+# RACING DELTA TEST 01 BOLD 4PX
 
 **Base funzionante di riferimento con profilo Osptek stabile e basso contrasto noto**,
 su indicazione dell’utente del 1 dicembre 2026.
@@ -108,3 +108,16 @@ Nessun test parziale o diagnostico A/B incorporato. Sfarfallio lasciato in pausa
 Il vecchio ZIP RACING_DELTA_TEST_01_ESPHOME.zip rimane congelato senza grassetto
 aggiuntivo; per questa revisione usare il nuovo ZIP BOLD. Il tag
 `rlcd-racing-delta-test01-base` conserva anche i sorgenti originali.
+
+## Linee singole 4px — 02/12/2026
+
+Tutti i divisori e il bordo esterno della racing sono una griglia condivisa
+con tratti pieni da 4 pixel, disegnata sopra i fondi colorati. Eliminati i
+bordi affiancati delle singole celle. Anche il bordo del popup ULTIMO GIRO
+usa un singolo tratto 4px. Icona batteria e caratteri bold conservati.
+
+[Nuovo pacchetto completo BOLD 4PX](download/RACING_DELTA_TEST_01_BOLD_4PX_ESPHOME.zip).
+I precedenti ZIP rimangono congelati. GNSS, racing e refresh invariati.
+Il test statico delle linee e risultato stabile secondo l'utente; la nuova
+racing deve ancora essere verificata sul display. Non dichiarare eliminato
+lo sfarfallio nella racing prima di questa prova.

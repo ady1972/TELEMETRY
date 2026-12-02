@@ -3,6 +3,21 @@
 // Racing body from firmware/rlcd-42/goats_rlcd_rc3_3.yaml; coordinate/font parity
 // checked by tests. Canvas only paints the DIAG3 framebuffer, no hardware owner.
 namespace goats_step2_render {
+// One filled 4px stroke per divider; no adjacent per-cell outlines.
+template<class Canvas,class Color> void border4(Canvas &it,int x,int y,int w,int h,Color ink){
+ it.filled_rectangle(x,y,w,4,ink);it.filled_rectangle(x,y+h-4,w,4,ink);
+ it.filled_rectangle(x,y+4,4,h-8,ink);it.filled_rectangle(x+w-4,y+4,4,h-8,ink);
+}
+template<class Canvas,class Color> void grid4(Canvas &it,Color ink){
+ it.filled_rectangle(0,0,400,4,ink);
+ it.filled_rectangle(0,4,4,260,ink);it.filled_rectangle(396,4,4,260,ink);
+ it.filled_rectangle(0,264,400,4,ink);
+ it.filled_rectangle(0,89,400,4,ink);
+ it.filled_rectangle(0,129,400,4,ink);
+ it.filled_rectangle(132,93,4,36,ink);it.filled_rectangle(265,93,4,36,ink);
+ it.filled_rectangle(186,133,4,131,ink);
+ it.filled_rectangle(4,196,182,4,ink);
+}
 template<class Canvas,class Font> void draw(Canvas &it,Font **fonts,uint32_t now,bool screen_delta_mode){
  using esphome::Color;using esphome::display::TextAlign;
  const auto W=esphome::display::COLOR_ON;
@@ -26,7 +41,7 @@ template<class Canvas,class Font> void draw(Canvas &it,Font **fonts,uint32_t now
  };
 // Barra inferiore: GPS a sinistra, circuito al centro, batteria ingrandita a destra.
 // Solo rendering: nessuna modifica a UART/UBX/GPS.
-it.line(0,267,399,267,W);
+// Footer separator belongs to the single shared grid below.
 char gps_label[48];
 if(fresh_pvt && fresh_sat && fresh_dop && s.hdop>=0.0f && s.hdop<99.0f)
   snprintf(gps_label,sizeof(gps_label),"GPS %u/%u - H:%.2f",(unsigned)s.used,(unsigned)s.seen,s.hdop);
@@ -78,7 +93,7 @@ const std::string lap=fmt_ms(lap_ms);
 if(!screen_delta){
 const bool invert_delta=delta_negative && (!post_blink || post_visible);
 if(invert_delta) it.filled_rectangle(1,133,185,64,R);
-else it.rectangle(1,133,185,64,W);
+
 const Color delta_ink=invert_delta?B:W;
 static const uint8_t label_delta[] = {0x00,0x00,0xE0,0x3F,0x87,0xBC,0x60,0xC6,0x04,0x60,0xC3,0xFC,0x3F,0x80,0x00,0x00,0x43,0x9C,0x7F,0x86,0x60,0x66,0x07,0xFC,0x7F,0xC0,0x00,0x00,0x07,0xFC,0x7F,0xC0,0x00,0x00,0x02,0x7C,0x67,0xC6,0x64,0x60,0xC6,0x0C,0x3F,0xC1,0xF8,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x0C,0x07,0xC3,0xF0,0x71,0x07,0x90,0x1F,0x80,0x3C,0x00,0x46,0x00,0x60,0x07,0xFC,0x7F,0xC6,0x00,0x60,0xC6,0x0C,0x00,0xC0,0x0C,0x7F,0xC7,0xFC,0x00,0x00,0x0C,0x64,0xC6,0x4C,0x64,0xC7,0xFC,0x7F,0xC0,0x00,0x00,0x01,0xF8,0x3F,0x86,0x0C,0x60,0xC6,0x0C,0x7F,0xC7,0xFC,0x00,0x00,0x00};
 for(int py=0;py<72;++py) for(int px=0;px<12;++px){
@@ -102,7 +117,7 @@ if(post_visible){
   }
 }
 }else{
-  it.rectangle(1,133,185,64,W);
+
   // LAP TIME ruotato a sinistra, allineato alla stessa fascia di BEST LAP.
   static const uint8_t label_lap_time[] = {0x00,0x00,0x00,0xC0,0x6C,0xC6,0xCC,0x6C,0xC6,0xFF,0xEF,0xFE,0x00,0x0F,0xFE,0xFF,0xEF,0xFE,0x7E,0x00,0x7E,0x01,0xE1,0xFC,0xFC,0x0F,0xFE,0xFF,0xE0,0x00,0x00,0x0F,0xFE,0xFF,0xE0,0x00,0xC0,0x0C,0x00,0xC0,0x0F,0xFE,0xFF,0xEC,0x00,0xC0,0x08,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x38,0x07,0xC0,0xC6,0x0C,0x60,0xC6,0x0F,0xFE,0xFF,0xE0,0x00,0x00,0x20,0x1E,0x1F,0xEF,0xF8,0xF1,0x8F,0xF8,0x1F,0xE0,0x1E,0x00,0x20,0x06,0x00,0x60,0x06,0x00,0x6F,0xFE,0xFF,0xE0,0x00};
   for(int py=0;py<60;++py) for(int px=0;px<12;++px){
@@ -120,7 +135,7 @@ if(post_visible){
   }
 }
 // Best Lap: identico riquadro/layout, tempo preso dal motore giri TEST B.
-it.rectangle(1,200,185,64,W);
+
 static const uint8_t label_best[] = {0x00,0x00,0x00,0x3C,0x07,0xE0,0x66,0x06,0x60,0x7F,0xC7,0xFC,0x00,0x00,0x00,0x00,0xC0,0x7C,0x3F,0x07,0x10,0x79,0x01,0xF8,0x03,0xC0,0x0C,0x00,0xC0,0x0C,0x00,0xC7,0xFC,0x7F,0xC0,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x06,0x00,0x60,0x07,0xFC,0x7F,0xC6,0x00,0x60,0x06,0x00,0x03,0x86,0x7C,0x66,0xC6,0xC4,0x7C,0xC3,0xCC,0x00,0x00,0x00,0x00,0xC6,0x4C,0x64,0xC6,0x4C,0x7F,0xC7,0xFC,0x00,0x00,0x00,0x3F,0xC7,0xFC,0x64,0xC6,0x4C,0x7F,0xC7,0xFC,0x00,0x00,0x00};
 for(int py=0;py<60;++py) for(int px=0;px<12;++px){
   const int bi=py*12+px;
@@ -129,7 +144,7 @@ for(int py=0;py<60;++py) for(int px=0;px<12;++px){
 const std::string best=fmt_ms(goats_laptimer_best_lap_ms());
 it.print(108,232,choose_font(best.c_str(),150,56),W,TextAlign::CENTER,best.c_str());
 // Velocita' piu stretta, DELTA e BEST di pari altezza.
-it.rectangle(189,133,210,131,W);
+
 it.print(197,138,fonts[1],W,TextAlign::TOP_LEFT,"VELOCITA'");
 char speed_text[20];
 const float speed=fresh_pvt? (s.speed_kmh<3.0f?0.0f:s.speed_kmh):0.0f;
@@ -137,7 +152,7 @@ snprintf(speed_text,sizeof(speed_text),"%.0f",speed);
 it.print(294,201,choose_font(speed_text,194,102),W,TextAlign::CENTER,speed_text);
 it.print(389,258,fonts[1],W,TextAlign::BOTTOM_RIGHT,"km/h");
 // Lap time and sectors retain RC3.3 geometry; only the visible clock is smoothed.
-it.rectangle(1,1,398,128,W);
+
 if(!screen_delta){
   it.print(9,4,fonts[0],W,TextAlign::TOP_LEFT,"LAP TIME");
   it.print(202,50,choose_font(lap.c_str(),382,87),W,TextAlign::CENTER,lap.c_str());
@@ -159,8 +174,11 @@ for(int i=0;i<3;++i){
   const float delta=goats_laptimer_sector_display_delta_seconds((size_t)i,now);
   const bool valid=std::isfinite(delta);
   const bool faster=valid && delta < -0.0005f;
-  it.rectangle(left,top,width,height,W);
-  if(faster) it.filled_rectangle(left+1,top+1,width-2,height-2,R);
+
+  if(faster){
+    const int inner_left[3]={4,136,269},inner_width[3]={128,129,127};
+    it.filled_rectangle(inner_left[i],93,inner_width[i],36,R);
+  }
   const auto ink=faster?B:W;
   if(valid){
     char delta_text[20];
@@ -170,6 +188,8 @@ for(int i=0;i<3;++i){
     it.printf(left+width/2,top+height/2,fonts[2],ink,TextAlign::CENTER,"S%d",i+1);
   }
 }
+// Compose all fills/text first, then draw one shared grid with clean junctions.
+grid4(it,W);
 const char *track="NO TRACK";
 if(b.active_track>=0 && b.active_track<(int)b.tracks.size())
   track=b.tracks[b.active_track].name.c_str();
@@ -177,7 +197,7 @@ if(b.active_track>=0 && b.active_track<(int)b.tracks.size())
 // Post-giro popup (non confondere con il timer in-line).
 if(post && goats_ui::mode()==1 && !goats_ui::settings() && !goats_ui::best_active(now)){
   it.filled_rectangle(34,90,332,130,B);
-  it.rectangle(34,90,332,130,W);
+  border4(it,34,90,332,130,W);
   it.print(200,98,fonts[2],W,TextAlign::TOP_CENTER,"ULTIMO GIRO");
   char tt[24]; snprintf(tt,sizeof(tt),"%lu:%02lu.%03lu",
     (unsigned long)(goats_ui::last_ms()/60000U),
