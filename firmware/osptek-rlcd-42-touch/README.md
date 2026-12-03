@@ -5,6 +5,40 @@ Il pannello Osptek 4,2″ touch ricevuto è riflettivo a tre colori
 la **YDP420HT005-V3**, con ST7306 via SPI e FT3269 via I²C. Verificare la sigla
 sul flat del pannello ricevuto. [Scheda Osptek della variante tricolore](https://github.com/osptek/display-rlcd-4.2inch-300x400/tree/main/versions/YDP420HT005-V3).
 
+## V0.0.6 · Cronometro, bandiera touch e chiusura senza microSD
+
+[Binario factory per flash USB a `0x0`](GOATS_OSPTEK_V006/download/GOATS_OSPTEK_V006.factory.bin)
+· [ZIP ESPHome autonomo](GOATS_OSPTEK_V006/download/GOATS_OSPTEK_V006_ESPHOME.zip)
+· [Checksum SHA-256](GOATS_OSPTEK_V006/download/SHA256SUMS.txt).
+
+La build factory è configurata **senza microSD**, per il prototipo con
+slot non saldato. Per una scheda con lettore SDMMC installato, impostare
+`sd_enabled: "true"` in `goats_osptek_42_touch_v006.yaml` e ricompilare.
+Il firmware prova il mount una volta all'avvio. Se si inserisce la
+scheda dopo l'accensione, riavviare per rilevarla.
+
+- Il cronometro visivo legge il tempo monotono a ogni frame. Il punto
+  di partenza resta quello impostato dal motore RC3.3 al passaggio
+  sul traguardo. Il ridisegno è richiesto ogni 100 ms. L'invio SPI
+  elabora solo le righe variate in tranche di circa 2 ms, senza
+  cambiare il refresh fisico nominale ST7306 di 8 Hz.
+- Durante la sessione appare una **bandiera a scacchi in alto a destra**.
+  Un tocco apre la stessa conferma della pressione prolungata di MENU.
+  **TORNA ALLA TELEMETRIA** lascia in corso la sessione.
+- Senza SD, **SALVA E TERMINA** mostra subito **MICROSD NON DISPONIBILE**.
+  Si può tornare alla scelta o proseguire con **TERMINA SENZA SALVARE**.
+  Lo scarto elimina dall'indice NVS solo i giri della sessione corrente.
+  Se erano già stati aperti file di sessione su SD, lo scarto tenta di
+  chiuderli e rimuoverli, senza eseguire il salvataggio o l'esportazione.
+
+Sulla porta USB-UART, `TOUCH_DIAG` misura rilascio, azione e inizio del
+disegno della conferma, `SAVE_DIAG` misura la chiusura e `LCD_DIAG`
+riporta la durata massima di un frame e i frame saltati. Con SD attiva
+le operazioni FatFS, inclusi sync e chiusura dei file, possono ancora
+bloccarsi durante l'accesso alla scheda. Verificare su hardware la
+cadenza effettiva del display, la reattività touch, tre sessioni
+consecutive e un salvataggio completo con microSD FAT32.
+
 ## V0.0.5 · Lap timer RC3.3 con touch
 
 Porting di [RLCD RC3.3](../rlcd-42/goats_rlcd_rc3_3.yaml) dalla revisione
