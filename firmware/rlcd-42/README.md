@@ -1,5 +1,18 @@
 # GOATS RLCD 4.2"
 
+## RC3.4 — Circuiti in ordine alfabetico
+
+Unica modifica funzionale: elenco CIRCUITI ordinato alfabeticamente,
+senza distinguere maiuscole e minuscole. Identificazione RC3.4 coerente
+su splash, Info e intestazione del binario.
+
+[ZIP completo per ESPHome](GOATS_RLCD_RC3_4/download/GOATS_RLCD_RC3_4_ESPHOME.zip) ·
+[Configurazione ESPHome](goats_rlcd_rc3_4.yaml) ·
+[Note e installazione](GOATS_RLCD_RC3_4/LEGGIMI.md).
+Aprire `goats_rlcd_rc3_4.yaml` tenendo la cartella `GOATS_RLCD_RC3_4` accanto.
+Compilazione e verifiche software superate; collaudo hardware da eseguire.
+La pubblicazione nel catalogo firmato del Manager è ancora pendente.
+
 ## RC3.3 — Schermata di avvio
 
 Lo splash copre la vecchia dicitura incorporata nel logo e mostra la stessa

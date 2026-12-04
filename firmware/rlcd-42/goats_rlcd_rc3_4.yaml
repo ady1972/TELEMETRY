@@ -56,6 +56,8 @@ esp32:
     components:
       - espressif/esp_tinyusb^2.0.1
     sdkconfig_options:
+      CONFIG_APP_PROJECT_VER_FROM_CONFIG: "y"
+      CONFIG_APP_PROJECT_VER: '"${firmware_version}"'
       CONFIG_TINYUSB_MSC_ENABLED: "y"
       CONFIG_TINYUSB_MSC_BUFSIZE: "8192"
 
