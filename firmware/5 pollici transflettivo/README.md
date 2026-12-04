@@ -1,5 +1,14 @@
 # GOATS RT - 5 pollici transflettivo
 
+## Verifica GPS basata sulla RLCD monocromatica RC3.3
+
+- YAML: [`goats_5_rc3_3_gps.yaml`](goats_5_rc3_3_gps.yaml).
+- [ZIP pronto per ESPHome e binario USB](GOATS_5_RC3_3_GPS/download/GOATS_5_RC3_3_GPS_ESPHOME.zip).
+- [Collegamenti e verifiche](GOATS_5_RC3_3_GPS/README.md).
+
+Variante per la sola verifica GPS, senza pulsanti o microSD. Parser originale
+RC3.3 monocromatico, RX17 passivo a 230400 baud, nessun TX GPS e luce al 50%.
+
 ## Nuova variante diagnostica GPS DIAG3
 
 - YAML: [`goats_5_gps_diag3.yaml`](goats_5_gps_diag3.yaml).

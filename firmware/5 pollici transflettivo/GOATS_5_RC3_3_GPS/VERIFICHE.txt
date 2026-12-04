@@ -1,0 +1,26 @@
+GOATS 5 RC3.3-GPS - verifica del 4 dicembre 2026
+
+Base: RLCD 4.2 monocromatica RC3.3, commit
+89667c5f1ef2cec34c809e1c852c75da1a7b9abd.
+Scope confermato dall'utente: sola verifica GPS, senza pulsanti e microSD.
+
+PASS - m9n_passive.h byte per byte identico al parser RC3.3 originale.
+PASS - test host del componente effettivo con ASan/UBSan:
+       UART fissa e passiva, UBX frammentati, stato fix, velocita' zero,
+       HDOP, conteggi C/N0 e costellazioni, scadenze PVT/SAT/DOP,
+       checksum errati, duplicati iTOW, budget 4096 e rollover del timer.
+       Nessuna scrittura UART o modifica del baud osservata.
+PASS - configurazione ESPHome risolta:
+       RX17 senza TX, 230400 baud, buffer 8192, poll 10ms, luce 50%,
+       RGB 800x480 a 32,4 MHz, pagina unica e nessuna rete/touch/pulsante.
+PASS - controllo larghezza dei font sulle righe con contatori massimi.
+PASS - compilazione ESPHome 2026.11.2 / ESP-IDF 5.5.6:
+       config_hash=0x6b14a389
+       RAM statica: 62611 byte; applicazione flash: 567743 byte.
+
+Factory USB offset 0x0: 633392 byte.
+SHA256 474b9b89750390e8d2cb7e31fc3e3317bc1e7de498faa88f453d2d35c134f886
+
+La variante e' diagnostica: nessun motore giri, SD, sessione o Manager.
+Ricevitore gia' configurato UBX 230400 / 25 Hz come richiesto dalla RC3.3.
+Nessun test hardware: fix GNSS e stabilita' del pannello da collaudare.
