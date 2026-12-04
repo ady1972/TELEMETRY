@@ -1,5 +1,13 @@
 # GOATS RT — RLCD 4.2 a tre colori
 
+## Prova profilo LCD V006 sul non touch
+
+[RACING DELTA V006 LCD TEST 01](RACING_DELTA_V006_LCD_TEST_01/README.md):
+sequenza LCD completa del touch V006 (LPM8), compensazione pixel per sender
+completo, bold e griglia 4px. [YAML ESPHome](goats_racing_delta_v006_lcd_test_01.yaml).
+Variante sperimentale, validazione sul pannello richiesta; TEST01 invariata.
+
+
 ## Variante OSPTEK BOLD da provare
 
 [RACING DELTA TEST 02 OSPTEK BOLD](RACING_DELTA_TEST_02_OSPTEK_BOLD/README.md):
