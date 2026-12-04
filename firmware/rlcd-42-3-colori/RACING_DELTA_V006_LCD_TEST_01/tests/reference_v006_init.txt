@@ -24,4 +24,3 @@ void OsptekPanel::init_lcd_() {
   this->command_(0x29);
   delay(200);
 }
-

@@ -12,3 +12,7 @@
 
 La verifica software non misura contrasto, orientamento fisico del vetro o
 sfarfallio: conferma sul display non touch necessaria prima della promozione.
+
+Compilazione ESPHome 2026.7.3 superata, config hash 0x80f3fdf1.
+Sorgenti compilati confrontati byte per byte; tabella partizioni identica alla
+TEST01. Integrita ZIP/SHA256 e configurazione ESPHome estratta verificate.
