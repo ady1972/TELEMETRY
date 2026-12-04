@@ -1,0 +1,6 @@
+{
+  "base_commit": "89667c5f1ef2cec34c809e1c852c75da1a7b9abd",
+  "base_yaml": "firmware/rlcd-42/goats_rlcd_rc3_3.yaml",
+  "parser": "firmware/rlcd-42/GOATS_RLCD_RC3_3/m9n_passive.h",
+  "parser_sha256": "68899fe4b600ac158e050727921bafdfd7b0fe6310ff6c7ce4026586d61acc84"
+}

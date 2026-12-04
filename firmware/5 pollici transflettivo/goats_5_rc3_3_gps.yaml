@@ -1,0 +1,275 @@
+# GOATS 5 transflettivo - sola verifica GPS, base RLCD 4.2 monocromatica RC3.3.
+# GPS TX -> GPIO17; RX GPS scollegato, GND comune. Ricevitore gia configurato.
+esphome:
+  name: goats-5-rc33-gps
+  friendly_name: GOATS 5 RC3.3 GPS
+  project:
+    name: goats.rc33_gps_5
+    version: "RC3.3-GPS"
+  on_boot:
+    priority: -100
+    then:
+      - light.turn_on:
+          id: backlight
+          brightness: 50%
+      - lvgl.resume:
+
+substitutions:
+  pclk: 32.4MHz
+
+esp32:
+  board: esp32-s3-devkitc-1
+  variant: esp32s3
+  flash_size: 16MB
+  cpu_frequency: 240MHz
+  framework:
+    type: esp-idf
+    sdkconfig_options:
+      CONFIG_ESP32S3_DATA_CACHE_64KB: "y"
+      CONFIG_ESP32S3_DATA_CACHE_LINE_64B: "y"
+      CONFIG_LCD_RGB_ISR_IRAM_SAFE: "y"
+    advanced:
+      execute_from_psram: true
+
+psram:
+  mode: octal
+  speed: 80MHz
+
+# La USB "UART" della scheda passa da un CH340C su UART0.
+# La USB nativa dell'ESP32-S3 usa GPIO19/20, che qui sono riservati al touch.
+logger:
+  hardware_uart: UART0
+  level: INFO
+
+# Nessun Wi-Fi/OTA: diagnostica via USB UART0.
+
+external_components:
+  - source:
+      type: local
+      path: GOATS_5_RC3_3_GPS/components
+
+# UART passiva originale RC3.3; cambia soltanto RX1 -> RX17 per la board 5 pollici.
+uart:
+  - id: gps_uart
+    rx_pin: GPIO17
+    baud_rate: 230400
+    rx_buffer_size: 8192
+
+goats_rc33_gps:
+  id: gnss
+  uart_id: gps_uart
+  update_interval: 10ms
+
+output:
+  - platform: ledc
+    id: bl_pwm
+    pin: GPIO2
+    frequency: 1000Hz
+
+light:
+  - platform: monochromatic
+    name: "Retroilluminazione"
+    id: backlight
+    output: bl_pwm
+    gamma_correct: 1.0
+    default_transition_length: 0s
+    restore_mode: ALWAYS_OFF
+
+# ---------------------------------------------------------------------
+#  Display RGB565 parallelo
+# ---------------------------------------------------------------------
+display:
+  - platform: mipi_rgb
+    id: lcd
+    model: RPI
+    dimensions:
+      width: 800
+      height: 480
+    color_order: RGB
+    pclk_frequency: ${pclk}
+    pclk_inverted: true
+    # Profilo gia' usato sul 5 pollici: totale 1000 x 540, 60 Hz
+    hsync_pulse_width: 24
+    hsync_back_porch: 136
+    hsync_front_porch: 40
+    vsync_pulse_width: 2
+    vsync_back_porch: 21
+    vsync_front_porch: 37
+    de_pin: GPIO40
+    hsync_pin: GPIO39
+    vsync_pin: GPIO41
+    pclk_pin: GPIO42
+    data_pins:
+      red: [45, 48, 47, 21, 14]        # R3..R7 del pannello
+      green: [5, 6, 7, 15, 16, 4]      # G2..G7
+      blue: [8, 3, 46, 9, 1]           # B3..B7
+    auto_clear_enabled: false
+    update_interval: never
+
+# Unica pagina sempre visibile: nessun tasto o touch richiesto.
+font:
+  - file: "gfonts://Roboto Mono@700"
+    id: diag_font
+    size: 20
+    bpp: 4
+  - file: "gfonts://Roboto Mono@700"
+    id: diag_value
+    size: 44
+    bpp: 4
+  - file: "gfonts://Roboto Mono@700"
+    id: diag_small
+    size: 18
+    bpp: 4
+  - file: "gfonts://Roboto Mono@700"
+    id: diag_speed
+    size: 72
+    bpp: 4
+
+lvgl:
+  id: ui
+  displays: [lcd]
+  paused: false
+  full_refresh: false
+  refresh_interval: 33ms
+  buffer_size: 25%
+  default_font: diag_font
+  text_color: 0x000000
+  on_draw_end:
+    - lambda: |-
+        id(draw_count)++;
+        id(last_draw_ms) = ::millis();
+  pages:
+    - id: gps_page
+      bg_color: 0xFFFFFF
+      scrollable: false
+      widgets:
+        - label:
+            x: 12
+            y: 6
+            text: "GOATS 5 - RC3.3 GPS / SOLO DIAGNOSTICA"
+        - label:
+            id: status
+            x: 12
+            y: 38
+            text: "ATTESA DATI GPS - RX17 / 230400"
+        - label: {x: 12, y: 82, text: "VISTI"}
+        - label: {x: 210, y: 82, text: "USATI"}
+        - label: {x: 408, y: 82, text: "HDOP"}
+        - label: {x: 610, y: 82, text: "KM/H"}
+        - label:
+            id: visible
+            x: 12
+            y: 112
+            text: "--"
+            text_font: diag_value
+        - label:
+            id: used
+            x: 210
+            y: 112
+            text: "--"
+            text_font: diag_value
+        - label:
+            id: hdop
+            x: 408
+            y: 112
+            text: "--"
+            text_font: diag_value
+        - label:
+            id: speed
+            x: -12
+            y: 112
+            align: TOP_RIGHT
+            text: "--"
+            text_font: diag_speed
+        - label:
+            id: stability
+            x: 12
+            y: 214
+            text: ""
+        - label:
+            id: transport
+            text_font: diag_small
+            x: 12
+            y: 280
+            text: ""
+        - label:
+            id: ages
+            x: 12
+            y: 346
+            text: ""
+        - label:
+            id: display_status
+            x: 12
+            y: 380
+            text: ""
+        - label:
+            id: constellations
+            x: 12
+            y: 412
+            text: ""
+        - label:
+            x: 12
+            y: 446
+            text: "RX17 | 230400 FISSI | PASSIVO | LUCE 50%"
+
+globals:
+  - id: draw_count
+    type: uint32_t
+    initial_value: '0'
+  - id: last_draw_ms
+    type: uint32_t
+    initial_value: '0'
+
+interval:
+  - interval: 1s
+    then:
+      - lvgl.label.update:
+          id: status
+          text: !lambda return id(gnss).status_text();
+      - lvgl.label.update:
+          id: visible
+          text: !lambda return id(gnss).visible_text();
+      - lvgl.label.update:
+          id: used
+          text: !lambda return id(gnss).used_text();
+      - lvgl.label.update:
+          id: hdop
+          text: !lambda return id(gnss).hdop_text();
+      - lvgl.label.update:
+          id: speed
+          text: !lambda return id(gnss).speed_text();
+          text_font: !lambda |-
+            const auto s = id(gnss).speed_text();
+            return s.size() <= 4 ? id(diag_speed) :
+              (s.size() <= 6 ? id(diag_value) : id(diag_font));
+      - lvgl.label.update:
+          id: stability
+          text: !lambda return id(gnss).position_text();
+      - lvgl.label.update:
+          id: transport
+          text: !lambda return id(gnss).transport_text();
+      - lvgl.label.update:
+          id: ages
+          text: !lambda return id(gnss).age_text();
+      - lvgl.label.update:
+          id: display_status
+          text: !lambda |-
+            char b[100];
+            snprintf(b, sizeof(b), "UP %lu s | DRAW %lu | ETA DRAW %lu ms",
+              (unsigned long)(::millis()/1000), (unsigned long)id(draw_count),
+              (unsigned long)(::millis()-id(last_draw_ms)));
+            return std::string(b);
+      - lvgl.label.update:
+          id: constellations
+          text: !lambda return id(gnss).detail_text();
+  - interval: 10s
+    then:
+      - if:
+          condition:
+            lambda: return id(ui).is_paused();
+          then:
+            - lvgl.resume:
+      - lambda: |-
+          ESP_LOGI("display_rc33", "draw=%lu age=%lu ms paused=%d",
+            (unsigned long)id(draw_count), (unsigned long)(::millis()-id(last_draw_ms)),
+            id(ui).is_paused());
