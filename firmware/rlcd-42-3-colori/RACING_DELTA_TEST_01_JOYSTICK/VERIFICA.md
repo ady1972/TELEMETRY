@@ -12,3 +12,7 @@
 
 Richiesto collaudo hardware di contatti, direzioni, navigazione e GPS.
 Questa aggiunta non certifica l'eliminazione dello sfarfallio.
+
+Compilazione ESPHome 2026.7.3 superata, config hash 0x10f9c164.
+Sorgenti compilati confrontati byte per byte; tabella partizioni identica alla
+TEST01. Integrita ZIP/SHA256 e configurazione ESPHome estratta verificate.
