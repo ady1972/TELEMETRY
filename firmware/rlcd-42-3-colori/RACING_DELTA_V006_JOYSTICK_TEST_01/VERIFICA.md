@@ -13,3 +13,7 @@
 
 Richiesto collaudo hardware di contatti reali, direzioni, navigazione e GPS.
 Il profilo LCD resta sperimentale; sfarfallio non dichiarato risolto.
+
+Compilazione ESPHome 2026.7.3 superata, config hash 0x4834a40e.
+Sorgenti compilati confrontati byte per byte; tabella partizioni identica alla
+TEST01. Integrita ZIP/SHA256 e configurazione ESPHome estratta verificate.
