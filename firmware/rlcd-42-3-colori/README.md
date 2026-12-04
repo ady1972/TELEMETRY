@@ -1,5 +1,13 @@
 # GOATS RT — RLCD 4.2 a tre colori
 
+## TEST01 con joystick digitale
+
+[RACING DELTA TEST 01 JOYSTICK](RACING_DELTA_TEST_01_JOYSTICK/README.md):
+base goats_racing_delta_test_01 BOLD4PX, profilo HPM32 originale e menu joystick.
+[Schema PDF](RACING_DELTA_TEST_01_JOYSTICK/SCHEMA_COLLEGAMENTI_JOYSTICK.pdf)
+e [YAML](goats_racing_delta_test_01_joystick.yaml). Variante da collaudare.
+
+
 ## Variante OSPTEK BOLD da provare
 
 [RACING DELTA TEST 02 OSPTEK BOLD](RACING_DELTA_TEST_02_OSPTEK_BOLD/README.md):
