@@ -1,5 +1,14 @@
 # GOATS RT — RLCD 4.2 a tre colori
 
+## Non touch V006 con joystick digitale
+
+[RACING DELTA V006 JOYSTICK TEST 01](RACING_DELTA_V006_JOYSTICK_TEST_01/README.md):
+5vie su GPIO4/5/6/15/7, menu, DELTA/LAP TIME, GPS e circuiti in sola lettura.
+[Schema PDF](RACING_DELTA_V006_JOYSTICK_TEST_01/SCHEMA_COLLEGAMENTI_JOYSTICK.pdf)
+e [YAML](goats_racing_delta_v006_joystick_test_01.yaml). Variante da collaudare;
+TEST01 e precedente test LCD invariati.
+
+
 ## Prova profilo LCD V006 sul non touch
 
 [RACING DELTA V006 LCD TEST 01](RACING_DELTA_V006_LCD_TEST_01/README.md):
