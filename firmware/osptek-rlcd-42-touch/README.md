@@ -5,6 +5,16 @@ Il pannello Osptek 4,2″ touch ricevuto è riflettivo a tre colori
 la **YDP420HT005-V3**, con ST7306 via SPI e FT3269 via I²C. Verificare la sigla
 sul flat del pannello ricevuto. [Scheda Osptek della variante tricolore](https://github.com/osptek/display-rlcd-4.2inch-300x400/tree/main/versions/YDP420HT005-V3).
 
+## V0.0.7 · DELTA come schermata iniziale
+
+All'avvio Racing mostra **DELTA** se non c'è una preferenza salvata.
+La voce **MENU → OPZIONI GARA → MODALITA SCHERMATA** permette di salvare
+**DELTA** o **LAP TIME** come preferenza permanente.
+
+[Binario factory per flash USB a `0x0`](GOATS_OSPTEK_V007/download/GOATS_OSPTEK_V007.factory.bin)
+· [ZIP ESPHome autonomo](GOATS_OSPTEK_V007/download/GOATS_OSPTEK_V007_ESPHOME.zip)
+· [Checksum SHA-256](GOATS_OSPTEK_V007/download/SHA256SUMS.txt).
+
 ## V0.0.6 · Cronometro, bandiera touch e chiusura senza microSD
 
 [Binario factory per flash USB a `0x0`](GOATS_OSPTEK_V006/download/GOATS_OSPTEK_V006.factory.bin)
