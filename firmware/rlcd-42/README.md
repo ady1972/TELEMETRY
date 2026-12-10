@@ -1,5 +1,20 @@
 # GOATS RLCD 4.2"
 
+## RC3.6 — Eliminazione di un circuito dal laptimer
+
+In **Circuiti**, premere BOOT su un circuito e scegliere **Cancella**.
+La cancellazione dal catalogo locale richiede una conferma.
+[ZIP completo per ESPHome](GOATS_RLCD_RC3_6/download/GOATS_RLCD_RC3_6_ESPHOME.zip) ·
+[Configurazione ESPHome](goats_rlcd_rc3_6.yaml) ·
+[Istruzioni e comandi](GOATS_RLCD_RC3_6/LEGGIMI.md).
+
+## RC3.5 — Conferma circuito
+
+Dall’elenco **Circuiti**, BOOT apre le opzioni **Seleziona** e **Cancella**.
+[ZIP completo per ESPHome](GOATS_RLCD_RC3_5/download/GOATS_RLCD_RC3_5_ESPHOME.zip) ·
+[Configurazione ESPHome](goats_rlcd_rc3_5.yaml) ·
+[Istruzioni e comandi](GOATS_RLCD_RC3_5/LEGGIMI.md).
+
 ## RC3.4 — Circuiti in ordine alfabetico
 
 Unica modifica funzionale: elenco CIRCUITI ordinato alfabeticamente,
