@@ -1,5 +1,13 @@
 # GOATS RLCD 4.2"
 
+## RC3.6-PitWall — Distacchi live via BLE
+
+Per GOATS RLCD 4.2” monocromatico con PitWall Android 0.6.6.
+[ZIP completo per ESPHome](GOATS_RLCD_RC3_6_PITWALL/download/GOATS_RLCD_RC3_6_PITWALL_ESPHOME.zip) ·
+[Configurazione ESPHome](goats_rlcd_rc3_6_pitwall.yaml) ·
+[Istruzioni](GOATS_RLCD_RC3_6_PITWALL/LEGGIMI.md).
+Compilazione verificata. Collaudo su telefono e lap timer da eseguire.
+
 ## RC3.6 — Eliminazione di un circuito dal laptimer
 
 In **Circuiti**, premere BOOT su un circuito e scegliere **Cancella**.
