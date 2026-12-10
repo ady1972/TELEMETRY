@@ -1,5 +1,33 @@
 # GOATS RLCD 4.2"
 
+## RC3.6 — Eliminazione di un circuito dal laptimer
+
+In **Circuiti**, premere BOOT su un circuito e scegliere **Cancella**.
+La cancellazione dal catalogo locale richiede una conferma.
+[ZIP completo per ESPHome](GOATS_RLCD_RC3_6/download/GOATS_RLCD_RC3_6_ESPHOME.zip) ·
+[Configurazione ESPHome](goats_rlcd_rc3_6.yaml) ·
+[Istruzioni e comandi](GOATS_RLCD_RC3_6/LEGGIMI.md).
+
+## RC3.5 — Conferma circuito
+
+Dall’elenco **Circuiti**, BOOT apre le opzioni **Seleziona** e **Cancella**.
+[ZIP completo per ESPHome](GOATS_RLCD_RC3_5/download/GOATS_RLCD_RC3_5_ESPHOME.zip) ·
+[Configurazione ESPHome](goats_rlcd_rc3_5.yaml) ·
+[Istruzioni e comandi](GOATS_RLCD_RC3_5/LEGGIMI.md).
+
+## RC3.4 — Circuiti in ordine alfabetico
+
+Unica modifica funzionale: elenco CIRCUITI ordinato alfabeticamente,
+senza distinguere maiuscole e minuscole. Identificazione RC3.4 coerente
+su splash, Info e intestazione del binario.
+
+[ZIP completo per ESPHome](GOATS_RLCD_RC3_4/download/GOATS_RLCD_RC3_4_ESPHOME.zip) ·
+[Configurazione ESPHome](goats_rlcd_rc3_4.yaml) ·
+[Note e installazione](GOATS_RLCD_RC3_4/LEGGIMI.md).
+Aprire `goats_rlcd_rc3_4.yaml` tenendo la cartella `GOATS_RLCD_RC3_4` accanto.
+Compilazione e verifiche software superate; collaudo hardware da eseguire.
+La pubblicazione nel catalogo firmato del Manager è ancora pendente.
+
 ## RC3.3 — Schermata di avvio
 
 Lo splash copre la vecchia dicitura incorporata nel logo e mostra la stessa
