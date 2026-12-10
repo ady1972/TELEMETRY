@@ -1,12 +1,20 @@
 # GOATS RLCD 4.2"
 
-## RC3.6-PitWall — Distacchi live via BLE
+## RC3.6-PitWall.2 — QUALIFICHE e GARA
 
-Per GOATS RLCD 4.2” monocromatico con PitWall Android 0.6.6.
-[ZIP completo per ESPHome](GOATS_RLCD_RC3_6_PITWALL/download/GOATS_RLCD_RC3_6_PITWALL_ESPHOME.zip) ·
+Firmware per GOATS RLCD 4.2” monocromatico. **QUALIFICHE** mostra posizione e
+distacco dal leader. **GARA** mostra posizione e distacchi da chi precede e da
+chi segue. Il lap timer calcola delta, tempi giro e settori con la sua telemetria GNSS.
+Con PitWall 0.6.8 e PitWall Pilota 1.3 sono disponibili tutti i campi BLE.
+
+[ZIP completo per ESPHome](GOATS_RLCD_RC3_6_PITWALL/download/GOATS_RLCD_RC3_6_PITWALL_2_ESPHOME.zip) ·
+[Binari e checksum](GOATS_RLCD_RC3_6_PITWALL/download/) ·
 [Configurazione ESPHome](goats_rlcd_rc3_6_pitwall.yaml) ·
 [Istruzioni](GOATS_RLCD_RC3_6_PITWALL/LEGGIMI.md).
 Compilazione verificata. Collaudo su telefono e lap timer da eseguire.
+
+La revisione precedente resta disponibile come
+[ZIP RC3.6-PitWall](GOATS_RLCD_RC3_6_PITWALL/download/GOATS_RLCD_RC3_6_PITWALL_ESPHOME.zip).
 
 ## RC3.6 — Eliminazione di un circuito dal laptimer
 

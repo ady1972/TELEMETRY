@@ -1,6 +1,6 @@
 # RLCD monocromatico — versione del firmware condivisa con splash e Info.
 substitutions:
-  firmware_version: "RC3.6-PitWall"
+  firmware_version: "RC3.6-PitWall.2"
 
 # FASE2 R12.1 - LAP TIME in alto, DELTA/BEST/VELOCITA al centro, GPS/AUTO/BAT in basso
 # GOATS RLCD V1.5 — FASE 2 R12.1 — GPS GRANDE AUTO CENTRO — 2026-11-02
@@ -297,8 +297,8 @@ display:
           const char* names[]={"POST GIRO","AVVISO BEST LAP","FINE SESSIONE AUTO","MODALITA SCHERMATA","INDIETRO"};
           for(int i=0;i<5;i++) racing_row(80+i*34,32,names[i],cur==i,id(f20));
         } else if(page==15){
-          const char* names[]={"DELTA","LAP TIME","QUALIFICA"};
-          for(int i=0;i<3;i++) racing_row(85+i*53,48,names[i],cur==i,id(f28));
+          const char* names[]={"DELTA","LAP TIME","QUALIFICHE","GARA"};
+          for(int i=0;i<4;i++) racing_row(80+i*42,38,names[i],cur==i,id(f28));
         } else if(page==2){
           const char *m=goats_ui::mode()==0?"OFF":goats_ui::mode()==1?"POPUP":"LAMPEGGIO";
           std::string row0=std::string("MODALITA: ")+m;
@@ -465,7 +465,8 @@ display:
         const int inner=(bw-4)*pct/100;
         if(inner>0) it.filled_rectangle(bx+2,by+2,inner,bh-4,W);
       }
-      if(goats_screen_mode::mode()==goats_screen_mode::QUALIFICA){
+      const bool qualifying=goats_screen_mode::mode()==goats_screen_mode::QUALIFICHE;
+      if(qualifying || goats_screen_mode::mode()==goats_screen_mode::GARA){
         auto delta_text=[](float seconds){
           if(!std::isfinite(seconds))return std::string("—");
           char value[24];
@@ -481,23 +482,29 @@ display:
         const Color ink=ahead?B:W;
         it.print(79,20,id(f20),ink,TextAlign::CENTER,"DELTA GIRO");
         it.print(79,76,std::isfinite(delta)?choose_font(delta_value.c_str(),147,67):id(f28),ink,TextAlign::CENTER,delta_value.c_str());
-        it.print(280,20,id(f20),W,TextAlign::CENTER,"GIRO CORRENTE");
+        it.print(280,20,id(f20),W,TextAlign::CENTER,qualifying?"QUALIFICHE":"GARA");
         it.print(280,76,choose_font(current.c_str(),230,72),W,TextAlign::CENTER,current.c_str());
         it.line(0,125,399,125,W);
         const auto live=goats_pitwall::snapshot(now);
         const std::string pos=live.position?std::to_string(live.position):"—";
-        const std::string ahead_gap=goats_pitwall::format_gap(live.ahead);
-        const std::string behind_gap=goats_pitwall::format_gap(live.behind);
         const char* sector_labels[]={"S1","S2","S3"};
-        const char* labels[]={"POSIZIONE","DAVANTI","DIETRO"};
-        const std::string values[]={pos,ahead_gap,behind_gap};
         for(int i=0;i<3;i++){
-          const int x=200+i*80,y=148+i*40;
+          const int y=148+i*40;
           it.print(12,y,id(f20),W,TextAlign::CENTER_LEFT,sector_labels[i]);
           const auto split=delta_text(goats_laptimer_sector_display_delta_seconds(i,now));
           it.print(148,y,id(f28),W,TextAlign::CENTER_RIGHT,split.c_str());
-          it.print(x,145,id(f13),W,TextAlign::CENTER,labels[i]);
-          it.print(x,175,id(f20),W,TextAlign::CENTER,values[i].c_str());
+        }
+        auto live_field=[&](int x,const char *label,const std::string &value){
+          it.print(x,145,id(f13),W,TextAlign::CENTER,label);
+          it.print(x,175,id(f20),W,TextAlign::CENTER,value.c_str());
+        };
+        if(qualifying){
+          live_field(220,"POSIZIONE",pos);
+          live_field(340,"DISTACCO DAL PRIMO",goats_pitwall::format_gap(live.leader));
+        }else{
+          live_field(200,"POSIZIONE",pos);
+          live_field(280,"DAVANTI",goats_pitwall::format_gap(live.ahead));
+          live_field(360,"DIETRO",goats_pitwall::format_gap(live.behind));
         }
         it.line(161,199,399,199,W);
         it.print(220,215,id(f13),W,TextAlign::CENTER,"ULTIMO GIRO");

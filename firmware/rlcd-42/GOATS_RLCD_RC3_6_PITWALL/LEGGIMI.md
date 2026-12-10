@@ -17,7 +17,7 @@ precedente. I file delle sessioni e il catalogo sul PC restano disponibili.
 
 Tenere `goats_rlcd_rc3_6.yaml` accanto a `GOATS_RLCD_RC3_6` per ESPHome.
 
-## RC3.6-PitWall
+## RC3.6-PitWall.2
 
 Base RLCD 4.2” monocromatico: commit
 `d98ce91ffa8efd1920cd5c5cf43a2ac116e1dc6e` di `ady1972/TELEMETRY`,
@@ -36,7 +36,9 @@ cartella `firmware/rlcd-42`. Nel pacchetto PitWall il file d'ingresso
    mostra separatamente lo stato Apex e lo stato BLE. Su Android 8–11
    la scansione richiede il permesso di posizione e la posizione attiva.
 4. In Racing premere brevemente **KEY** per passare da DELTA a LAP TIME a
-   QUALIFICA. Per scegliere la schermata all’accensione usare
+   QUALIFICHE e GARA. In QUALIFICHE si vedono posizione e distacco dal primo.
+   In GARA si vedono posizione e distacchi da chi precede e da chi segue.
+   Per scegliere la schermata all’accensione usare
    **Opzioni gara → Modalità schermata**.
 5. Premere **Interrompi invio** a fine turno. Per cambiare telefono usare
    **Rimuovi associazione** in PitWall e **Cancella associazione** sull’RLCD.
@@ -51,11 +53,19 @@ GATT protetto da associazione BLE con codice e bond persistente. Servizio
 `6d6a0a88-4404-4381-9a4c-7621cee37102`. La scansione di associazione filtra
 l’UUID pubblicizzato `6d6a0a88-4404-4381-9a4c-7621cee37103`.
 
-Il frame v1 è di 8 byte in ordine little-endian. Il byte 0 contiene la versione,
-il byte 1 la validità (0 o 1), i byte 2–3 la posizione unsigned, 4–5 l’Interval
-della riga del team e 6–7 quello della riga successiva. Per ogni distacco, un
-intero signed non negativo esprime decimi di secondo, un valore negativo esprime
-giri e `-32768` indica assenza. PitWall invia a ogni cambiamento e ogni due
+La caratteristica legacy riceve il frame v1 da 8 byte. Le app aggiornate
+preferiscono la caratteristica `6d6a0a88-4404-4381-9a4c-7621cee37104`,
+che riceve il frame v2 da 10 byte. In entrambi i frame il byte 0 contiene la
+versione, il byte 1 la validità (0 o 1), i byte 2–3 la posizione unsigned,
+4–5 l’Interval della riga del team e 6–7 quello della riga successiva.
+Il frame v2 aggiunge ai byte 8–9 il Gap dal leader riportato da Apex.
+I campi a 16 bit sono little-endian. Un distacco non negativo esprime
+decimi di secondo, un valore negativo esprime giri e `-32768` indica assenza.
+Il leader ha un Gap di `0,0 s`. Con le app precedenti GARA mostra gli
+Interval e QUALIFICHE mostra la posizione. Per il Gap in QUALIFICHE
+serve PitWall 0.6.7 o PitWall Pilota 1.1.
+
+PitWall invia a ogni cambiamento e ogni due
 secondi. Il display azzera i campi live alla disconnessione o dopo 6,5 secondi
 senza frame. PitWall marca il feed scaduto dopo 30 secondi senza dati dal
 decoder Apex e passa a stato non valido se perde la rete mobile.

@@ -10,6 +10,10 @@
 // No serial communication with GPS; legacy SD/session menus are not enabled yet.
 namespace goats_gps_trace { void finish(bool); bool &recording(); }
 namespace goats_menu {
+inline constexpr goats_screen_mode::Mode RACING_MODES[]={
+  goats_screen_mode::DELTA,goats_screen_mode::LAP_TIME,
+  goats_screen_mode::QUALIFICHE,goats_screen_mode::GARA
+};
 inline constexpr int CLOSING_SCREEN=16;
 inline constexpr int TRACK_ACTION_SCREEN=17;
 inline constexpr int TRACK_DELETE_SCREEN=18;
@@ -74,7 +78,7 @@ inline void init(){guard_until()=millis()+1800;armed()=false;}
 inline void arm_if_ready(bool key_released, bool boot_released){
  if(screen()!=CLOSING_SCREEN && !armed() && (int32_t)(millis()-guard_until())>=0 && key_released && boot_released)armed()=true;
 }
-inline int count(){return (screen()==TRACK_ACTION_SCREEN || screen()==TRACK_DELETE_SCREEN)?2:screen()==1?7:screen()==BLUETOOTH_SCREEN?3:screen()==12?2:screen()==13?1:screen()==15?3:screen()==11?5:screen()==2?4:screen()==5?3:screen()==3?(int)goats_b::state().tracks.size():screen()==6?std::max(1,goats_archive::session_count()):screen()==7?std::max(1,goats_archive::laps_in_session(selected_session())):screen()==8?3:screen()==9?2:screen()==10?4:1;}
+inline int count(){return (screen()==TRACK_ACTION_SCREEN || screen()==TRACK_DELETE_SCREEN)?2:screen()==1?7:screen()==BLUETOOTH_SCREEN?3:screen()==12?2:screen()==13?1:screen()==15?4:screen()==11?5:screen()==2?4:screen()==5?3:screen()==3?(int)goats_b::state().tracks.size():screen()==6?std::max(1,goats_archive::session_count()):screen()==7?std::max(1,goats_archive::laps_in_session(selected_session())):screen()==8?3:screen()==9?2:screen()==10?4:1;}
 inline void move(int step){int n=count();if(n<=0)return;cursor()=(cursor()+step+n)%n;if(screen()==3)track_cursor()=cursor();}
 inline void key_press(){if(!armed())return; key_down()=millis();key_moved()=false;if(screen()!=0 && screen()!=4){move(1);key_moved()=true;}}
 inline void key_release(){if(!armed())return;uint32_t ms=millis()-key_down();if(key_moved()){key_moved()=false;return;}
@@ -146,8 +150,7 @@ inline void boot_release(){if(!armed())return;uint32_t held=millis()-boot_down()
    return;
  }
  if(screen()==15){
-   const goats_screen_mode::Mode modes[]={goats_screen_mode::DELTA,goats_screen_mode::LAP_TIME,goats_screen_mode::QUALIFICA};
-   if(goats_screen_mode::select(modes[cursor()])){screen()=11;cursor()=3;}
+   if(goats_screen_mode::select(RACING_MODES[cursor()])){screen()=11;cursor()=3;}
    return;
  }
  if(screen()==8){if(cursor()==0)request_finish(true);else if(cursor()==1){screen()=9;cursor()=0;}else {screen()=0;cursor()=0;}return;}
@@ -166,7 +169,7 @@ inline void boot_release(){if(!armed())return;uint32_t held=millis()-boot_down()
   case 0:screen()=2;cursor()=0;break;
   case 1:screen()=5;cursor()=0;break;
   case 2:screen()=10;cursor()=1;break;
-  case 3:screen()=15;cursor()=goats_screen_mode::mode()==goats_screen_mode::QUALIFICA?2:(goats_screen_mode::delta()?0:1);break;
+  case 3:screen()=15;cursor()=std::find(RACING_MODES,RACING_MODES+4,goats_screen_mode::mode())-RACING_MODES;break;
   default:screen()=1;cursor()=0;break;
  }return;}
  if(screen()==2){switch(cursor()){
