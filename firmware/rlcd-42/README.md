@@ -1,5 +1,11 @@
 # GOATS RLCD 4.2"
 
+## RC3.9-PitWall — Etichette ruotate e valori bold
+
+[Configurazione ESPHome](goats_rlcd_rc3_9_pitwall.yaml) ·
+[Layout Gara e Qualifica](GOATS_RLCD_RC3_9_PITWALL/LEGGIMI.md).
+Aggiornamento da GitHub nel canale **Firmware PitWall** del Manager V5.4.15.22.
+
 ## RC3.8-PitWall — Layout Gara e aggiornamento USB
 
 Delta giro a tutta larghezza, settori e distacchi in due fasce, tempi e
