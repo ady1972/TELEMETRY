@@ -9,11 +9,12 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
+from urllib.error import HTTPError
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "windows/v5.4.15.22-burst4"))
+sys.path.insert(0, str(ROOT / "windows/v5.4.15.23-burst4"))
 import goats_firmware_catalog as catalog
 import goats_firmware_usb as usb
 
@@ -31,7 +32,7 @@ class FirmwareChannelTests(unittest.TestCase):
         project = usb.MODELS[self.model][0]
         image[80:80 + len(project)] = project
         self.image = bytes(image)
-        self.manifest = dict(model=self.model, version="RC3.9-PitWall", size=len(image), sha256=sha256(image).hexdigest())
+        self.manifest = dict(model=self.model, version="RC3.9.1-PitWall", size=len(image), sha256=sha256(image).hexdigest())
 
     def signed(self, **changes):
         payload = json.dumps({"schema": 1, "channel": "pitwall", **self.manifest, **changes}).encode()
@@ -46,10 +47,10 @@ class FirmwareChannelTests(unittest.TestCase):
         ]) as fetch:
             result = usb.download_package(self.model, self.cache, "pitwall")
         suffixes = ["/RLCD_MONO_42/pitwall/catalog.json",
-                    "/GOATS-RLCD_MONO_42-RC3.9-PitWall.json", "/GOATS-RLCD_MONO_42-RC3.9-PitWall.bin"]
+                    "/GOATS-RLCD_MONO_42-RC3.9.1-PitWall.json", "/GOATS-RLCD_MONO_42-RC3.9.1-PitWall.bin"]
         for request, suffix in zip(fetch.call_args_list, suffixes, strict=True):
             self.assertTrue(request.args[0].endswith(suffix))
-        self.assertEqual(usb.load_firmware(self.model, result), ("RC3.9-PitWall", self.image))
+        self.assertEqual(usb.load_firmware(self.model, result), ("RC3.9.1-PitWall", self.image))
         result.with_suffix(".bin").write_bytes(self.image[:-1] + b"!")
         with self.assertRaisesRegex(ValueError, "SHA-256"):
             usb.load_firmware(self.model, result)
@@ -64,6 +65,20 @@ class FirmwareChannelTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Firma"):
                 usb.download_package(self.model, self.cache, "pitwall")
             fetch.assert_called_once()
+
+    def test_legacy_catalog_is_used_only_when_new_channel_is_absent(self):
+        missing = HTTPError("https://example.test/catalog.json", 404, "Not Found", None, None)
+        with patch.object(usb, "urlopen", side_effect=[
+            missing, BytesIO(self.signed()), BytesIO(json.dumps(self.manifest).encode()), BytesIO(self.image),
+        ]) as fetch:
+            result = usb.download_package(self.model, self.cache, "pitwall")
+        self.assertIn("/signed-v3/", fetch.call_args_list[0].args[0])
+        self.assertIn("/signed-v2/", fetch.call_args_list[1].args[0])
+        self.assertEqual(usb.load_firmware(self.model, result), ("RC3.9.1-PitWall", self.image))
+
+    def test_patch_number_orders_after_base_and_before_next_minor(self):
+        self.assertLess(usb.release_number("RC3.9-PitWall"), usb.release_number("RC3.9.1-PitWall"))
+        self.assertLess(usb.release_number("RC3.9.1-PitWall"), usb.release_number("RC3.10-PitWall"))
 
     def test_rejects_signed_pitwall_entry_on_standard_channel(self):
         with patch.object(usb, "urlopen", return_value=BytesIO(self.signed())) as fetch:

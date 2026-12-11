@@ -1,5 +1,11 @@
 # GOATS RLCD 4.2"
 
+## RC3.9.1-PitWall — Posizione al centro in Gara
+
+La fascia della classifica mostra **DAVANTI**, **POSIZIONE**, **DIETRO**.
+[Configurazione ESPHome](goats_rlcd_rc3_9_1_pitwall.yaml) ·
+[Aggiornamento da GitHub con Manager V5.4.15.23](../../windows/v5.4.15.23-burst4/README.md).
+
 ## RC3.9-PitWall — Etichette ruotate e valori bold
 
 [Configurazione ESPHome](goats_rlcd_rc3_9_pitwall.yaml) ·
