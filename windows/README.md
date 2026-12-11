@@ -4,6 +4,7 @@ Ogni versione è conservata in una cartella con il progetto completo.
 
 | Versione | Progetto |
 |---|---|
+| V5.4.15.23 BURST4 — aggiornamenti firmware con numero patch | [v5.4.15.23-burst4](v5.4.15.23-burst4/README.md) |
 | V5.4.15.22 BURST4 — cataloghi USB firmati per modello e variante | [v5.4.15.22-burst4](v5.4.15.22-burst4/README.md) |
 | V5.4.15.20 BURST4 — catalogo RLCD firmato e riavvio dopo il flash | [v5.4.15.20-burst4](v5.4.15.20-burst4/README.md) |
 | V5.4.15.19 BURST4 — aggiornamento USB RLCD RC3.2 | [v5.4.15.19-burst4](v5.4.15.19-burst4/README.md) |

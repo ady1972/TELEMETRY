@@ -10,7 +10,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "windows/v5.4.15.22-burst4"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "windows/v5.4.15.23-burst4"))
 import goats_firmware_catalog as catalog
 import goats_firmware_usb as usb
 
@@ -47,10 +47,11 @@ def main():
     minimum = usb.DOWNLOAD_VERSIONS[model]
     limit = usb.MODELS[model][1]
     catalog.verify_catalog(envelope, model, limit, minimum, channel)
-    target = args.destination / "signed-v2" / model / channel
+    target = args.destination / usb.CATALOG_DIRECTORY / model / channel
     latest = target / "catalog.json"
-    if latest.exists():
-        previous = catalog.verify_catalog(latest.read_bytes(), model, limit, minimum, channel)
+    previous_catalog = latest if latest.exists() else args.destination / "signed-v2" / model / channel / "catalog.json"
+    if previous_catalog.exists():
+        previous = catalog.verify_catalog(previous_catalog.read_bytes(), model, limit, minimum, channel)
         if usb.release_number(version) < usb.release_number(previous["version"]):
             parser.error("Versione precedente a quella del catalogo.")
         if version == previous["version"] and metadata["sha256"] != previous["sha256"]:
