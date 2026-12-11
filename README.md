@@ -1,5 +1,17 @@
 # GOATS Telemetry — Pacchetti USB
 
+## Cataloghi firmati per modello e variante
+
+- [GOATS RT Manager Windows V5.4.15.22](GOATS-RT-Manager-Windows-V5.4.15.22.zip)
+- [RLCD RC3.8-PitWall](signed-v2/RLCD_MONO_42/pitwall/GOATS-RLCD_MONO_42-RC3.8-PitWall.zip)
+- [RLCD RC3.6 standard](signed-v2/RLCD_MONO_42/standard/GOATS-RLCD_MONO_42-RC3.6.zip)
+- [Guition RC3.2](signed-v2/GUITION_43/standard/GOATS-GUITION_43-RC3.2.zip)
+
+In **Firmware USB** rilevare il dispositivo e scegliere **Scarica firmware
+da GitHub**. Il Manager propone la variante RLCD rilevata oppure consente
+di selezionarla. Gli aggiornamenti successivi usano lo stesso Manager
+quando pubblicati nel catalogo firmato del modello e della variante.
+
 ## Canale firmato RLCD — RC3.3
 
 - [Manager Windows V5.4.15.20](GOATS-RT-Manager-Windows-V5.4.15.20.zip)
