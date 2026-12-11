@@ -51,6 +51,12 @@ Non modificare senza autorizzazione:
 - Documentare le modifiche effettuate.
 - Aggiornare coerentemente tutti i riferimenti
   alla versione firmware.
+- Quando si pubblica un nuovo firmware destinato all’aggiornamento USB,
+  aggiornare anche il catalogo firmato del modello e della variante
+  sul ramo `rc3-usb-packages`. Usare `tools/sign_firmware_catalog.py`
+  con il binario applicativo verificato e la chiave privata custodita
+  fuori dal repository. La procedura è nel README del Manager V5.4.15.22.
+
 
 ## Compilazione
 - Utilizzare ESPHome.
