@@ -1,5 +1,12 @@
 # GOATS RLCD 4.2"
 
+## RC3.9.2-PitWall — Posizione con prefisso P
+
+In Gara e Qualifica, il riquadro posizione mostra **P-** in attesa del dato
+e **P1**, **P2**, **P3** e così via dopo la ricezione.
+[Configurazione ESPHome](goats_rlcd_rc3_9_2_pitwall.yaml) ·
+[Aggiornamento da GitHub con Manager V5.4.15.23](../../windows/v5.4.15.23-burst4/README.md).
+
 ## RC3.9.1-PitWall — Posizione al centro in Gara
 
 La fascia della classifica mostra **DAVANTI**, **POSIZIONE**, **DIETRO**.
