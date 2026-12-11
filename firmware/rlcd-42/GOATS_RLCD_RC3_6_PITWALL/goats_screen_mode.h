@@ -3,14 +3,15 @@
 #include "nvs.h"
 
 namespace goats_screen_mode {
-enum Mode : uint32_t { LAP_TIME=0, DELTA=1, QUALIFICA=2 };
+enum Mode : uint32_t { LAP_TIME=0, DELTA=1, QUALIFICHE=2, GARA=3 };
 inline Mode &mode(){static Mode value=LAP_TIME;return value;}
 inline bool delta(){return mode()==DELTA;}
 inline void cycle(){
  switch(mode()){
    case DELTA: mode()=LAP_TIME;break;
-   case LAP_TIME: mode()=QUALIFICA;break;
-   case QUALIFICA: mode()=DELTA;break;
+   case LAP_TIME: mode()=QUALIFICHE;break;
+   case QUALIFICHE: mode()=GARA;break;
+   case GARA: mode()=DELTA;break;
  }
 }
 inline void load(){
@@ -18,7 +19,7 @@ inline void load(){
  nvs_handle_t handle;
  if(nvs_open("goats_display",NVS_READONLY,&handle)!=ESP_OK)return;
  uint32_t value=0;
- if(nvs_get_u32(handle,"screen_mode",&value)==ESP_OK && value<=QUALIFICA)
+ if(nvs_get_u32(handle,"screen_mode",&value)==ESP_OK && value<=GARA)
    mode()=static_cast<Mode>(value);
  nvs_close(handle);
 }

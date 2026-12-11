@@ -19,9 +19,10 @@ namespace goats_pitwall {
 inline const ble_uuid128_t service=BLE_UUID128_INIT(0x01,0x71,0xe3,0xce,0x21,0x76,0x4c,0x9a,0x81,0x43,0x04,0x44,0x88,0x0a,0x6a,0x6d);
 inline const ble_uuid128_t live=BLE_UUID128_INIT(0x02,0x71,0xe3,0xce,0x21,0x76,0x4c,0x9a,0x81,0x43,0x04,0x44,0x88,0x0a,0x6a,0x6d);
 inline const ble_uuid128_t pairing=BLE_UUID128_INIT(0x03,0x71,0xe3,0xce,0x21,0x76,0x4c,0x9a,0x81,0x43,0x04,0x44,0x88,0x0a,0x6a,0x6d);
+inline const ble_uuid128_t live_v2=BLE_UUID128_INIT(0x04,0x71,0xe3,0xce,0x21,0x76,0x4c,0x9a,0x81,0x43,0x04,0x44,0x88,0x0a,0x6a,0x6d);
 inline constexpr uint16_t no_connection=BLE_HS_CONN_HANDLE_NONE;
 inline constexpr int16_t missing=INT16_MIN;
-struct State { uint16_t position=0; int16_t ahead=missing, behind=missing; };
+struct State { uint16_t position=0; int16_t ahead=missing, behind=missing, leader=missing; };
 inline portMUX_TYPE mux=portMUX_INITIALIZER_UNLOCKED;
 inline State latest;
 inline uint32_t received_at=0;
@@ -51,21 +52,24 @@ inline bool pairing_open(){
 inline int16_t gap(const uint8_t *bytes){
   return static_cast<int16_t>(bytes[0] | (uint16_t(bytes[1])<<8));
 }
-inline int access(uint16_t conn, uint16_t, ble_gatt_access_ctxt *ctx, void *){
+inline int access(uint16_t conn, uint16_t, ble_gatt_access_ctxt *ctx, void *version){
   ble_gap_conn_desc peer{};
   if(conn!=connection || !paired || ble_gap_conn_find(conn,&peer)!=0 ||
      !peer.sec_state.encrypted || !peer.sec_state.authenticated || !peer.sec_state.bonded)
     return BLE_ATT_ERR_INSUFFICIENT_AUTHEN;
-  uint8_t data[8];
-  if(OS_MBUF_PKTLEN(ctx->om)!=sizeof(data) || os_mbuf_copydata(ctx->om,0,sizeof(data),data)!=0)
+  const uint8_t expected_version=version?2:1;
+  const uint16_t size=version?10:8;
+  uint8_t data[10];
+  if(OS_MBUF_PKTLEN(ctx->om)!=size || os_mbuf_copydata(ctx->om,0,size,data)!=0)
     return BLE_ATT_ERR_INVALID_ATTR_VALUE_LEN;
-  if(data[0]!=1 || data[1]>1)return BLE_ATT_ERR_VALUE_NOT_ALLOWED;
+  if(data[0]!=expected_version || data[1]>1)return BLE_ATT_ERR_VALUE_NOT_ALLOWED;
   State state{};
   if(data[1]){
     state.position=data[2] | (uint16_t(data[3])<<8);
     if(!state.position)return BLE_ATT_ERR_VALUE_NOT_ALLOWED;
     state.ahead=gap(data+4);
     state.behind=gap(data+6);
+    if(version)state.leader=gap(data+8);
   }
   publish(state,millis());
   return 0;
@@ -161,10 +165,13 @@ inline void setup(){
   ble_svc_gap_init();
   ble_svc_gatt_init();
   ble_svc_gap_device_name_set("GOATS RLCD 4.2");
-  static ble_gatt_chr_def chars[2]{};
+  static ble_gatt_chr_def chars[3]{};
   chars[0].uuid=&live.u;
   chars[0].access_cb=access;
   chars[0].flags=BLE_GATT_CHR_F_WRITE | BLE_GATT_CHR_F_WRITE_AUTHEN;
+  chars[1]=chars[0];
+  chars[1].uuid=&live_v2.u;
+  chars[1].arg=&chars[1];
   static ble_gatt_svc_def services[2]{};
   services[0].type=BLE_GATT_SVC_TYPE_PRIMARY;
   services[0].uuid=&service.u;
