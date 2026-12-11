@@ -1,0 +1,80 @@
+## RC3.8-PitWall
+
+Variante per RLCD 4,2″ monocromatico basata su RC3.6-PitWall.
+Tenere lo YAML `goats_rlcd_rc3_8_pitwall.yaml` accanto a
+`GOATS_RLCD_RC3_8_PITWALL`.
+
+### Qualifica e Gara
+
+La schermata Qualifica è divisa in due metà da 200 px.
+
+- **Qualifica** mostra delta personale e settori a sinistra. A destra mostra
+  **POSIZIONE QUALIFICA**, **GAP POLE** e tempo del giro corrente. Con l'avviso post-giro
+  abilitato lampeggiano soltanto il tempo appena concluso e il GAP POLE
+  rilevato al passaggio, secondo la durata impostata. Poi tornano i valori live.
+- **Gara** mostra il delta giro a tutta larghezza, poi S1–S3, posizione
+  e distacchi davanti/dietro. In basso ci sono giro corrente e BEST LAP
+  a sinistra e velocità GPS a destra.
+  Con **Lampeggio** lampeggia il tempo del giro appena concluso e, se
+  **Contenuto** è **Last + Delta**, anche il delta del giro. **Popup** mostra
+  gli stessi valori fissi nei rispettivi riquadri per la durata impostata.
+- Il delta personale negativo e i settori negativi usano il contrasto invertito.
+  La posizione e i distacchi Gara si aggiornano dal feed Apex.
+
+Per inviare GAP POLE usare PitWall Android 0.6.7 oppure PitWall Pilota 1.1.
+Con invio BLE v1, il GAP POLE resta assente quando si è dietro al leader.
+
+### Uso
+
+1. Sull’RLCD aprire **Menu → Bluetooth → Associa telefono**. Il display
+   mostra per 60 secondi il codice da inserire nella richiesta Android.
+2. In PitWall aprire **Telemetria → Associa lap timer**, scegliere il
+   dispositivo e confermare il codice. Selezionare la gara Apex e il team
+   nell'app. Usare il nome esatto del team pubblicato da Apex quando
+   l’evento endurance conserva quel nome al cambio kart.
+3. Premere **Avvia invio**. Il servizio PitWall usa la rete mobile e
+   mostra separatamente lo stato Apex e lo stato BLE. Su Android 8–11
+   la scansione richiede il permesso di posizione e la posizione attiva.
+4. In Racing premere brevemente **KEY** per passare tra DELTA, LAP TIME,
+   QUALIFICA e GARA. Per scegliere la schermata all’accensione usare
+   **Opzioni gara → Modalità schermata**.
+5. Premere **Interrompi invio** a fine turno. Per cambiare telefono usare
+   **Rimuovi associazione** in PitWall e **Cancella associazione** sull’RLCD.
+   Android mantiene i propri bond a livello di sistema. Se conserva il bond
+   dopo la cancellazione sull’RLCD, dissociare GOATS RLCD anche nelle
+   impostazioni Bluetooth del telefono prima di ripetere l’associazione.
+
+### Protocollo
+
+GATT protetto da associazione BLE con codice e bond persistente. Servizio
+`6d6a0a88-4404-4381-9a4c-7621cee37101`, caratteristica di scrittura con risposta
+`6d6a0a88-4404-4381-9a4c-7621cee37102`. La scansione di associazione filtra
+l’UUID pubblicizzato `6d6a0a88-4404-4381-9a4c-7621cee37103`.
+
+Il frame v1 è di 8 byte in ordine little-endian. Il byte 0 contiene la versione,
+il byte 1 la validità (0 o 1), i byte 2–3 la posizione unsigned, 4–5 l’Interval
+della riga del team e 6–7 quello della riga successiva. Per ogni distacco, un
+intero signed non negativo esprime decimi di secondo, un valore negativo esprime
+giri e `-32768` indica assenza. PitWall invia a ogni cambiamento e ogni due
+secondi. Il display azzera i campi live alla disconnessione o dopo 6,5 secondi
+senza frame. PitWall marca il feed scaduto dopo 30 secondi senza dati dal
+decoder Apex e passa a stato non valido se perde la rete mobile.
+
+Il frame v2 conserva i campi v1 e aggiunge il distacco dal leader ai
+byte 8–9, con byte 0 uguale a 2. Usa la caratteristica di scrittura
+`6d6a0a88-4404-4381-9a4c-7621cee37104`. Il telefono usa il frame v1
+se il dispositivo espone solo la caratteristica precedente.
+
+### Compilazione
+
+```sh
+esphome compile goats_rlcd_rc3_8_pitwall.yaml
+```
+
+La compilazione usa ESPHome 2026.11.2 ed ESP-IDF 5.5.6,
+le risorse locali e il driver ST7305 (commit
+`5a3e9456c94e2eb85280c24e6c2e18b1f7e03406`), e i font con licenza.
+La prima compilazione usa il registro IDF per le versioni TinyUSB fissate nel YAML.
+
+Per aggiornare via USB, usare il pacchetto della RC3.8-PitWall e il Manager
+V5.4.15.22. Dopo il rilevamento in BOOT scegliere **Scarica firmware da GitHub**.

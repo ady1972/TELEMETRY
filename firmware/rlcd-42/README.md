@@ -1,6 +1,19 @@
 # GOATS RLCD 4.2"
 
-## RC3.6-PitWall.2 — QUALIFICHE e GARA
+## RC3.8-PitWall — Layout Gara e aggiornamento USB
+
+Delta giro a tutta larghezza, settori e distacchi in due fasce, tempi e
+velocità in basso. In Qualifica, **POSIZIONE QUALIFICA**.
+[Configurazione ESPHome](goats_rlcd_rc3_8_pitwall.yaml) ·
+[Download USB da GitHub con Manager V5.4.15.22](../../windows/v5.4.15.22-burst4/README.md).
+
+## RC3.7-PitWall — Qualifica e Gara
+
+Layout a metà schermo, **GAP POLE** in Qualifica e distacchi davanti/dietro
+in Gara. [Configurazione ESPHome](goats_rlcd_rc3_7_pitwall.yaml) ·
+[Comandi e dati PitWall](GOATS_RLCD_RC3_7_PITWALL/LEGGIMI.md).
+
+## RC3.6-PitWall — Distacchi live via BLE
 
 Firmware per GOATS RLCD 4.2” monocromatico. **QUALIFICHE** mostra posizione e
 distacco dal leader. **GARA** mostra posizione e distacchi da chi precede e da
