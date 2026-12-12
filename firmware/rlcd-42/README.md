@@ -1,5 +1,10 @@
 # GOATS RLCD 4.2"
 
+## RC3.9.3-PitWall — Avvisi a 5 secondi
+
+Ultimo giro e Best Lap hanno una durata predefinita di 5 secondi.
+[Configurazione ESPHome](goats_rlcd_rc3_9_3_pitwall.yaml).
+
 ## RC3.9.2-PitWall — Posizione con prefisso P
 
 In Gara e Qualifica, il riquadro posizione mostra **P-** in attesa del dato
