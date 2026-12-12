@@ -10,9 +10,9 @@ sul flat del pannello ricevuto. [Scheda Osptek della variante tricolore](https:/
 Il lampeggio dell'ultimo giro e l'avviso NEW BEST LAP durano 5 secondi per
 impostazione predefinita. Il menu consente di regolare i due avvisi.
 
-[Configurazione ESPHome V0.0.8](goats_osptek_42_touch_v008.yaml).
-Usare lo YAML nella stessa cartella di `GOATS_OSPTEK_V007`, incluso
-nel pacchetto sorgente V0.0.7.
+[Binario factory per flash USB a `0x0`](GOATS_OSPTEK_V008/download/GOATS_OSPTEK_V008.factory.bin)
+· [ZIP ESPHome autonomo](GOATS_OSPTEK_V008/download/GOATS_OSPTEK_V008_ESPHOME.zip)
+· [Checksum SHA-256](GOATS_OSPTEK_V008/download/SHA256SUMS.txt).
 
 ## V0.0.7 · DELTA come schermata iniziale
 
