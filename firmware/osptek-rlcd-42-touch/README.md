@@ -5,6 +5,15 @@ Il pannello Osptek 4,2″ touch ricevuto è riflettivo a tre colori
 la **YDP420HT005-V3**, con ST7306 via SPI e FT3269 via I²C. Verificare la sigla
 sul flat del pannello ricevuto. [Scheda Osptek della variante tricolore](https://github.com/osptek/display-rlcd-4.2inch-300x400/tree/main/versions/YDP420HT005-V3).
 
+## V0.0.8 · Avvisi giro a 5 secondi
+
+Il lampeggio dell'ultimo giro e l'avviso NEW BEST LAP durano 5 secondi per
+impostazione predefinita. Il menu consente di regolare i due avvisi.
+
+[Binario factory per flash USB a `0x0`](GOATS_OSPTEK_V008/download/GOATS_OSPTEK_V008.factory.bin)
+· [ZIP ESPHome autonomo](GOATS_OSPTEK_V008/download/GOATS_OSPTEK_V008_ESPHOME.zip)
+· [Checksum SHA-256](GOATS_OSPTEK_V008/download/SHA256SUMS.txt).
+
 ## V0.0.7 · DELTA come schermata iniziale
 
 All'avvio Racing mostra **DELTA** se non c'è una preferenza salvata.
