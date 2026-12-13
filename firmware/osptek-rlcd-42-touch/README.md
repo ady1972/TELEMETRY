@@ -7,6 +7,23 @@ sul flat del pannello ricevuto. [Scheda Osptek della variante tricolore](https:/
 
 [Schema dei collegamenti in PDF A4](Schema-collegamenti-Osptek-4-2.pdf) · [Pinout](COLLEGAMENTI.md).
 
+## V0.0.9 · Lettore microSD SDSPI a 3,3 V
+
+Collegare **CS → GPIO4**, **MOSI → GPIO21**, **CLK → GPIO38** e
+**MISO → GPIO39**, con 3V3 e GND comune. Inserire una microSD FAT32
+prima dell’avvio. Questo firmware usa il lettore su SPI3 e il display su
+SPI2. GPS, formato CSV e comandi Manager seguono la V0.0.8.
+
+[Schema A4](Schema-collegamenti-Osptek-4-2.pdf) ·
+[Binario factory per flash USB a `0x0`](GOATS_OSPTEK_V009/download/GOATS_OSPTEK_V009.factory.bin) ·
+[ZIP ESPHome autonomo](GOATS_OSPTEK_V009/download/GOATS_OSPTEK_V009_ESPHOME.zip) ·
+[Checksum SHA-256](GOATS_OSPTEK_V009/download/SHA256SUMS.txt).
+
+La build ha `sd_enabled: "true"`. Il funzionamento senza scheda resta
+disponibile. Sul dispositivo verificare il mount nel log `SD_R14`, il
+salvataggio e l’importazione di una sessione e l’accesso USB Mass Storage
+dopo aver chiuso la sessione.
+
 ## V0.0.8 · Avvisi giro a 5 secondi
 
 Il lampeggio dell'ultimo giro e l'avviso NEW BEST LAP durano 5 secondi per
