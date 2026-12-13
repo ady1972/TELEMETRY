@@ -1,5 +1,14 @@
 # GOATS RLCD 4.2"
 
+## RC3.9.4-PitWall — Fino a quattro telefoni
+
+Il menu **Bluetooth** permette di associare fino a quattro telefoni Android
+e di rimuoverli singolarmente. A ogni cambio pilota, interrompere l'invio
+dal telefono uscente e avviarlo dal telefono entrante. Il cronometraggio
+sul laptimer prosegue durante il cambio.
+[Configurazione ESPHome](goats_rlcd_rc3_9_4_pitwall.yaml) ·
+[Aggiornamento da GitHub con Manager V5.4.15.23](../../windows/v5.4.15.23-burst4/README.md).
+
 ## RC3.9.3-PitWall — Avvisi a 5 secondi
 
 Ultimo giro e Best Lap hanno una durata predefinita di 5 secondi.
