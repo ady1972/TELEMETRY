@@ -2,7 +2,7 @@
 
 Pinout per **ESP32-S3 DevKitC-1** e connettore **H1 a 14 pin** dell’adattatore Osptek
 V1.0 «2.9 & 4.2 TP» con pannello **YDP420HT005-V3 / ST7306** a tre colori,
-**bianco, nero e rosso**. Il cablaggio corrisponde alle build GOATS V0.0.4 e V0.0.5.
+**bianco, nero e rosso**. Il cablaggio del pannello è valido fino alla V0.0.8.
 Osptek pubblica lo stesso schema H1 per le due varianti touch da 4,2″.
 Verificare le sigle del materiale ricevuto e individuare il pin 1 dalla serigrafia o dal
 disegno del connettore. I numeri H1 qui sotto appartengono all’header a 2,54 mm.
@@ -42,6 +42,7 @@ PC ── USB dati nativa ── ESP32-S3
                          ├─ SPI + RS/RESET ──── H1/7,11,12,13,14 ── ST7306
                          ├─ I²C + TP_RESET ──── H1/3,4,5 ────────── FT3269
                          ├─ GPIO1 (RX) ◄─────── TX MG902
+                         ├─ GPIO2 (TX futuro) ──► RX MG902 (opzionale)
                          └─ SDMMC ───────────── socket microSD
 ```
 
@@ -50,9 +51,12 @@ PC ── USB dati nativa ── ESP32-S3
 | Pin sul MG902 | Collegamento | Dettaglio |
 |---|---|---|
 | TX / TXD | **GPIO1 (RX ESP32-S3)** | UART a 230400 baud, segnale a 3,3 V |
-| RX / RXD | Lasciare libero | La V0.0.5 legge il ricevitore in modalità passiva |
+| RX / RXD | **GPIO2 (TX ESP32-S3)** | Predisposizione opzionale, logica a 3,3 V |
 | GND | **GND ESP32-S3** | Massa comune con display e microSD |
 | VCC | Alimentazione prevista dal modulo | Verificare la tensione sulla scheda MG902 ricevuta |
+
+Il firmware fino alla V0.0.8 usa solo GPIO1 per ricevere. GPIO2 resta
+libero nel firmware e il filo è una predisposizione per un futuro TX UART.
 
 Il MG902 deve essere già configurato per **UBX NAV-PVT a 25 Hz**. A cablaggio
 ultimato, aprire **MENU → INFO GPS** e controllare il valore NAV-PVT.

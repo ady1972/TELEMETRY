@@ -5,6 +5,8 @@ Il pannello Osptek 4,2″ touch ricevuto è riflettivo a tre colori
 la **YDP420HT005-V3**, con ST7306 via SPI e FT3269 via I²C. Verificare la sigla
 sul flat del pannello ricevuto. [Scheda Osptek della variante tricolore](https://github.com/osptek/display-rlcd-4.2inch-300x400/tree/main/versions/YDP420HT005-V3).
 
+[Schema dei collegamenti in PDF A4](Schema-collegamenti-Osptek-4-2.pdf) · [Pinout](COLLEGAMENTI.md).
+
 ## V0.0.8 · Avvisi giro a 5 secondi
 
 Il lampeggio dell'ultimo giro e l'avviso NEW BEST LAP durano 5 secondi per
