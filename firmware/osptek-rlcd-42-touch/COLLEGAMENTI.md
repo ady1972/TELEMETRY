@@ -2,7 +2,7 @@
 
 Pinout per **ESP32-S3 DevKitC-1** e connettore **H1 a 14 pin** dell’adattatore Osptek
 V1.0 «2.9 & 4.2 TP» con pannello **YDP420HT005-V3 / ST7306** a tre colori,
-**bianco, nero e rosso**. Il cablaggio del pannello è valido fino alla V0.0.9.
+**bianco, nero e rosso**. Il cablaggio del pannello è valido fino alla V0.0.10.
 Osptek pubblica lo stesso schema H1 per le due varianti touch da 4,2″.
 Verificare le sigle del materiale ricevuto e individuare il pin 1 dalla serigrafia o dal
 disegno del connettore. I numeri H1 qui sotto appartengono all’header a 2,54 mm.
@@ -43,7 +43,7 @@ PC ── USB dati nativa ── ESP32-S3
                          ├─ I²C + TP_RESET ──── H1/3,4,5 ────────── FT3269
                          ├─ GPIO1 (RX) ◄─────── TX MG902
                          ├─ GPIO2 (TX futuro) ──► RX MG902 (opzionale)
-                         └─ SPI3 ────────────── lettore microSD V0.0.9
+                         └─ SPI3 ────────────── lettore microSD V0.0.10
 ```
 
 ## GPS MG902 / u-blox M9N
@@ -55,13 +55,13 @@ PC ── USB dati nativa ── ESP32-S3
 | GND | **GND ESP32-S3** | Massa comune con display e microSD |
 | VCC | Alimentazione prevista dal modulo | Verificare la tensione sulla scheda MG902 ricevuta |
 
-Il firmware fino alla V0.0.9 usa solo GPIO1 per ricevere. GPIO2 resta
+Il firmware fino alla V0.0.10 usa solo GPIO1 per ricevere. GPIO2 resta
 libero nel firmware e il filo è una predisposizione per un futuro TX UART.
 
 Il MG902 deve essere già configurato per **UBX NAV-PVT a 25 Hz**. A cablaggio
 ultimato, aprire **MENU → INFO GPS** e controllare il valore NAV-PVT.
 
-## Lettore microSD SPI a 3,3 V · V0.0.9
+## Lettore microSD SPI a 3,3 V · V0.0.10
 
 Con le scritte leggibili e lo slot verso il basso, l’ordine dei pin del
 lettore in foto è **3V3, CS, MOSI, CLK, MISO, GND**, da sinistra a destra.
@@ -70,14 +70,15 @@ lettore in foto è **3V3, CS, MOSI, CLK, MISO, GND**, da sinistra a destra.
 |---|---|---|
 | 3V3 | **3V3 regolato** | Alimentazione a 3,3 V |
 | CS | **GPIO4** | Selezione scheda, attiva bassa |
-| MOSI | **GPIO21** | Dati dall’ESP32-S3 |
-| CLK | **GPIO38** | Clock SPI |
-| MISO | **GPIO39** | Dati verso l’ESP32-S3 |
+| MOSI | **GPIO6** | Dati dall’ESP32-S3 |
+| CLK | **GPIO5** | Clock SPI |
+| MISO | **GPIO7** | Dati verso l’ESP32-S3 |
 | GND | **GND** | Massa comune |
 
 Usare una scheda **FAT32** e inserirla prima di accendere il lap timer.
-La V0.0.9 tenta il montaggio all’avvio. Il lettore usa SPI3, mentre
-il display rimane su SPI2. Collegare i fili a scheda spenta.
+La V0.0.10 tenta il montaggio all’avvio. Il lettore usa SPI3, mentre
+il display rimane su SPI2. Collegare i fili a scheda spenta. Per la V0.0.9 con il cablaggio
+precedente, usare CS GPIO4, CLK GPIO38, MOSI GPIO21 e MISO GPIO39.
 
 ## Lettore microSD SDMMC a 1 bit · versioni precedenti
 
@@ -101,7 +102,7 @@ registrazione delle sessioni con la V0.0.5.
 ## USB
 
 Usare la porta USB nativa della DevKit per programmazione, Manager e Mass
-Storage, incluso il lettore SPI nella V0.0.9. D− (GPIO19) e D+ (GPIO20) sono già cablati sulla DevKit.
+Storage, incluso il lettore SPI nelle V0.0.9 e V0.0.10. D− (GPIO19) e D+ (GPIO20) sono già cablati sulla DevKit.
 Per i log della V0.0.5 usare la porta USB-UART collegata a UART0, se
 disponibile. La V0.0.4 usa i log su USB Serial/JTAG.
 
