@@ -10,7 +10,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "windows/v5.4.15.25-burst4"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "windows/v5.4.15.26-burst4"))
 import goats_firmware_catalog as catalog
 import goats_firmware_usb as usb
 
@@ -22,6 +22,7 @@ def main():
     parser.add_argument("image", type=Path)
     parser.add_argument("key", type=Path, help="Path to the private raw Ed25519 key")
     parser.add_argument("destination", type=Path, help="Root of the rc3-usb-packages checkout")
+    parser.add_argument("--historical", action="store_true", help="Sign an archived package without updating the online index.")
     args = parser.parse_args()
     model, version = args.model, args.version
     channel = catalog.channel_for_version(version)
@@ -49,12 +50,11 @@ def main():
     }, indent=2).encode() + b"\n"
     minimum = usb.DOWNLOAD_VERSIONS[model]
     limit = usb.MODELS[model][1]
-    catalog.verify_catalog(envelope, model, limit, minimum, channel)
+    catalog.verify_catalog(envelope, model, limit, version.partition("-")[0] if args.historical else minimum, channel)
     target = args.destination / usb.CATALOG_DIRECTORY / model / channel
     latest = target / "catalog.json"
-    previous_catalog = latest if latest.exists() else args.destination / "signed-v2" / model / channel / "catalog.json"
-    if previous_catalog.exists():
-        previous = catalog.verify_catalog(previous_catalog.read_bytes(), model, limit, minimum, channel)
+    if latest.exists() and not args.historical:
+        previous = catalog.verify_catalog(latest.read_bytes(), model, limit, minimum, channel)
         if usb.release_number(version) < usb.release_number(previous["version"]):
             parser.error("Versione precedente a quella del catalogo.")
         if version == previous["version"] and metadata["sha256"] != previous["sha256"]:
@@ -73,7 +73,8 @@ def main():
     with ZipFile(manifest.with_suffix(".zip"), "w", ZIP_DEFLATED) as package:
         for entry in (manifest, app, sidecar):
             package.write(entry, entry.name)
-    latest.write_bytes(envelope)
+    if not args.historical:
+        latest.write_bytes(envelope)
 
 
 if __name__ == "__main__":
