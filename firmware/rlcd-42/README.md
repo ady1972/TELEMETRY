@@ -1,5 +1,16 @@
 # GOATS RLCD 4.2"
 
+## RC3.9.4-PitWall — Fino a quattro telefoni
+
+Il menu **Bluetooth** permette di associare fino a quattro telefoni Android
+e di rimuoverli singolarmente. La telemetria riceve da un telefono alla volta.
+Con PitWall attivo sui telefoni prima della gara, alla perdita del collegamento
+un altro telefono associato può subentrare automaticamente.
+
+[Configurazione ESPHome](goats_rlcd_rc3_9_4_pitwall.yaml) ·
+[Pacchetto USB firmato](GOATS-RLCD_MONO_42-RC3.9.4-PitWall.zip) ·
+[Manager V5.4.15.23](../../windows/v5.4.15.23-burst4/README.md).
+
 ## RC3.8-PitWall — Layout Gara e aggiornamento USB
 
 Delta giro a tutta larghezza, settori e distacchi in due fasce, tempi e
