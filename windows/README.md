@@ -4,6 +4,7 @@ Ogni versione è conservata in una cartella con il progetto completo.
 
 | Versione | Progetto |
 |---|---|
+| V5.4.15.24 BURST4 — importazione seriale nell’archivio attivo | [Progetto](v5.4.15.24-burst4/README.md) · [Pacchetto Windows](GOATS-RT-Manager-Windows-V5.4.15.24.zip) |
 | V5.4.15.23 BURST4 — aggiornamenti firmware PitWall con versioni a tre numeri | [Progetto](v5.4.15.23-burst4/README.md) · [Pacchetto Windows](GOATS-RT-Manager-Windows-V5.4.15.23.zip) |
 | V5.4.15.22 BURST4 — cataloghi USB firmati per modello e variante | [v5.4.15.22-burst4](v5.4.15.22-burst4/README.md) |
 | V5.4.15.20 BURST4 — catalogo RLCD firmato e riavvio dopo il flash | [v5.4.15.20-burst4](v5.4.15.20-burst4/README.md) |
@@ -24,7 +25,7 @@ Ogni versione è conservata in una cartella con il progetto completo.
 | V5.4.15.5 BURST4 — scelta analisi fullscreen, mappa senza descrizione | [v5.4.15.5-burst4](v5.4.15.5-burst4/README.md) |
 | V5.4.15.4 BURST4 | [v5.4.15.4-burst4](v5.4.15.4-burst4/README.md) |
 
-Per avviare la nuova versione del Manager, aprire `windows/v5.4.15.23-burst4/` ed eseguire
+Per avviare la nuova versione del Manager, aprire `windows/v5.4.15.24-burst4/` ed eseguire
 `AVVIA_GOATS_RT_MANAGER_V5.bat`. Launcher, moduli, dipendenze, risorse e
 manuali rimangono insieme al progetto a cui appartengono.
 
