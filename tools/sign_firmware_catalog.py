@@ -10,7 +10,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "windows/v5.4.15.23-burst4"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "windows/v5.4.15.25-burst4"))
 import goats_firmware_catalog as catalog
 import goats_firmware_usb as usb
 
@@ -29,7 +29,10 @@ def main():
         parser.error("Variante non disponibile per questo modello.")
     image = args.image.read_bytes()
     usb.validate_image(model, image)
-    if model == "RLCD_MONO_42":
+    if model == "OSPTEK_TOUCH_42":
+        if usb.osptek_project_version(image[80:112].split(b"\0", 1)[0]) != version:
+            parser.error("La versione nell’immagine Osptek non corrisponde al pacchetto.")
+    elif model == "RLCD_MONO_42":
         if f"RLCD {version}\0".encode() not in image:
             parser.error("La versione dello splash RLCD non corrisponde al pacchetto.")
     elif f"Build {version} USB\0".encode() not in image and image[48:80].split(b"\0", 1)[0] != version.encode():
