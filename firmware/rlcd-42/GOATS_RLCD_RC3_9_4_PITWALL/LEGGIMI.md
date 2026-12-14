@@ -27,7 +27,7 @@ usano valori più grandi.
 - Il delta personale negativo e i settori negativi usano il contrasto invertito.
   La posizione e i distacchi Gara si aggiornano dal feed Apex.
 
-Per inviare GAP POLE usare PitWall Android 0.6.8 oppure PitWall Pilota 1.3.
+Per inviare GAP POLE usare GOATS RT Pilot 1.4. PitWall 0.6.9 è dedicata al muretto.
 Con invio BLE v1, il GAP POLE resta assente quando si è dietro al leader.
 
 ### Uso
@@ -45,8 +45,8 @@ Con invio BLE v1, il GAP POLE resta assente quando si è dietro al leader.
    QUALIFICA e GARA. Per scegliere la schermata all’accensione usare
    **Opzioni gara → Modalità schermata**.
 5. Associare fino a quattro telefoni ai box e premere **Avvia invio**
-   su ciascuno prima della gara. Il telefono in attesa mostra
-   **Laptimer occupato** e riprova automaticamente. Quando il collegamento
+   su ciascuno prima della gara. La build di prova 1.3 può mostrare
+   **Laptimer occupato**. Pilot 1.4 riprova automaticamente, entro i limiti di attesa dell’app. Quando il collegamento
    del telefono uscente cade, un altro telefono associato può subentrare
    mentre la sessione resta in corso. Se il primo telefono resta nel raggio
    Bluetooth, può mantenere il collegamento.
