@@ -1,0 +1,5 @@
+GOATS RT Manager V5.4.15.25 — IMPORTAZIONE SERIALE E CATALOGO FIRMWARE
+
+Il download seriale usa l’archivio sessioni attivo e aggiorna l’elenco.
+Per i nuovi firmware compatibili è sufficiente aggiornare il catalogo firmato.
+Il confronto legge anche la versione indicata dal firmware installato.
