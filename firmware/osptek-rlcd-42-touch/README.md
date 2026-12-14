@@ -7,6 +7,20 @@ sul flat del pannello ricevuto. [Scheda Osptek della variante tricolore](https:/
 
 [Schema dei collegamenti in PDF A4](Schema-collegamenti-Osptek-4-2.pdf) · [Pinout](COLLEGAMENTI.md).
 
+## V0.0.11 · Indicatore batteria 1S
+
+Aggiunge l’icona batteria in basso a destra, accanto a MENU.
+In **INFO GPS** sono disponibili tensione e percentuale stimata.
+Per una Li-ion/LiPo **1S da 4,2 V a piena carica**, collegare il
+nodo del partitore **47 kΩ + 47 kΩ** a **GPIO15**, con massa comune
+e un condensatore da **100 nF** tra nodo e massa. L’icona mostra
+`?` se la misura è assente o fuori intervallo.
+
+[Schema A4](Schema-collegamenti-Osptek-4-2.pdf) ·
+[Binario factory per flash USB a `0x0`](GOATS_OSPTEK_V011/download/GOATS_OSPTEK_V011.factory.bin) ·
+[ZIP ESPHome autonomo](GOATS_OSPTEK_V011/download/GOATS_OSPTEK_V011_ESPHOME.zip) ·
+[Checksum SHA-256](GOATS_OSPTEK_V011/download/SHA256SUMS.txt).
+
 ## V0.0.10 · Lettore microSD SPI sui GPIO4–7
 
 Collegare **CS → GPIO4**, **CLK → GPIO5**, **MOSI → GPIO6** e
