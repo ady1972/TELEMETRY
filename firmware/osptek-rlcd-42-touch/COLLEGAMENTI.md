@@ -2,7 +2,7 @@
 
 Pinout per **ESP32-S3 DevKitC-1** e connettore **H1 a 14 pin** dell’adattatore Osptek
 V1.0 «2.9 & 4.2 TP» con pannello **YDP420HT005-V3 / ST7306** a tre colori,
-**bianco, nero e rosso**. Il cablaggio del pannello è valido fino alla V0.0.10.
+**bianco, nero e rosso**. Il cablaggio del pannello è valido fino alla V0.0.11.
 Osptek pubblica lo stesso schema H1 per le due varianti touch da 4,2″.
 Verificare le sigle del materiale ricevuto e individuare il pin 1 dalla serigrafia o dal
 disegno del connettore. I numeri H1 qui sotto appartengono all’header a 2,54 mm.
@@ -55,7 +55,7 @@ PC ── USB dati nativa ── ESP32-S3
 | GND | **GND ESP32-S3** | Massa comune con display e microSD |
 | VCC | Alimentazione prevista dal modulo | Verificare la tensione sulla scheda MG902 ricevuta |
 
-Il firmware fino alla V0.0.10 usa solo GPIO1 per ricevere. GPIO2 resta
+Il firmware fino alla V0.0.11 usa solo GPIO1 per ricevere. GPIO2 resta
 libero nel firmware e il filo è una predisposizione per un futuro TX UART.
 
 Il MG902 deve essere già configurato per **UBX NAV-PVT a 25 Hz**. A cablaggio
@@ -105,5 +105,35 @@ Usare la porta USB nativa della DevKit per programmazione, Manager e Mass
 Storage, incluso il lettore SPI nelle V0.0.9 e V0.0.10. D− (GPIO19) e D+ (GPIO20) sono già cablati sulla DevKit.
 Per i log della V0.0.5 usare la porta USB-UART collegata a UART0, se
 disponibile. La V0.0.4 usa i log su USB Serial/JTAG.
+
+## Batteria 1S e ingresso ADC · V0.0.11
+
+Schema per una batteria **Li-ion/LiPo 1S, massimo 4,2 V a piena carica**.
+Il partitore misura la tensione della batteria sul lato non regolato.
+Se disponibile, prelevare il positivo dopo l'interruttore generale e
+prima del regolatore, in modo che il partitore si spenga con la DevKit.
+
+```text
+BAT+ 1S ── R1 47 kΩ ──●──────── GPIO15 (ADC2_CH4)
+                       ├─ R2 47 kΩ ── BAT− / GND ESP32-S3
+                       └─ 100 nF ───── BAT− / GND ESP32-S3
+```
+
+| Componente | Collegamento | Valore |
+|---|---|---|
+| R1 | Da BAT+ al nodo ADC | 47 kΩ, 1% |
+| R2 | Dal nodo ADC a BAT− / GND | 47 kΩ, 1% |
+| C1 | Dal nodo ADC a GND, vicino a GPIO15 | 100 nF ceramico |
+
+Unire il negativo della batteria al GND della DevKit. Il nodo tra
+R1 e R2 va a **GPIO15**. A 4,2 V sulla batteria il nodo misura circa
+**2,10 V**. Misurare il nodo rispetto al GND con il multimetro prima
+di collegarlo al GPIO. Il partitore è un ingresso di misura. La
+batteria deve alimentare la DevKit attraverso il circuito di alimentazione
+previsto. Tenere il nodo ADC privo di tensione quando l’ESP32 è spento.
+
+In **MENU → INFO GPS** confrontare la tensione visualizzata con quella
+misurata sulla batteria. L’icona in Racing mostra una stima del livello,
+che può variare con il carico e durante la ricarica.
 
 Fonte per H1 e flat. [Schema e datasheet Osptek YDP420HT005-V3](https://github.com/osptek/display-rlcd-4.2inch-300x400/tree/b79ce55f16f542d92d843eb70df323da3fec2d87/versions/YDP420HT005-V3)
