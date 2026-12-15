@@ -4,6 +4,7 @@ Ogni versione è conservata in una cartella con il progetto completo.
 
 | Versione | Progetto |
 |---|---|
+| V5.4.15.29 BURST4 — sincronizzazione identità RLCD prima della registrazione | [Progetto](v5.4.15.29-burst4/README.md) · [Pacchetto generico](GOATS-RT-Manager-Windows-V5.4.15.29.zip) |
 | V5.4.15.28 BURST4 — accesso email e password, copia generica senza configurazione del progetto | [Progetto](v5.4.15.28-burst4/README.md) · [Pacchetto Windows](GOATS-RT-Manager-Windows-V5.4.15.28.zip) |
 | V5.4.15.27 BURST4 — Account GOATS e RC3.9.6-PitWall locale | [Progetto](v5.4.15.27-burst4/README.md) · [Pacchetto Windows](GOATS-RT-Manager-Windows-V5.4.15.27.zip) |
 | V5.4.15.26 BURST4 — nuova chiave per i cataloghi firmware online | [Progetto](v5.4.15.26-burst4/README.md) · [Pacchetto Windows](GOATS-RT-Manager-Windows-V5.4.15.26.zip) |
