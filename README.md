@@ -2,6 +2,12 @@
 
 Sistema di telemetria e cronometraggio GPS per kart.
 
+## Manager Windows ufficiale
+
+**[Scarica GOATS RT Manager Windows V5.4.15.30](https://raw.githubusercontent.com/ady1972/TELEMETRY/manager-v5.4.15.30/windows/GOATS-RT-Manager-Windows-V5.4.15.30.zip)** · [SHA-256](https://raw.githubusercontent.com/ady1972/TELEMETRY/manager-v5.4.15.30/windows/GOATS-RT-Manager-Windows-V5.4.15.30.zip.sha256) · [Note di rilascio](https://github.com/ady1972/TELEMETRY/releases/tag/manager-v5.4.15.30)
+
+Estrai lo ZIP e avvia `AVVIA_GOATS_RT_MANAGER_V5.bat`. Per Account GOATS e aggiornamenti firmware usa la copia preconfigurata oppure inserisci `goats_project.json` nella cartella del Manager.
+
 ## Registro GOATS e aggiornamenti USB
 
 [Manager Windows V5.4.15.30](windows/v5.4.15.30-burst4/README.md) · [Firmware RLCD RC3.9.6-PitWall](firmware/rlcd-42/GOATS_RLCD_RC3_9_6_PITWALL/LEGGIMI.md) · [Registro 1.6, installazione e cronologia](registry/README.md)
