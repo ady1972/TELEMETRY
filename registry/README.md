@@ -23,10 +23,10 @@ Il firmware PitWall qui incluso è per RLCD. L’app Android separata non cambia
 
 Nel pannello verifica il modello prima di emettere un seriale. Il MAC identifica la scheda. Sul monocromatico R42 usa Info dispositivo per sincronizzare il seriale. Guition G43 e Osptek T42 usano il registro senza modifiche al display. I codici emessi con Vault sono recuperabili dall’amministratore e monouso per il proprietario. Un codice precedente conservato solo come hash richiede la rigenerazione se smarrito prima dell’attivazione.
 
-L’accesso al Manager è facoltativo. La versione 5.4.15.30 verifica online il permesso per MAC prima del download e della scrittura. I MAC sconosciuti sono abilitati. Se la verifica fallisce, l’aggiornamento si ferma. Questa regola non impedisce l’uso di vecchie versioni o la copia del firmware.
+Per usare le funzioni ordinarie del Manager 5.4.15.31 puoi restare disconnesso. Per Firmware USB devi accedere con un account a cui è associato il dispositivo e avere il permesso di aggiornamento. Il nuovo flusso supporta RLCD mono e Guition 4.3. Osptek è escluso.
 
 ## Verifiche
 
 - Da registry, con Node.js e @electric-sql/pglite 0.6.3, esegui `node test.mjs`. Autenticazione e Vault sono simulati.
-- Da windows/v5.4.15.30-burst4 con le dipendenze installate esegui `python -m unittest test_goats_account`.
+- Da windows/v5.4.15.31-burst4 con le dipendenze installate esegui `python -m unittest test_goats_account test_goats_update_policy`.
 - Verifica separatamente le porte USB sulle tre schede, la persistenza dopo riavvio, il servizio email reale e il catalogo online dopo la firma.
