@@ -51,11 +51,19 @@ Non modificare senza autorizzazione:
 - Documentare le modifiche effettuate.
 - Aggiornare coerentemente tutti i riferimenti
   alla versione firmware.
-- Quando si pubblica un nuovo firmware destinato all’aggiornamento USB,
-  aggiornare anche il catalogo firmato del modello e della variante
-  sul ramo `rc3-usb-packages`. Usare `tools/sign_firmware_catalog.py`
-  con il binario applicativo verificato e la chiave privata custodita
-  fuori dal repository. La procedura è nel README del Manager V5.4.15.22.
+- Per ogni nuova versione firmware destinata al Manager, pubblicare il
+  pacchetto ufficiale nel catalogo `signed-v4/<modello>/<variante>/` sul
+  ramo `rc3-usb-packages`. Le pubblicazioni dei cataloghi precedenti sono
+  conservate per le versioni già distribuite.
+- Usare `tools/sign_firmware_catalog.py` con il binario applicativo verificato
+  e la chiave privata Ed25519 corrispondente a signed-v4, custodita fuori
+  dal repository. La procedura è nel [README del Manager V5.4.15.26](windows/v5.4.15.26-burst4/README.md).
+  Se la chiave non è disponibile, preparare il binario e indicare che la
+  pubblicazione dal Manager è in attesa di firma.
+- Dopo la pubblicazione, verificare il download dal Manager corrente per
+  il modello e la variante interessati e controllare che la versione
+  restituita sia quella attesa. Gli aggiornamenti firmware compatibili
+  usano il catalogo online e non richiedono un nuovo Manager.
 
 
 ## Compilazione
