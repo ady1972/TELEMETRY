@@ -5,7 +5,7 @@ from uuid import UUID
 
 import requests
 from PySide6.QtCore import QSettings, Signal, Qt, QTimer
-from PySide6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushButton,
+from PySide6.QtWidgets import (QInputDialog, QMessageBox, QWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushButton,
     QLineEdit, QCheckBox, QTableWidget, QTableWidgetItem, QHeaderView, QAbstractItemView)
 
 
@@ -51,6 +51,39 @@ def fetch(base, key, session=None, credentials=None):
     return session, admin, rows
 
 
+def signup(base, key, credentials):
+    r = requests.post(base + '/auth/v1/signup', headers={'apikey': key}, json=credentials,
+                      allow_redirects=False, timeout=(6, 18))
+    if r.status_code not in (200, 201):
+        raise RuntimeError('Iscrizione non riuscita. Controlla email, password e abilitazione iscrizioni in Supabase.')
+    return 'Richiesta inviata. Se richiesto, conferma l’email prima di accedere.'
+
+
+def read_identity(port):
+    import serial
+    with serial.Serial(port, 115200, timeout=3, write_timeout=2) as link:
+        link.reset_input_buffer()
+        link.write(b'GID_GET\n')
+        line = link.readline(128).decode('ascii', errors='replace').strip()
+    match = re.fullmatch(r'GID_DATA R42 ([0-9A-F]{12}) (GOATS-R42-[0-9]{6}) (?:DEV|BETA|PRODUCTION)', line)
+    if not match:
+        raise RuntimeError('Verifica la porta e il firmware RC3.9.6-PitWall. Il seriale deve essere già sincronizzato.')
+    return match.groups()
+
+
+def claim(base, key, session, port, identity, code):
+    if read_identity(port) != identity:
+        raise RuntimeError('Il dispositivo è cambiato. Ripeti la lettura.')
+    mac, serial = identity
+    r = requests.post(base + '/rest/v1/rpc/goats_claim', headers={
+        'apikey': key, 'Authorization': 'Bearer ' + session[0]},
+        json={'p_serial': serial, 'p_mac': mac, 'p_code': code},
+        timeout=(6, 18), allow_redirects=False)
+    if r.status_code not in (200, 204):
+        raise RuntimeError('Attivazione non riuscita. Controlla il codice, la sessione e lo stato del dispositivo.')
+    return 'Associazione completata.'
+
+
 class Account(QWidget):
     finished = Signal(int, object, str)
 
@@ -80,6 +113,9 @@ class Account(QWidget):
         button.clicked.connect(self.start)
         self.password.returnPressed.connect(self.start)
         form.addWidget(button)
+        create = QPushButton("Crea account")
+        create.clicked.connect(self.register)
+        form.addWidget(create)
         layout.addWidget(self.login)
         self.status = QLabel()
         self.status.setTextFormat(Qt.PlainText)
@@ -90,9 +126,11 @@ class Account(QWidget):
         self.scope.toggled.connect(self.render)
         self.refresh = QPushButton('Aggiorna elenco')
         self.refresh.clicked.connect(self.start)
+        self.associate = QPushButton("Registra RLCD via USB")
+        self.associate.clicked.connect(self.activate)
         self.exit = QPushButton('Esci')
         self.exit.clicked.connect(self.logout)
-        for widget in (self.scope, self.refresh, self.exit):
+        for widget in (self.scope, self.refresh, self.associate, self.exit):
             bar.addWidget(widget)
         layout.addLayout(bar)
         self.table = QTableWidget(0, 5)
@@ -117,14 +155,43 @@ class Account(QWidget):
         self.session, self.rows = None, []
         self.table.setRowCount(0)
         self.scope.setChecked(False)
-        for widget in (self.table, self.scope, self.refresh, self.exit):
+        for widget in (self.table, self.scope, self.refresh, self.associate, self.exit):
             widget.hide()
         self.password.clear()
         self.login.setEnabled(True)
         self.login.show()
         self.status.setText('Il Manager resta utilizzabile senza accesso.')
 
-    def start(self):
+    def register(self):
+        if not self.email.text().strip() or not self.password.text():
+            self.status.setText('Inserisci email e password per creare un account.')
+            return
+        if QMessageBox.question(self, 'Crea account', 'Richiedere un account per ' +
+                                self.email.text().strip() + '?') == QMessageBox.Yes:
+            self.start(registering=True)
+
+    def activate(self):
+        from serial.tools.list_ports import comports
+        ports = [p.device for p in comports()]
+        if not ports:
+            self.status.setText('Nessuna porta disponibile. Collega l’RLCD acceso in modalità normale.')
+            return
+        port, ok = QInputDialog.getItem(self, 'RLCD · Sessione ferma', 'Porta USB del LapTimer', ports, 0, False)
+        if ok and self.session:
+            self.start(usb=(port,))
+
+    def confirm_device(self, port, identity):
+        session = self.session
+        code, ok = QInputDialog.getText(self, 'Associa dispositivo',
+            f'Conferma {identity[1]} per {session[2]} inserendo il codice monouso',
+            QLineEdit.Password)
+        if ok and self.session == session:
+            if not re.fullmatch('[a-fA-F0-9]{32}', code.strip()):
+                self.status.setText('Inserisci il codice completo di 32 caratteri.')
+                return
+            self.start(usb=(port, identity, code.strip()))
+
+    def start(self, checked=False, *, registering=False, usb=None):
         try:
             base = project_url(self.url.text())
         except ValueError as exc:
@@ -139,13 +206,24 @@ class Account(QWidget):
         session, epoch = self.session, self.epoch
         self.login.setEnabled(False)
         self.refresh.setEnabled(False)
-        self.status.setText('Lettura del registro…')
+        self.associate.setEnabled(False)
+        self.status.setText('Operazione in corso…')
 
         def worker():
             try:
-                result, error = fetch(base, key, session, credentials), ''
+                error = ''
+                if registering:
+                    result = signup(base, key, credentials)
+                elif usb and len(usb) == 1:
+                    result = (usb[0], read_identity(usb[0]))
+                elif usb:
+                    result = claim(base, key, session, *usb)
+                else:
+                    result = fetch(base, key, session, credentials)
             except RuntimeError as exc:
                 result, error = None, str(exc)
+            except OSError:
+                result, error = None, 'Verifica porta USB e rete. Aggiorna il registro per controllare lo stato.'
             except Exception:
                 result, error = None, 'Connessione non riuscita. Controlla rete e configurazione Supabase.'
             try:
@@ -157,8 +235,19 @@ class Account(QWidget):
     def received(self, epoch, result, error):
         if epoch != self.epoch:
             return
+        self.associate.setEnabled(True)
+        self.refresh.setEnabled(True)
+        self.login.setEnabled(True)
+        if isinstance(result, str):
+            self.status.setText(result)
+            if self.session:
+                self.start()
+            return
+        if isinstance(result, tuple) and len(result) == 2:
+            self.status.setText("Verifica il seriale prima di confermare.")
+            self.confirm_device(*result)
+            return
         if error:
-            self.logout()
             self.status.setText(error)
             return
         first = self.session is None
@@ -171,7 +260,7 @@ class Account(QWidget):
         if first or not admin:
             self.scope.setChecked(admin)
         self.refresh.setEnabled(True)
-        for widget in (self.refresh, self.exit, self.table):
+        for widget in (self.refresh, self.associate, self.exit, self.table):
             widget.show()
         self.timer.start(55 * 60 * 1000)
         self.render()
