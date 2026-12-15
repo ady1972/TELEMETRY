@@ -4,6 +4,10 @@ Ogni versione è conservata in una cartella con il progetto completo.
 
 | Versione | Progetto |
 |---|---|
+| V5.4.15.30 BURST4 — registrazione dei tre modelli e permessi firmware | [Progetto](v5.4.15.30-burst4/README.md) · [Pacchetto generico](GOATS-RT-Manager-Windows-V5.4.15.30.zip) |
+| V5.4.15.29 BURST4 — sincronizzazione identità RLCD prima della registrazione | [Progetto](v5.4.15.29-burst4/README.md) · [Pacchetto generico](GOATS-RT-Manager-Windows-V5.4.15.29.zip) |
+| V5.4.15.28 BURST4 — accesso email e password, copia generica senza configurazione del progetto | [Progetto](v5.4.15.28-burst4/README.md) · [Pacchetto Windows](GOATS-RT-Manager-Windows-V5.4.15.28.zip) |
+| V5.4.15.27 BURST4 — Account GOATS e RC3.9.6-PitWall locale | [Progetto](v5.4.15.27-burst4/README.md) · [Pacchetto Windows](GOATS-RT-Manager-Windows-V5.4.15.27.zip) |
 | V5.4.15.26 BURST4 — nuova chiave per i cataloghi firmware online | [Progetto](v5.4.15.26-burst4/README.md) · [Pacchetto Windows](GOATS-RT-Manager-Windows-V5.4.15.26.zip) |
 | V5.4.15.25 BURST4 — aggiornamento USB Osptek RLCD 4,2″ touch | [Progetto](v5.4.15.25-burst4/README.md) · [Pacchetto Windows](GOATS-RT-Manager-Windows-V5.4.15.25.zip) |
 | V5.4.15.24 BURST4 — importazione seriale nell’archivio attivo | [Progetto](v5.4.15.24-burst4/README.md) · [Pacchetto Windows](GOATS-RT-Manager-Windows-V5.4.15.24.zip) |
