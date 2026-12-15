@@ -1,0 +1,8 @@
+-- Eseguire nel SQL Editor del progetto privato dopo aver creato e verificato l'utente.
+do $$
+declare admin_id uuid;
+begin
+ select id into strict admin_id from auth.users
+ where lower(email)='admin@example.invalid' and email_confirmed_at is not null;
+ insert into goats_private.admins(id) values(admin_id) on conflict do nothing;
+end $$;

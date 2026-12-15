@@ -1,5 +1,11 @@
 # GOATS RLCD 4.2"
 
+## RC3.9.6-PitWall — Informazioni dispositivo e sincronizzazione USB
+
+[Configurazione ESPHome](goats_rlcd_rc3_9_6_pitwall.yaml) · [Istruzioni](GOATS_RLCD_RC3_9_6_PITWALL/LEGGIMI.md) · [Registro 1.6](../../registry/README.md)
+
+Il Manager include il binario applicativo locale con verifica SHA-256. Pubblicazione firmata online in attesa della chiave signed-v4. Collaudo fisico da completare.
+
 ## RC3.9.5-PitWall — Navigazione delle opzioni
 
 In Modalità schermata, Circuiti, Sessioni, Giri e Info GPS è disponibile
