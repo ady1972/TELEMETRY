@@ -6,7 +6,7 @@ import re
 from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent
-NAME = 'GOATS-RT-Manager-Windows-V5.4.15.30.zip'
+NAME = 'GOATS-RT-Manager-Windows-V5.4.15.31.zip'
 
 
 def build(config, target):
