@@ -1,5 +1,14 @@
 # GOATS RLCD 4.2"
 
+## RC3.9.5-PitWall — Navigazione delle opzioni
+
+In Modalità schermata, Circuiti, Sessioni, Giri e Info GPS è disponibile
+**INDIETRO**. Selezionarla con KEY e confermare con BOOT. La pressione
+lunga di BOOT risale allo stesso menu precedente.
+[Configurazione ESPHome](goats_rlcd_rc3_9_5_pitwall.yaml) ·
+[Pacchetto USB firmato per Manager con signed-v3](GOATS-RLCD_MONO_42-RC3.9.5-PitWall.zip).
+
+
 ## RC3.9.4-PitWall — Fino a quattro telefoni
 
 Il menu **Bluetooth** permette di associare fino a quattro telefoni Android
