@@ -6,7 +6,7 @@ V1.0 «2.9 & 4.2 TP» con pannello **YDP420HT005-V3 / ST7306** a tre colori,
 Osptek pubblica lo stesso schema H1 per le due varianti touch da 4,2″.
 Verificare le sigle del materiale ricevuto e individuare il pin 1 dalla serigrafia o dal
 disegno del connettore. I numeri H1 qui sotto appartengono all’header a 2,54 mm.
-A USB scollegata, inserire il flat nell’alloggiamento per il 4,2″ con i contatti
+A dispositivo spento, inserire il flat nell’alloggiamento per il 4,2″ con i contatti
 dal lato indicato dal connettore e chiudere il fermo.
 
 ## Adattatore H1 verso ESP32-S3
@@ -34,16 +34,16 @@ VDD LCD e TP-VDD a quella linea e mostra pull-up I²C da 4,7 kΩ verso 3V3.
 Il datasheet del flat riporta 2,8 V tipici e 3,3 V massimi per VDD, mentre lo
 schema dell’adattatore etichetta l’ingresso VDD_3V3. Il collegamento a 3V3 vale per
 l’adattatore dello schema. Con una revisione differente verificare alimentazione
-e livelli prima di accendere. Tenere i segnali a 3,3 V e il 5 V USB sul lato ESP32.
+e livelli prima di accendere. Tenere i segnali a 3,3 V.
 
 ```text
-PC ── USB dati nativa ── ESP32-S3
-                         ├─ 3V3 e GND ───────── H1/8 e H1/1 o H1/6
-                         ├─ SPI + RS/RESET ──── H1/7,11,12,13,14 ── ST7306
-                         ├─ I²C + TP_RESET ──── H1/3,4,5 ────────── FT3269
-                         ├─ GPIO1 (RX) ◄─────── TX MG902
-                         ├─ GPIO2 (TX futuro) ──► RX MG902 (opzionale)
-                         └─ SPI3 ────────────── lettore microSD V0.0.12
+ESP32-S3
+  ├─ 3V3 e GND ───────── H1/8 e H1/1 o H1/6
+  ├─ SPI + RS/RESET ──── H1/7,11,12,13,14 ── ST7306
+  ├─ I²C + TP_RESET ──── H1/3,4,5 ────────── FT3269
+  ├─ GPIO1 (RX) ◄─────── TX MG902
+  ├─ GPIO2 (TX futuro) ──► RX MG902 (opzionale)
+  └─ SPI3 ────────────── lettore microSD V0.0.12
 ```
 
 ## GPS MG902 / u-blox M9N
@@ -82,35 +82,24 @@ adiacenti della DevKit. GPIO15 è l’ingresso di misura della batteria.
 
 Usare una scheda **FAT32** e inserirla prima di accendere il lap timer.
 La V0.0.12 tenta il montaggio all’avvio. Il lettore usa SPI3, mentre
-il display rimane su SPI2. Collegare i fili a scheda spenta. Per la V0.0.9 con il cablaggio
-precedente, usare CS GPIO4, CLK GPIO38, MOSI GPIO21 e MISO GPIO39.
-Per le V0.0.10 e V0.0.11 usare CS GPIO4, CLK GPIO5, MOSI GPIO6 e MISO GPIO7.
+il display rimane su SPI2. Collegare i fili a scheda spenta.
 
-## Lettore microSD SDMMC a 1 bit · versioni precedenti
+## Lettore microSD SPI a 3,3 V · V0.0.10 e V0.0.11
 
-| Segnale sul lettore | Contatto microSD | Collegamento | Dettaglio |
-|---|---:|---|---|
-| CLK | 5 | **GPIO38 → CLK** | Clock dall’ESP32-S3, senza pull-up |
-| CMD | 3 | **GPIO21 ↔ CMD** | Pull-up da 10 kΩ a 3V3 |
-| DAT0 / D0 | 7 | **GPIO39 ↔ DAT0** | Pull-up da 10 kΩ a 3V3 |
-| VDD | 4 | **3V3 regolato** | Lettore o socket compatibile con segnali a 3,3 V |
-| VSS / GND | 6 | **GND ESP32-S3** | Massa comune |
-| DAT1 / D1 | 8 | Pull-up da 10 kΩ a 3V3 | Nessun GPIO |
-| DAT2 / D2 | 1 | Pull-up da 10 kΩ a 3V3 | Nessun GPIO |
-| DAT3 / D3 | 2 | Pull-up da 10 kΩ a 3V3 | Nessun GPIO |
+Seguire le sigle stampate sul lettore. Collegare i sei contatti come
+indicato nella tabella.
 
-I numeri si riferiscono ai **contatti della scheda microSD**. Sul lettore
-seguire le sigle dei segnali. Se il lettore ha già i pull-up, usare quelli
-presenti. Scegliere un lettore che esponga **CLK, CMD e DAT0** per SDMMC.
-Il bus SPI del display è separato. Inserire una microSD **FAT32** per la
-registrazione delle sessioni con la V0.0.5.
+| Pin sul lettore | Collegamento ESP32-S3 | Dettaglio |
+|---|---|---|
+| 3V3 | **3V3 regolato** | Alimentazione a 3,3 V |
+| CS | **GPIO4** | Selezione scheda, attiva bassa |
+| MOSI | **GPIO6** | Dati dall’ESP32-S3 |
+| CLK | **GPIO5** | Clock SPI |
+| MISO | **GPIO7** | Dati verso l’ESP32-S3 |
+| GND | **GND** | Massa comune |
 
-## USB
-
-Usare la porta USB nativa della DevKit per programmazione, Manager e Mass
-Storage, incluso il lettore SPI nelle V0.0.9 e V0.0.10. D− (GPIO19) e D+ (GPIO20) sono già cablati sulla DevKit.
-Per i log della V0.0.5 usare la porta USB-UART collegata a UART0, se
-disponibile. La V0.0.4 usa i log su USB Serial/JTAG.
+Per questi firmware, collegare i segnali con cavetti per portare MOSI a
+GPIO6 e CLK a GPIO5. Inserire una scheda **FAT32** a dispositivo spento.
 
 ## Batteria 1S e ingresso ADC · V0.0.11
 
