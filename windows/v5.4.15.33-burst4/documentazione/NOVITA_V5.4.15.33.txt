@@ -1,13 +1,14 @@
-GOATS RT Manager V5.4.15.33
-Account GOATS -> Firmware disponibili per modello
+GOATS RT Manager V5.4.15.33 - revisione Account, versione invariata
 
-Tabella con modello, versione, variante, data di pubblicazione UTC e tipo
-pacchetto. Elenca tutti i binari pubblicati per i tre modelli, comprese le
-versioni archiviate e quelle incluse nei vecchi Manager.
+Elenco firmware incorporato nella pagina Account GOATS.
+Menu Modello LapTimer: Tutti i modelli, Guition, RLCD mono e Osptek.
+Filtraggio immediato senza nuove richieste di rete; il modello selezionato
+rimane invariato dopo l'aggiornamento dell'elenco.
 
-La data proviene dall'ultima pubblicazione del binario nel suo percorso
-GitHub. Il controllo parte soltanto premendo il pulsante, senza bloccare
-l'interfaccia. In assenza di rete resta visibile la copia salvata.
+Tabella con data UTC e breve changelog. Seleziona una riga per leggere
+le note sotto la tabella. Novità documentate per 28 versioni; dove mancano
+le fonti compare Note di rilascio non disponibili.
 
-Elenco informativo: non scarica o installa firmware e non invia credenziali.
-Nessuna modifica firmware, GNSS, database o protocolli.
+Aggiornamento in background alla prima apertura della pagina Account o
+con Aggiorna elenco firmware. La copia salvata resta disponibile offline.
+Nessuna modifica firmware, GNSS, SQL o protocolli.

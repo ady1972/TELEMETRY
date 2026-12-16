@@ -171,11 +171,6 @@ class Account(QWidget):
         self.status.setTextFormat(Qt.PlainText)
         self.status.setWordWrap(True)
         layout.addWidget(self.status)
-        self.firmware_list = QPushButton('Firmware disponibili per modello')
-        self.firmware_list.setObjectName('accountFirmwareList')
-        self.firmware_list.clicked.connect(self.open_firmware_list)
-        layout.addWidget(self.firmware_list)
-        self.firmware_list_dialog = None
         bar = QHBoxLayout()
         self.scope = QCheckBox('Registro amministratore · includi tutti')
         self.scope.toggled.connect(self.render)
@@ -193,21 +188,14 @@ class Account(QWidget):
         self.table.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
         self.table.setEditTriggers(QAbstractItemView.NoEditTriggers)
         self.table.setSelectionBehavior(QAbstractItemView.SelectRows)
-        layout.addWidget(self.table)
+        layout.addWidget(self.table, 1)
+        from goats_firmware_inventory_ui import FirmwareInventoryPanel
+        self.firmware_inventory = FirmwareInventoryPanel(self)
+        layout.addWidget(self.firmware_inventory, 2)
         self.timer = QTimer(self)
         self.timer.setSingleShot(True)
         self.timer.timeout.connect(self.logout)
         self.logout()
-
-    def open_firmware_list(self):
-        if self.firmware_list_dialog is not None:
-            self.firmware_list_dialog.raise_()
-            self.firmware_list_dialog.activateWindow()
-            return
-        from goats_firmware_inventory_ui import FirmwareListDialog
-        self.firmware_list_dialog = FirmwareListDialog(self)
-        self.firmware_list_dialog.finished.connect(lambda _: setattr(self, 'firmware_list_dialog', None))
-        self.firmware_list_dialog.show()
 
     def logout(self):
         self.completed = False
