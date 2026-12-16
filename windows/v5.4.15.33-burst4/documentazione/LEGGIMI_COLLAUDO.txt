@@ -1,0 +1,188 @@
+GOATS — PACCHETTI DI COLLAUDO DEL 15/12/2026
+==========================================
+
+Consegna
+--------
+1. GOATS-Manager-5.4.15.33-TEST.zip
+   Copia completa del Manager con modifiche a identità, account e autorizzazione.
+   Include RLCD RC3.9.6-PitWall originale e Guition 1.0.23 ID1 compilato, con
+   manifesti e SHA-256 fissati nel Manager. Estrarre in una cartella NUOVA.
+
+2. GOATS-Guition-1.0.23-ID1-TEST.zip
+   Sorgenti completi derivati da V1.0.22, YAML aggiornato e binari compilati.
+   App normale: binari/GOATS-GUITION_43-1.0.23.bin.
+   Factory: binari/GOATS-GUITION_43-1.0.23.factory.bin, solo per preparazione
+   tecnica/ripristino con backup e layout verificato. Non è il file da aprire
+   nella pagina aggiornamenti del Manager.
+
+Queste sono versioni di TEST, non una pubblicazione sui cataloghi online.
+Nessun flash, login live, associazione, aggiornamento SQL o scrittura Supabase
+è stato eseguito per prepararle. I tre ZIP originali sono rimasti invariati.
+RLCD colori/Osptek è escluso dal nuovo percorso di registrazione e update.
+
+Modifiche del Manager
+--------------------
+- Tutte le funzioni ordinarie restano disponibili senza account.
+- Firmware USB è nascosto senza login e al logout; anche l'apertura diretta
+  della pagina viene bloccata.
+- Login senza dispositivi propri: proposta di registrazione con "Più tardi".
+  Il pulsante Account GOATS > Registra LapTimer via USB permette di riprenderla.
+- Login con dispositivi propri: nessuna nuova registrazione richiesta.
+- Modello identificato automaticamente via GID_GET per RLCD mono e Guition.
+- Download e flash, anche locali, richiedono seriale e MAC della stessa riga
+  posseduta dall'utente, modello corrispondente e firmware_enabled=true.
+  Anche l'amministratore può aggiornare da questo percorso solo unità proprie.
+- Prima delle operazioni il Manager verifica il JWT con /auth/v1/user e legge
+  la riga del registro con autenticazione. Mantiene anche goats_fw_allowed.
+  Nessuna modifica alle tabelle o alle RPC è richiesta da questo pacchetto.
+- In BOOT ricontrolla MAC e modello reali; una COM riutilizzata non basta.
+- Logout/cambio account/cambio porta invalidano l'operazione non ancora avviata.
+  Se la scrittura è già stata autorizzata, il processo può completarla: non
+  viene interrotto a metà flash. Dopo il riavvio è verificata nuovamente l'identità.
+- Token in memoria, trasmesso al processo tramite stdin; non compare negli
+  argomenti del processo, nei log o nei file del pacchetto.
+- Sessione locale di 55 minuti senza prolungamento ad ogni refresh. Errori di
+  rete, dati mancanti, unità sconosciute e flag non booleano true non autorizzano.
+- Vecchie release prive del percorso identità vengono rifiutate: RLCD richiede
+  PitWall >= RC3.9.6 e Guition richiede la nuova serie 1.0.x >= 1.0.23.
+- "Usa firmware incluso" seleziona il pacchetto locale adatto al modello.
+
+Il codice storico per altri modelli o vecchie note eventualmente presente
+nella distribuzione di base non abilita quei modelli in questo collaudo.
+
+Modifiche del Guition
+--------------------
+Nuova versione canonica 1.0.23, visualizzata come V1.0.23 ID1 USB.
+La versione è impostata anche nel descrittore applicativo compilato.
+Identità modello G43, MAC di fabbrica, seriale GOATS-G43-xxxxxx e categoria.
+NVS goats_id/record con commit e rilettura; nessuna dipendenza dalla microSD.
+GID_GET disponibile in esecuzione normale. GID_SET abilitato soltanto con
+IMPOSTAZIONI > INFO aperta, sessioni/registrazioni ferme e MSC non attivo.
+Un seriale già presente non può essere sostituito con uno diverso.
+La pagina Info visualizza MAC, seriale e categoria; si aggiorna dopo la scrittura.
+I comandi GNSS GGID_GET restano separati dall'identità commerciale.
+
+Nessuna modifica ai sorgenti del cronometraggio, gestione giri o pipeline.
+Restano byte per byte identici tutti gli header originari Guition eccetto
+goats_usb_tracks_v1025.h (nuovi comandi) e goats_version.h (versione).
+Il nuovo goats_identity.h è derivato dal modulo RLCD con modello G43.
+ESP-IDF è fissato a 5.5.6; flash DIO è espresso anche nella configurazione
+esp32, perché il solo vecchio parametro PlatformIO viene ignorato da ESPHome
+2026.11.3 quando usa il backend IDF nativo. È conservata la modalità DIO prevista
+dai sorgenti originali, non è un cambiamento del cablaggio o del cronometraggio.
+
+Prima prova: RLCD mono
+---------------------
+1. Conservare la vecchia installazione del Manager. Estrarre il nuovo ZIP in
+   una cartella separata e usare AVVIA_GOATS_RT_MANAGER_V5.bat. È stata aggiunta
+   la ricerca del Python installato con il nuovo gestore Python di Windows.
+2. Senza login verificare che Firmware USB non compaia e usare le funzioni
+   normali. Fare login: un dispositivo già associato non richiede un nuovo codice.
+3. Collegare RLCD acceso normalmente. ID1 è trattato come equivalente funzionale
+   alla RC3.9.6, secondo il chiarimento dell'utente. Il firmware RLCD non è stato
+   ricompilato o modificato.
+4. Se il seriale è già presente, non risincronizzarlo. Per un'unità vuota ma
+   già censita, accedere con visibilità amministrativa alla riga esistente,
+   aprire MENU > INFO DISPOSITIVO, scegliere Registra LapTimer via USB e
+   controllare il seriale proposto. La scrittura locale e l'associazione sono
+   due passi distinti: annullare la richiesta del codice se non si vuole
+   modificare l'associazione esistente. Non emettere un nuovo seriale.
+5. In Firmware USB scegliere la COM, "Leggi identità e verifica account".
+   A sessione ferma il Manager legge GID_GET, verifica l'account e passa in BOOT.
+6. Usare "Usa firmware incluso". Il Manager verifica hash/modello e confronta
+   il pacchetto con lo slot attivo. Se è già identico, l'update è non necessario.
+7. Eseguire prima i controlli negativi del piano test con fixture locali.
+   Un flash reale richiede alimentazione stabile e backup; non è stato fatto qui.
+8. Dopo un flash controllare identità, riavvio senza alimentazione, GPS, sessioni,
+   trasferimenti e PitWall. Non occorre ripetere goats_claim per aggiornare.
+
+Prima prova: Guition
+-------------------
+La V1.0.22 originale non espone il seriale commerciale. Il nuovo Manager non
+introduce una deroga agli aggiornamenti per aggirare questa assenza.
+
+1. Il primo caricamento della 1.0.23 ID1 su V1.0.22 è una preparazione tecnica
+   separata su esemplare di sviluppo. Salvare flash, microSD e configurazione;
+   leggere il layout effettivo della scheda e verificare che sia quello Guition
+   ammesso. Non selezionare la cancellazione completa della flash.
+2. Usare i sorgenti/binari dello ZIP Guition nella procedura USB abituale.
+   Il factory può resettare il selettore di avvio: non è un normale pacchetto
+   applicativo e non va usato automaticamente per una scheda con dati da conservare.
+   In particolare, non scrivere l'app a 0x10000 assumendo che sia sempre lo
+   slot attivo: leggere prima otadata/layout o usare una procedura che li gestisca.
+3. Quando Guition si avvia con V1.0.23 ID1 USB, aprire IMPOSTAZIONI > INFO.
+   Preparare il seriale già esistente per il suo MAC tramite la sincronizzazione
+   del Manager con la riga amministrativa visibile. Non creare nuovi seriali
+   né cambiare Supabase per questa fase.
+4. Se l'unità è già associata al proprio account, la sincronizzazione locale
+   non richiede una nuova associazione. Se non è associata, il passo del codice
+   monouso modificherebbe il registro: resta una scelta esplicita nella UI,
+   non un'operazione eseguita per preparare questo pacchetto.
+5. Chiudere Info, spegnere completamente e verificare persistenza del seriale.
+   Quindi eseguire il percorso Firmware USB come per RLCD, usando il pacchetto
+   Guition incluso. Se è già installato, deve risultare update non necessario.
+
+Cataloghi e rete
+----------------
+I cataloghi GitHub signed-v4 non sono stati modificati o pubblicati. Il pulsante
+download può rifiutare cataloghi vecchi, non disponibili o non compatibili con
+le nuove soglie. Per questo collaudo usare i pacchetti locali inclusi.
+Anche i pacchetti locali richiedono Internet per verificare account/riga/flag
+e RPC già esistente. Nessun fallback offline autorizza il flash.
+
+Build e verifica dei binari
+--------------------------
+Compilazione Guition completata con ESPHome 2026.11.3 ed ESP-IDF 5.5.6.
+App: 1.199.920 byte; slot disponibile 0x1C0000. RAM indicata dal linker 49,2%,
+flash applicativa 65,4%. Restano necessari i test runtime e sul dispositivo.
+SHA-256 app Guition:
+ebb7610f1ed30c96321f82ed394503d078e28db5e410e271bc855b7e191172eb
+
+Hash tabella Guition: coincide esattamente con il layout già riconosciuto
+dal Manager originale (45e2c4086233cc7a1167262b7ad6d44288e6b131e7b7f0061ddd2438997b807d).
+otadata 0x9000/0x2000, app0 0x10000/0x1C0000, app1 0x1D0000/0x1C0000,
+NVS 0x390000/0x70000. Il factory generato termina prima della NVS.
+Sono stati verificati header ESP32-S3, nome progetto, versione, dimensione,
+hash e presenza del protocollo GID nel binario.
+
+La ricompilazione può produrre un SHA diverso per timestamp/toolchain: il
+Manager accetta il binario incluso con hash fissato, non qualsiasi build locale.
+Una nuova build va verificata e inserita esplicitamente tra le release ammesse,
+oppure distribuita con catalogo firmato dalla chiave già prevista. Non si
+disabilita il controllo hash per aggirare la differenza.
+
+Verifiche eseguite
+-----------------
+- 32 test automatici superati, usando mock per USB e HTTP: suite originale più
+  nuovi test di identità G43, proprietà/flag/modello, errori/sessione scaduta,
+  firmware locale, cambio scheda, handshake, logout e cambio COM prima del commit.
+- Controllo dell'avvio reale del Manager completo, dashboard e navigazione senza
+  login, con rete bloccata e archivio temporaneo. Rendering verificato in test
+  non visibile; non è un collaudo interattivo su tutti i pannelli o sulle mappe.
+- Configurazione ESPHome valida e compilazione Guition completa con successo.
+- Integrità binari e tabelle; originali confrontati senza modifiche.
+- Nessuna esecuzione su RLCD o Guition fisici e nessuna verifica Supabase live.
+  Persistenza reale, boot USB, SD, GPS, sessioni e PitWall restano da collaudare
+  secondo i 24 casi nel rapporto di analisi già consegnato.
+
+Test offline ripetibili dal Manager
+----------------------------------
+Con le dipendenze requirements.txt installate:
+python -X utf8 -m unittest test_goats_account test_goats_update_policy -v
+Il test che usa il factory originale esterno può risultare skipped quando
+si esegue dalla sola distribuzione ZIP; gli altri non richiedono dispositivi.
+
+Rischi e limiti
+---------------
+La cancellazione completa, un layout diverso o una riscrittura NVS può perdere
+il seriale. Il normale update del Manager scrive solo l'app nello slot attivo,
+senza erase-all e senza cambiare NVS, tabella o otadata. Un'interruzione durante
+il flash può comunque richiedere recupero via BOOT: non c'è rollback automatico.
+Non riscrivere il seriale automaticamente se la verifica dopo riavvio fallisce.
+
+La politica è applicata dal client ufficiale ed è aggirabile da software
+modificato o strumenti esterni. MAC e GID non sono attestazione crittografica.
+Firma catalogo/hash verificano il pacchetto ma non rendono privato un URL
+pubblico, non revocano file già scaricati e non equivalgono a Secure Boot.
+La verifica live di RLS e RPC richiede un audit separato: lo schema e il corpo
+delle funzioni Supabase non sono negli archivi e non sono stati modificati.

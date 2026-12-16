@@ -1,0 +1,13 @@
+GOATS RT Manager V5.4.15.33
+Account GOATS -> Firmware disponibili per modello
+
+Tabella con modello, versione, variante, data di pubblicazione UTC e tipo
+pacchetto. Elenca tutti i binari pubblicati per i tre modelli, comprese le
+versioni archiviate e quelle incluse nei vecchi Manager.
+
+La data proviene dall'ultima pubblicazione del binario nel suo percorso
+GitHub. Il controllo parte soltanto premendo il pulsante, senza bloccare
+l'interfaccia. In assenza di rete resta visibile la copia salvata.
+
+Elenco informativo: non scarica o installa firmware e non invia credenziali.
+Nessuna modifica firmware, GNSS, database o protocolli.
