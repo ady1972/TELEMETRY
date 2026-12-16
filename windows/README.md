@@ -2,7 +2,7 @@
 
 ## Manager Windows ufficiale
 
-**[Scarica GOATS RT Manager Windows V5.4.15.31](https://raw.githubusercontent.com/ady1972/TELEMETRY/manager-v5.4.15.31/windows/GOATS-RT-Manager-Windows-V5.4.15.31.zip)** · [SHA-256](https://raw.githubusercontent.com/ady1972/TELEMETRY/manager-v5.4.15.31/windows/GOATS-RT-Manager-Windows-V5.4.15.31.zip.sha256) · [Note di rilascio](https://github.com/ady1972/TELEMETRY/releases/tag/manager-v5.4.15.31)
+**[Scarica GOATS RT Manager Windows V5.4.15.32](https://raw.githubusercontent.com/ady1972/TELEMETRY/manager-v5.4.15.32/windows/GOATS-RT-Manager-Windows-V5.4.15.32.zip)** · [SHA-256](https://raw.githubusercontent.com/ady1972/TELEMETRY/manager-v5.4.15.32/windows/GOATS-RT-Manager-Windows-V5.4.15.32.zip.sha256) · [Note di rilascio](https://github.com/ady1972/TELEMETRY/releases/tag/manager-v5.4.15.32)
 
 Estrai lo ZIP e avvia `AVVIA_GOATS_RT_MANAGER_V5.bat`. Per Account GOATS e aggiornamenti firmware usa la copia preconfigurata oppure inserisci `goats_project.json` nella cartella del Manager.
 
@@ -10,6 +10,7 @@ Ogni versione è conservata in una cartella con il progetto completo.
 
 | Versione | Progetto |
 |---|---|
+| V5.4.15.32 BURST4 — avvisi firmware al login e storico installazioni | [Progetto](v5.4.15.32-burst4/README.md) · [Pacchetto completo](GOATS-RT-Manager-Windows-V5.4.15.32.zip) |
 | V5.4.15.31 BURST4 — account e identità USB per RLCD mono e Guition | [Progetto](v5.4.15.31-burst4/README.md) · [Pacchetto generico](GOATS-RT-Manager-Windows-V5.4.15.31.zip) |
 | V5.4.15.30 BURST4 — registrazione dei tre modelli e permessi firmware | [Progetto](v5.4.15.30-burst4/README.md) · [Pacchetto generico](GOATS-RT-Manager-Windows-V5.4.15.30.zip) |
 | V5.4.15.29 BURST4 — sincronizzazione identità RLCD prima della registrazione | [Progetto](v5.4.15.29-burst4/README.md) · [Pacchetto generico](GOATS-RT-Manager-Windows-V5.4.15.29.zip) |
