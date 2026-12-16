@@ -10,14 +10,9 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "windows/v5.4.15.26-burst4"))
-import goats_firmware_catalog as catalog
-import goats_firmware_usb as usb
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("model", choices=usb.MODELS)
+    parser.add_argument("model", choices=("GUITION_43", "RLCD_MONO_42", "OSPTEK_TOUCH_42"))
     parser.add_argument("version")
     parser.add_argument("image", type=Path)
     parser.add_argument("key", type=Path, help="Path to the private raw Ed25519 key")
@@ -25,6 +20,12 @@ def main():
     parser.add_argument("--historical", action="store_true", help="Sign an archived package without updating the online index.")
     args = parser.parse_args()
     model, version = args.model, args.version
+    identity_guition = model == "GUITION_43" and version.startswith("1.0.")
+    manager = "v5.4.15.31-burst4" if identity_guition else "v5.4.15.26-burst4"
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "windows" / manager))
+    import goats_firmware_catalog as catalog
+    import goats_firmware_usb as usb
+
     channel = catalog.channel_for_version(version)
     if channel not in catalog.CHANNELS[model]:
         parser.error("Variante non disponibile per questo modello.")
@@ -54,8 +55,10 @@ def main():
     target = args.destination / usb.CATALOG_DIRECTORY / model / channel
     latest = target / "catalog.json"
     if latest.exists() and not args.historical:
-        previous = catalog.verify_catalog(latest.read_bytes(), model, limit, minimum, channel)
-        if usb.release_number(version) < usb.release_number(previous["version"]):
+        previous_minimum = "1.0.1" if identity_guition else minimum
+        previous = catalog.verify_catalog(latest.read_bytes(), model, limit, previous_minimum, channel)
+        replaces_legacy = identity_guition and previous["version"].startswith("RC")
+        if not replaces_legacy and usb.release_number(version) < usb.release_number(previous["version"]):
             parser.error("Versione precedente a quella del catalogo.")
         if version == previous["version"] and metadata["sha256"] != previous["sha256"]:
             parser.error("Questa versione è già pubblicata con un binario diverso.")

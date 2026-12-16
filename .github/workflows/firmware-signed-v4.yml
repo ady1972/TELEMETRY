@@ -1,0 +1,146 @@
+name: Pubblica firmware signed-v4
+
+on:
+  push:
+    tags:
+      - 'firmware/*/*'
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Modello
+        type: choice
+        options:
+          - RLCD_MONO_42
+          - GUITION_43
+          - OSPTEK_TOUCH_42
+        required: true
+      version:
+        description: 'Versione, es. RC3.9.7-PitWall'
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-firmware-signed-v4
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event_name == 'push' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: firmware-release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'cryptography>=41' esptool==4.14.0 pyserial requests
+      - name: Seleziona il binario applicativo
+        env:
+          EVENT: ${{ github.event_name }}
+          MODEL_INPUT: ${{ inputs.model }}
+          VERSION_INPUT: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          revision=HEAD
+          if [[ "$EVENT" == push ]]; then
+            IFS=/ read -r prefix model version extra <<< "$GITHUB_REF_NAME"
+            [[ "$prefix" == firmware && -z "$extra" ]]
+            revision="$(git rev-parse "$GITHUB_SHA^{commit}")"
+            git merge-base --is-ancestor "$revision" HEAD
+          else
+            model="$MODEL_INPUT"
+            version="$VERSION_INPUT"
+          fi
+          case "$model" in
+            RLCD_MONO_42) directory=rlcd-42 ;;
+            GUITION_43) directory=guition-43 ;;
+            OSPTEK_TOUCH_42) directory=osptek-rlcd-42-touch ;;
+            *) echo "::error::Modello sconosciuto"; exit 1 ;;
+          esac
+          if ! [[ "$version" =~ ^(RC[1-9][0-9]*(\.[0-9]+){0,2}(-PitWall)?|1\.0\.[0-9]+|0\.0\.[0-9]+)$ ]]; then
+            echo "::error::Versione firmware non valida"
+            exit 1
+          fi
+          file="firmware/$directory/usb/GOATS-$model-$version.bin"
+          if ! git show "$revision:$file" > "$RUNNER_TEMP/firmware-app.bin"; then
+            echo "::error::Binario applicativo assente in $file"
+            exit 1
+          fi
+          printf 'FIRMWARE_MODEL=%s\nFIRMWARE_VERSION=%s\n' "$model" "$version" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+        with:
+          ref: rc3-usb-packages
+          path: distribution
+      - name: Firma e pubblica il catalogo
+        env:
+          GOATS_FIRMWARE_ED25519_V4_B64: ${{ secrets.GOATS_FIRMWARE_ED25519_V4_B64 }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$GOATS_FIRMWARE_ED25519_V4_B64" ]]; then
+            echo "::error::Aggiungi il secret GOATS_FIRMWARE_ED25519_V4_B64 all'ambiente firmware-release"
+            exit 1
+          fi
+          umask 077
+          key="$(mktemp)"
+          trap 'rm -f -- "$key"' EXIT
+          printf '%s' "$GOATS_FIRMWARE_ED25519_V4_B64" | base64 --decode > "$key"
+          unset GOATS_FIRMWARE_ED25519_V4_B64
+          if [[ "$(wc -c < "$key")" != 32 ]]; then
+            echo "::error::La chiave Ed25519 raw deve contenere 32 byte"
+            exit 1
+          fi
+          python tools/sign_firmware_catalog.py "$FIRMWARE_MODEL" "$FIRMWARE_VERSION" \
+            "$RUNNER_TEMP/firmware-app.bin" "$key" distribution
+          rm -f -- "$key"
+          git -C distribution add -- signed-v4
+          if ! git -C distribution diff --cached --quiet; then
+            git -C distribution -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m "Publish signed-v4 $FIRMWARE_MODEL $FIRMWARE_VERSION"
+            git -C distribution push origin HEAD:refs/heads/rc3-usb-packages
+          fi
+      - name: Verifica il download del Manager
+        run: |
+          set -euo pipefail
+          manager=v5.4.15.26-burst4
+          if [[ "$FIRMWARE_MODEL" == GUITION_43 && "$FIRMWARE_VERSION" == 1.0.* ]]; then
+            manager=v5.4.15.31-burst4
+          fi
+          PYTHONPATH="windows/$manager" python - <<'PY'
+          import os
+          from pathlib import Path
+          from tempfile import TemporaryDirectory
+          from time import sleep
+
+          import goats_firmware_catalog as catalog
+          import goats_firmware_usb as usb
+
+          model = os.environ["FIRMWARE_MODEL"]
+          expected_version = os.environ["FIRMWARE_VERSION"]
+          channel = catalog.channel_for_version(expected_version)
+          expected_image = (Path(os.environ["RUNNER_TEMP"]) / "firmware-app.bin").read_bytes()
+          with TemporaryDirectory() as directory:
+              for attempt in range(12):
+                  try:
+                      manifest = usb.download_package(model, Path(directory), channel)
+                      version, image = usb.load_firmware(model, manifest)
+                      if version == expected_version and image == expected_image:
+                          print(f"Download verificato: {model} {version}")
+                          break
+                  except (OSError, ValueError) as error:
+                      print(error)
+                  if attempt < 11:
+                      sleep(10)
+              else:
+                  raise SystemExit("Il catalogo online non restituisce ancora il firmware atteso.")
+          PY
