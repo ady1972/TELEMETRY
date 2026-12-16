@@ -1,5 +1,23 @@
 # GOATS Guition 4.3"
 
+## V1.0.24 ID1 USB — Buffer GNSS e colori dei settori
+
+Base Guition V1.0.23 ID1, con buffer RX GNSS di 16.384 byte. Il fucsia
+segnala il miglior tempo registrato per lo stesso settore nella sessione
+di cronometraggio. In assenza di un nuovo best, i colori verde e rosso
+confrontano il settore con quello del giro precedente completo. Il valore
+numerico segue il riferimento ID1. Un delta visualizzato pari a zero è
+neutro, salvo la priorità del nuovo best.
+
+[ZIP ESPHome](usb/GOATS-Guition-1.0.24-ID1.zip) ·
+[Configurazione ESPHome](goats_guition_43_v1_0_24_id1_usb.yaml) ·
+[Immagine applicativa](usb/GOATS-GUITION_43-1.0.24.bin) ·
+[Manifesto SHA-256](usb/GOATS-GUITION_43-1.0.24.json).
+
+Il pacchetto da compilare usa ESPHome 2026.11.3 ed ESP-IDF 5.5.6.
+Collaudo USB e GNSS su hardware da eseguire. Pubblicazione nel catalogo
+Manager `signed-v4` in attesa di firma.
+
 ## V1.0.23 ID1 USB — identificazione del dispositivo
 
 [Immagine applicativa](usb/GOATS-GUITION_43-1.0.23.bin) · [Manifesto SHA-256](usb/GOATS-GUITION_43-1.0.23.json) · [Istruzioni di collaudo](../../windows/v5.4.15.31-burst4/documentazione/LEGGIMI_COLLAUDO.txt)
