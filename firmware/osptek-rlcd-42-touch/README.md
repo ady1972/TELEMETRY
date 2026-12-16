@@ -7,6 +7,17 @@ sul flat del pannello ricevuto. [Scheda Osptek della variante tricolore](https:/
 
 [Schema dei collegamenti in PDF A4](Schema-collegamenti-Osptek-4-2.pdf) · [Pinout](COLLEGAMENTI.md).
 
+## V0.0.12 · microSD SPI con segnali in fila
+
+Per innestare il lettore SPI a 3,3 V, collegare nell’ordine **CS, MOSI,
+CLK, MISO** a **GPIO4, GPIO5, GPIO6, GPIO7**. Cablare 3V3 e GND a parte.
+Il prospetto PDF include anche il cablaggio delle build precedenti.
+
+[Schema A4](Schema-collegamenti-Osptek-4-2.pdf) ·
+[Binario factory per flash USB a `0x0`](GOATS_OSPTEK_V012/download/GOATS_OSPTEK_V012.factory.bin) ·
+[ZIP ESPHome autonomo](GOATS_OSPTEK_V012/download/GOATS_OSPTEK_V012_ESPHOME.zip) ·
+[Checksum SHA-256](GOATS_OSPTEK_V012/download/SHA256SUMS.txt).
+
 ## V0.0.11 · Indicatore batteria 1S
 
 Aggiunge l’icona batteria in basso a destra, accanto a MENU.
