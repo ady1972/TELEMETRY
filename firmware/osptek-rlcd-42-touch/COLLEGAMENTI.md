@@ -104,28 +104,33 @@ GPIO6 e CLK a GPIO5. Inserire una scheda **FAT32** a dispositivo spento.
 ## Batteria 1S e ingresso ADC · V0.0.11
 
 Schema per una batteria **Li-ion/LiPo 1S, massimo 4,2 V a piena carica**.
-Il partitore misura la tensione della batteria sul lato non regolato.
-Se disponibile, prelevare il positivo dopo l'interruttore generale e
-prima del regolatore, in modo che il partitore si spenga con la DevKit.
+Con l’interruttore tra il modulo di ricarica e il boost, collegare
+il partitore a **IN+ e IN− del boost**, dove arriva la tensione della
+batteria 1S a monte della conversione.
 
 ```text
-BAT+ 1S ── R1 47 kΩ ──●──────── GPIO15 (ADC2_CH4)
-                       ├─ R2 47 kΩ ── BAT− / GND ESP32-S3
-                       └─ 100 nF ───── BAT− / GND ESP32-S3
+Uscita + caricatore ── interruttore ── IN+ boost
+Uscita − caricatore ───────────────── IN− boost
+IN+ boost ── R1 47 kΩ ──●── R2 47 kΩ ── IN− boost / GND ESP32-S3
+                       ├── GPIO15 (ADC2_CH4)
+                       └── C1 100 nF ── GND (facoltativo)
 ```
 
 | Componente | Collegamento | Valore |
 |---|---|---|
-| R1 | Da BAT+ al nodo ADC | 47 kΩ, 1% |
-| R2 | Dal nodo ADC a BAT− / GND | 47 kΩ, 1% |
-| C1 | Dal nodo ADC a GND, vicino a GPIO15 | 100 nF ceramico |
+| R1 | Da IN+ del boost al nodo ADC | 47 kΩ, 1% |
+| R2 | Dal nodo ADC a IN− del boost e GND ESP32-S3 | 47 kΩ, 1% |
+| C1 | Dal nodo ADC a GND, vicino a GPIO15 | 100 nF ceramico, facoltativo |
 
-Unire il negativo della batteria al GND della DevKit. Il nodo tra
-R1 e R2 va a **GPIO15**. A 4,2 V sulla batteria il nodo misura circa
-**2,10 V**. Misurare il nodo rispetto al GND con il multimetro prima
-di collegarlo al GPIO. Il partitore è un ingresso di misura. La
-batteria deve alimentare la DevKit attraverso il circuito di alimentazione
-previsto. Tenere il nodo ADC privo di tensione quando l’ESP32 è spento.
+Usare la massa comune tra IN− del boost e GND dell’ESP32-S3.
+Sui morsetti B+ e B− del caricatore il partitore resterebbe alimentato
+anche a interruttore spento. Usando IN+ a valle dell’interruttore,
+il nodo ADC si spegne insieme alla DevKit.
+
+Prima di collegare GPIO15, misurare il nodo **●** rispetto a GND ESP32-S3.
+A interruttore acceso deve risultare circa metà della tensione in ingresso
+al boost, quindi **2,10 V con 4,20 V in ingresso**. A interruttore spento
+deve scendere a **0 V**.
 
 In **MENU → INFO GPS** confrontare la tensione visualizzata con quella
 misurata sulla batteria. L’icona in Racing mostra una stima del livello,
