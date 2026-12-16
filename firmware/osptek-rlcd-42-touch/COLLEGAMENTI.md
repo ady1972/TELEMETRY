@@ -111,10 +111,9 @@ batteria 1S a monte della conversione.
 ```text
 Uscita + caricatore ── interruttore ── IN+ boost
 Uscita − caricatore ───────────────── IN− boost
-
 IN+ boost ── R1 47 kΩ ──●── R2 47 kΩ ── IN− boost / GND ESP32-S3
-                        ├── GPIO15 (ADC2_CH4)
-                        └── C1 100 nF ── GND (facoltativo)
+                       ├── GPIO15 (ADC2_CH4)
+                       └── C1 100 nF ── GND (facoltativo)
 ```
 
 | Componente | Collegamento | Valore |
