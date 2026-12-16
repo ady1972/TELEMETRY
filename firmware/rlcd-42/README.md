@@ -1,5 +1,15 @@
 # GOATS RLCD 4.2"
 
+## RC3.9.7-PitWall — Buffer di ricezione GPS
+
+La ricezione UART del GPS usa un buffer da 16 KiB (16.384 byte) a 230.400 baud.
+[Configurazione ESPHome](goats_rlcd_rc3_9_7_pitwall.yaml) · [Istruzioni](GOATS_RLCD_RC3_9_7_PITWALL/LEGGIMI.md) ·
+[Immagine applicativa](usb/GOATS-RLCD_MONO_42-RC3.9.7-PitWall.bin) ·
+[Manifesto SHA-256](usb/GOATS-RLCD_MONO_42-RC3.9.7-PitWall.json).
+
+Il download dal Manager è in attesa della firma del catalogo `signed-v4`.
+
+
 ## RC3.9.6-PitWall — Informazioni dispositivo e sincronizzazione USB
 
 [Configurazione ESPHome](goats_rlcd_rc3_9_6_pitwall.yaml) · [Istruzioni](GOATS_RLCD_RC3_9_6_PITWALL/LEGGIMI.md) · [Registro 1.6](../../registry/README.md)
