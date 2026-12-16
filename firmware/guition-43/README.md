@@ -1,5 +1,16 @@
 # GOATS Guition 4.3"
 
+## V1.0.23 ID1 USB — identificazione del dispositivo
+
+[Immagine applicativa](usb/GOATS-GUITION_43-1.0.23.bin) · [Manifesto SHA-256](usb/GOATS-GUITION_43-1.0.23.json) · [Istruzioni di collaudo](../../windows/v5.4.15.31-burst4/documentazione/LEGGIMI_COLLAUDO.txt)
+
+Copia verificata del firmware incluso nel Manager V5.4.15.31 per Guition 4.3 (G43).
+La pagina Impostazioni → Info mostra MAC, seriale GOATS e categoria.
+Per il primo passaggio dalla V1.0.22 serve una preparazione separata.
+Questo BIN contiene solo l’applicazione. Non usarlo come immagine factory.
+I sorgenti V1.0.22 presenti qui sono della versione precedente. I sorgenti ID1
+e il factory sono distribuiti separatamente in `GOATS-Guition-1.0.23-ID1-TEST.zip`.
+
 ## RC3.3 USB — Buffer GNSS da 16 KiB
 
 Variante di prova della serie V1.0.22. Il buffer RX UART passa da 4 a 16 KiB.
