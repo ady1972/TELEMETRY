@@ -2,6 +2,8 @@
 
 Sistema di telemetria e cronometraggio GPS per kart.
 
+**[Guida PDF · Firma e pubblicazione di un nuovo firmware USB](Firma-firmware-GOATS.pdf)** · Procedura PowerShell per il catalogo `signed-v4`, con esempio Guition 4.3 ID1.
+
 ## Manager Windows ufficiale
 
 **[Scarica GOATS RT Manager Windows V5.4.15.33](https://raw.githubusercontent.com/ady1972/TELEMETRY/main/windows/GOATS-RT-Manager-Windows-V5.4.15.33.zip)** · [SHA-256](https://raw.githubusercontent.com/ady1972/TELEMETRY/main/windows/GOATS-RT-Manager-Windows-V5.4.15.33.zip.sha256) · [Note di rilascio](https://github.com/ady1972/TELEMETRY/blob/main/windows/v5.4.15.33-burst4/README.md)
