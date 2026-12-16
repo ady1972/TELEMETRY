@@ -69,35 +69,66 @@ class GuiTests(unittest.TestCase):
         widget.close()
         widget.deleteLater()
         QCoreApplication.sendPostedEvents(None, QEvent.DeferredDelete)
-    def dialog(self):
-        with patch.object(ui,'Thread'),patch.object(ui,'QSettings',return_value=self.settings):
-            dialog=ui.FirmwareListDialog()
-        self.addCleanup(self.cleanup_widget,dialog)
-        return dialog
+    def panel(self):
+        with patch.object(ui,'QSettings',return_value=self.settings):
+            panel=ui.FirmwareInventoryPanel()
+        self.addCleanup(self.cleanup_widget,panel)
+        return panel
     def test_offline_list_all_models_dates_and_read_only(self):
-        d=self.dialog();self.assertGreater(d.table.rowCount(),0)
-        models={d.table.item(i,0).text() for i in range(d.table.rowCount())}
+        p=self.panel();self.assertGreater(p.table.rowCount(),0)
+        models={p.table.item(i,0).text() for i in range(p.table.rowCount())}
         self.assertEqual(models,set(inv.MODELS.values()))
-        count=d.table.rowCount();d.received(None,'Rete non disponibile')
-        self.assertEqual(d.table.rowCount(),count);self.assertIn('salvato',d.status.text())
-        d.received([dict(ROW,published_at=DATE)],'')
-        self.assertEqual(d.table.item(0,3).text(),'2026-12-16 13:50')
+        count=p.table.rowCount();p.received(None,'Rete non disponibile')
+        self.assertEqual(p.table.rowCount(),count);self.assertIn('salvato',p.status.text())
+        p.received([dict(ROW,published_at=DATE)],'')
+        self.assertEqual(p.table.item(0,3).text(),'2026-12-16 13:50')
         self.assertEqual(json.loads(self.settings.value('snapshot'))[0]['published_at'],DATE)
-    def test_corrupt_cache_falls_back_and_close_ignores_late_results(self):
+    def test_filter_all_three_models_and_back_without_network(self):
+        p=self.panel();all_count=p.table.rowCount()
+        for model in inv.MODELS:
+            with patch.object(ui,'fetch_inventory') as network:
+                p.model.setCurrentIndex(p.model.findData(model))
+                network.assert_not_called()
+            self.assertGreater(p.table.rowCount(),0)
+            self.assertTrue(p.table.isColumnHidden(0))
+            for i in range(p.table.rowCount()):self.assertEqual(p.table.item(i,0).text(),inv.MODELS[model])
+        p.model.setCurrentIndex(0)
+        self.assertEqual(p.table.rowCount(),all_count);self.assertFalse(p.table.isColumnHidden(0))
+    def test_filter_preserved_after_refresh_error_and_empty_results(self):
+        p=self.panel();p.model.setCurrentIndex(p.model.findData('GUITION_43'))
+        p.received([dict(ROW,published_at=DATE)],'')
+        self.assertEqual(p.table.rowCount(),0);self.assertIn('0 di 1',p.status.text())
+        p.received(None,'Rete non disponibile')
+        self.assertEqual(p.model.currentData(),'GUITION_43');self.assertIn('salvato',p.status.text())
+        p.model.setCurrentIndex(p.model.findData('RLCD_MONO_42'))
+        self.assertEqual(p.table.rowCount(),1)
+    def test_changelog_for_selected_version_and_missing_notes(self):
+        p=self.panel();p.received([dict(ROW,published_at=DATE)],'')
+        p.table.selectRow(0)
+        self.assertIn('16 KiB',p.details.text());self.assertIn('RC3.9.7-PitWall',p.details.text())
+        unknown=dict(ROW,version='RC99.1-PitWall')
+        p.received([unknown],'')
+        self.assertIn('non disponibili',p.table.item(0,5).text())
+        self.assertNotIn('16 KiB',p.details.text())
+    def test_corrupt_cache_falls_back(self):
         self.settings.setValue('snapshot','not JSON')
-        d=self.dialog();self.assertGreater(d.table.rowCount(),0)
-        d.reject();previous=d.table.rowCount();d.received([], '')
-        self.assertTrue(d.cancelled.is_set());self.assertEqual(d.table.rowCount(),previous)
-    def test_account_button_opens_one_dialog_on_click_only(self):
+        self.assertGreater(self.panel().table.rowCount(),0)
+    def test_account_contains_panel_and_refresh_is_lazy(self):
         from goats_account import Account
-        account=Account();self.addCleanup(self.cleanup_widget,account)
-        self.assertEqual(account.firmware_list.text(),'Firmware disponibili per modello')
-        self.assertIsNone(account.firmware_list_dialog)
-        with patch.object(ui,'Thread'),patch.object(ui,'QSettings',return_value=self.settings):
-            account.firmware_list.click()
-            dialog=account.firmware_list_dialog
-            self.assertIsNotNone(dialog);account.firmware_list.click()
-            self.assertIs(account.firmware_list_dialog,dialog)
-        dialog.reject();self.assertIsNone(account.firmware_list_dialog)
+        with patch.object(ui,'Thread') as thread,patch.object(ui,'QSettings',return_value=self.settings):
+            account=Account();self.addCleanup(self.cleanup_widget,account)
+            p=account.firmware_inventory
+            self.assertIs(p.parent(),account)
+            self.assertFalse(p.isWindow());thread.assert_not_called()
+            account.show();self.app.processEvents()
+            self.assertEqual(thread.call_count,1)
+            p.model.setCurrentIndex(1);self.assertEqual(thread.call_count,1)
+            p.refresh();self.assertEqual(thread.call_count,1) # No concurrent refresh.
+    def test_destroyed_panel_cancels_worker_and_ignores_late_signal(self):
+        with patch.object(ui,'QSettings',return_value=self.settings):p=ui.FirmwareInventoryPanel()
+        cancelled=p.cancelled
+        p.deleteLater();QCoreApplication.sendPostedEvents(None,QEvent.DeferredDelete)
+        self.assertTrue(cancelled.is_set())
+        p.received([], '') # Must not touch a deleted QWidget.
 
 if __name__=='__main__':unittest.main()
