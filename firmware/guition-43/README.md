@@ -1,9 +1,24 @@
 # GOATS Guition 4.3"
 
+## RC3.3 USB — Buffer GNSS da 16 KiB
+
+Variante di prova della serie V1.0.22. Il buffer RX UART passa da 4 a 16 KiB.
+L’acquisizione resta passiva su GPIO17 a 230400 baud, con NAV-PVT a 25 Hz.
+Per il confronto sullo stesso Guition usare RC3.2 e RC3.3 e misurare il tempo
+al primo fix e la frequenza NAV-PVT dopo più riaccensioni rapide.
+
+[Configurazione ESPHome](goats_guition_43_rc3_1.yaml) ·
+[Immagine applicativa](usb/GOATS-GUITION_43-RC3.3.bin) ·
+[Manifesto SHA-256](usb/GOATS-GUITION_43-RC3.3.json).
+
+La pubblicazione nel catalogo online signed-v4 richiede la firma Ed25519.
+Il Manager V5.4.15.31 richiede la serie GUITION 1.0.23 o successiva con
+identità USB. Questa build appartiene alla serie RC3.
+
 ## RC3.2 USB — Indicatore batteria
 
 Variante GUITION per il collaudo via USB dal [Manager presente su `main`](../../windows/v5.4.15.18-burst4/).
-[Configurazione ESPHome](goats_guition_43_rc3_1.yaml) · [Pacchetto applicativo](usb/).
+[Configurazione ESPHome RC3.2](https://github.com/ady1972/TELEMETRY/blob/77bec9a/firmware/guition-43/goats_guition_43_rc3_1.yaml) · [Pacchetto applicativo](usb/GOATS-GUITION_43-RC3.2.bin).
 L’icona arrotonda il
 riempimento al pixel più vicino e mostra un calo solo dopo tre secondi sotto il
 livello visualizzato. Per il collaudo, verificare il riempimento a fine carica,

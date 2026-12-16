@@ -1,4 +1,4 @@
-# RC3.1 — aggiornamento USB via GOATS RT Manager.
+# RC3.3 — buffer RX GNSS da 16 KiB.
 # ============================================================
 # GOATS RT FIRMWARE - V11.0.2.40 UBX NATIVE GNSS
 # Guition 4.3" 480x272 + NEO-M9N UBX 25 Hz
@@ -18,14 +18,14 @@
 
 substitutions:
   device_name: goats-rt-laptimer-v2
-  friendly_name: "GOATS GUITION 4.3 V1.0.22 RC3.2 USB"
+  friendly_name: "GOATS GUITION 4.3 V1.0.22 RC3.3 USB"
 
 esphome:
   name: ${device_name}
   friendly_name: ${friendly_name}
   project:
     name: goats_rt.guition43
-    version: "1.0.22-rc3.2"
+    version: "1.0.22-rc3.3"
   includes:
     - goats_guition_43_rc3_1/goats_screen_mode.h
     - goats_guition_43_rc3_1/goats_recording_clock.h
@@ -448,7 +448,7 @@ uart:
     data_bits: 8
     parity: NONE
     stop_bits: 1
-    rx_buffer_size: 4096
+    rx_buffer_size: 16384
 
 # ============================================================
 # VARIABILI GPS
@@ -1103,7 +1103,7 @@ lvgl:
                   x: 0
                   y: 195
                   width: 480
-                  text: "GOATS GUITION 4.3 V1.0.22 RC3.2 USB"
+                  text: "GOATS GUITION 4.3 V1.0.22 RC3.3 USB"
                   text_align: CENTER
                   text_font: roboto_14
                   text_color: 0xFFFFFF
@@ -3531,7 +3531,7 @@ lvgl:
                       x: 18
                       y: 55
                       width: 320
-                      text: "Firmware V1.0.22 RC3.2 USB"
+                      text: "Firmware V1.0.22 RC3.3 USB"
                       text_align: CENTER
                       text_font: roboto_18
                       text_color: 0x00D084
@@ -3539,7 +3539,7 @@ lvgl:
                       x: 18
                       y: 82
                       width: 320
-                      text: "Build RC3.2 USB"
+                      text: "Build RC3.3 USB"
                       text_align: CENTER
                       text_font: roboto_14
                       text_color: 0xAAB2BD
