@@ -1,6 +1,8 @@
 name: Elenca firmware da firmare
 on:
   workflow_dispatch:
+  release:
+    types: [published]
 permissions:
   contents: read
 jobs:
