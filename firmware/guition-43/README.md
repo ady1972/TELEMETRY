@@ -15,8 +15,9 @@ neutro, salvo la priorità del nuovo best.
 [Manifesto SHA-256](usb/GOATS-GUITION_43-1.0.24.json).
 
 Il pacchetto da compilare usa ESPHome 2026.11.3 ed ESP-IDF 5.5.6.
-Collaudo USB e GNSS su hardware da eseguire. Pubblicazione nel catalogo
-Manager `signed-v4` in attesa di firma.
+Pubblicato nel [catalogo Manager signed-v4](https://github.com/ady1972/TELEMETRY/tree/rc3-usb-packages/signed-v4/GUITION_43/standard).
+Il [workflow di firma](https://github.com/ady1972/TELEMETRY/actions/runs/49916004814)
+ha verificato il download dal Manager. Collaudo USB e GNSS su hardware da eseguire.
 
 ## V1.0.23 ID1 USB — identificazione del dispositivo
 
