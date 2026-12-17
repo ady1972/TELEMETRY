@@ -1,0 +1,142 @@
+[
+  {
+    "model": "GUITION_43",
+    "version": "1.0.23",
+    "channel": "standard",
+    "branch": "main",
+    "path": "firmware/guition-43/usb/GOATS-GUITION_43-1.0.23.bin",
+    "blob": "f49a97dcd2b78355e66f91f0abd76c6cf41dbd09",
+    "rank": 200,
+    "published_at": "2026-12-16T13:58:02Z"
+  },
+  {
+    "model": "GUITION_43",
+    "version": "RC3.3",
+    "channel": "standard",
+    "branch": "main",
+    "path": "firmware/guition-43/usb/GOATS-GUITION_43-RC3.3.bin",
+    "blob": "e4b846bda82bbabdaa549915a968d4aa6325c09e",
+    "rank": 200,
+    "published_at": "2026-12-16T13:47:33Z"
+  },
+  {
+    "model": "GUITION_43",
+    "version": "1.0.24",
+    "channel": "standard",
+    "branch": "main",
+    "path": "firmware/guition-43/usb/GOATS-GUITION_43-1.0.24.bin",
+    "blob": "f00e67897fd2e12406d16d4e0e024fb17640b0c5",
+    "rank": 200,
+    "published_at": null
+  },
+  {
+    "model": "OSPTEK_TOUCH_42",
+    "version": "0.0.12",
+    "channel": "standard",
+    "branch": "main",
+    "path": "firmware/osptek-rlcd-42-touch/GOATS_OSPTEK_V012/download/GOATS_OSPTEK_V012.factory.bin",
+    "blob": "271d15d32d5394dfae270a77ae564533af12f45c",
+    "rank": 0,
+    "published_at": "2026-12-16T08:22:36Z"
+  },
+  {
+    "model": "OSPTEK_TOUCH_42",
+    "version": "0.0.11",
+    "channel": "standard",
+    "branch": "rc3-usb-packages",
+    "path": "signed-v4/OSPTEK_TOUCH_42/standard/GOATS-OSPTEK_TOUCH_42-0.0.11.bin",
+    "blob": "1f8ee1eed154e36aa2b6bade28d7914d02c9bb3e",
+    "rank": 104,
+    "published_at": "2026-12-14T16:27:21Z"
+  },
+  {
+    "model": "OSPTEK_TOUCH_42",
+    "version": "0.0.10",
+    "channel": "standard",
+    "branch": "main",
+    "path": "firmware/osptek-rlcd-42-touch/GOATS_OSPTEK_V010/download/GOATS_OSPTEK_V010.factory.bin",
+    "blob": "8fcdafc80ffae0904a8f755d2d8bd641691cca93",
+    "rank": 0,
+    "published_at": "2026-12-13T14:40:09Z"
+  },
+  {
+    "model": "RLCD_MONO_42",
+    "version": "RC3.9.7-PitWall",
+    "channel": "pitwall",
+    "branch": "main",
+    "path": "firmware/rlcd-42/usb/GOATS-RLCD_MONO_42-RC3.9.7-PitWall.bin",
+    "blob": "c2ab1d023c770b303e904419722eb6992e228942",
+    "rank": 200,
+    "published_at": "2026-12-16T13:50:19Z"
+  },
+  {
+    "model": "RLCD_MONO_42",
+    "version": "RC3.9.6-PitWall",
+    "channel": "pitwall",
+    "branch": "main",
+    "path": "windows/v5.4.15.27-burst4/firmware/GOATS-RLCD_MONO_42-RC3.9.6-PitWall.bin",
+    "blob": "7972e5b0e1eaf884665d918fd03a3aa201a6573e",
+    "rank": 50,
+    "published_at": "2026-12-15T16:02:31Z"
+  },
+  {
+    "model": "RLCD_MONO_42",
+    "version": "RC3.9.5-PitWall",
+    "channel": "pitwall",
+    "branch": "rc3-usb-packages",
+    "path": "signed-v3/RLCD_MONO_42/pitwall/GOATS-RLCD_MONO_42-RC3.9.5-PitWall.bin",
+    "blob": "f35525f0cf77602692db04cca5394d5026ea9282",
+    "rank": 103,
+    "published_at": "2026-12-15T08:20:47Z"
+  },
+  {
+    "model": "RLCD_MONO_42",
+    "version": "RC3.9.4-PitWall",
+    "channel": "pitwall",
+    "branch": "rc3-usb-packages",
+    "path": "signed-v4/RLCD_MONO_42/pitwall/GOATS-RLCD_MONO_42-RC3.9.4-PitWall.bin",
+    "blob": "a20f6751563afc579070e5c03311981136aceae3",
+    "rank": 104,
+    "published_at": "2026-12-14T16:27:21Z"
+  },
+  {
+    "model": "RLCD_MONO_42",
+    "version": "RC3.9.3-PitWall",
+    "channel": "pitwall",
+    "branch": "rc3-usb-packages",
+    "path": "signed-v4/RLCD_MONO_42/pitwall/GOATS-RLCD_MONO_42-RC3.9.3-PitWall.bin",
+    "blob": "f6e6097249b15b782d2f0d2c8a1f94484766c48f",
+    "rank": 104,
+    "published_at": "2026-12-14T16:27:21Z"
+  },
+  {
+    "model": "RLCD_MONO_42",
+    "version": "RC3.9.2-PitWall",
+    "channel": "pitwall",
+    "branch": "rc3-usb-packages",
+    "path": "signed-v4/RLCD_MONO_42/pitwall/GOATS-RLCD_MONO_42-RC3.9.2-PitWall.bin",
+    "blob": "d32e7a5666148ad96a384d2f36fa10b0e669e910",
+    "rank": 104,
+    "published_at": "2026-12-14T16:27:21Z"
+  },
+  {
+    "model": "RLCD_MONO_42",
+    "version": "RC3.9.1-PitWall",
+    "channel": "pitwall",
+    "branch": "rc3-usb-packages",
+    "path": "signed-v4/RLCD_MONO_42/pitwall/GOATS-RLCD_MONO_42-RC3.9.1-PitWall.bin",
+    "blob": "864821c56cfa0459604e01511634c0a864f25c9e",
+    "rank": 104,
+    "published_at": "2026-12-14T16:27:21Z"
+  },
+  {
+    "model": "RLCD_MONO_42",
+    "version": "RC3.9-PitWall",
+    "channel": "pitwall",
+    "branch": "rc3-usb-packages",
+    "path": "signed-v4/RLCD_MONO_42/pitwall/GOATS-RLCD_MONO_42-RC3.9-PitWall.bin",
+    "blob": "4d47206b2c294cc111bc2d3b4ad01b32d851714a",
+    "rank": 104,
+    "published_at": "2026-12-14T16:27:21Z"
+  }
+]
