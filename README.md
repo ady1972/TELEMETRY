@@ -6,13 +6,13 @@ Sistema di telemetria e cronometraggio GPS per kart.
 
 ## Manager Windows ufficiale
 
-**[Scarica GOATS RT Manager Windows V5.4.15.34](https://raw.githubusercontent.com/ady1972/TELEMETRY/main/windows/GOATS-RT-Manager-Windows-V5.4.15.34.zip)** · [SHA-256](https://raw.githubusercontent.com/ady1972/TELEMETRY/main/windows/GOATS-RT-Manager-Windows-V5.4.15.34.zip.sha256) · [Note di rilascio](https://github.com/ady1972/TELEMETRY/blob/main/windows/v5.4.15.34-burst4/README.md)
+**[Scarica GOATS RT Manager Windows V5.4.15.35](https://raw.githubusercontent.com/ady1972/TELEMETRY/main/windows/GOATS-RT-Manager-Windows-V5.4.15.35.zip)** · [SHA-256](https://raw.githubusercontent.com/ady1972/TELEMETRY/main/windows/GOATS-RT-Manager-Windows-V5.4.15.35.zip.sha256) · [Note di rilascio](https://github.com/ady1972/TELEMETRY/blob/main/windows/v5.4.15.35-burst4/README.md)
 
 Estrai lo ZIP e avvia `AVVIA_GOATS_RT_MANAGER_V5.bat`. Lo ZIP include già `goats_project.json` per Account GOATS e aggiornamenti firmware.
 
 ## Registro GOATS e aggiornamenti USB
 
-[Manager Windows V5.4.15.34](windows/v5.4.15.34-burst4/README.md) · [Firmware RLCD RC3.9.6-PitWall](firmware/rlcd-42/GOATS_RLCD_RC3_9_6_PITWALL/LEGGIMI.md) · [Registro 1.6, installazione e cronologia](registry/README.md)
+[Manager Windows V5.4.15.35](windows/v5.4.15.35-burst4/README.md) · [Firmware RLCD RC3.9.6-PitWall](firmware/rlcd-42/GOATS_RLCD_RC3_9_6_PITWALL/LEGGIMI.md) · [Registro 1.6, installazione e cronologia](registry/README.md)
 
 Per distribuire il Manager configurato usa la procedura del registro. Il pacchetto generico non include la configurazione Supabase. RC3.9.6-PitWall è disponibile localmente nel Manager. La pubblicazione online richiede ancora la firma signed-v4.
 

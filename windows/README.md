@@ -2,7 +2,7 @@
 
 ## Manager Windows ufficiale
 
-**[Scarica GOATS RT Manager Windows V5.4.15.34](https://raw.githubusercontent.com/ady1972/TELEMETRY/main/windows/GOATS-RT-Manager-Windows-V5.4.15.34.zip)** · [SHA-256](https://raw.githubusercontent.com/ady1972/TELEMETRY/main/windows/GOATS-RT-Manager-Windows-V5.4.15.34.zip.sha256) · [Note di rilascio](https://github.com/ady1972/TELEMETRY/blob/main/windows/v5.4.15.34-burst4/README.md)
+**[Scarica GOATS RT Manager Windows V5.4.15.35](https://raw.githubusercontent.com/ady1972/TELEMETRY/main/windows/GOATS-RT-Manager-Windows-V5.4.15.35.zip)** · [SHA-256](https://raw.githubusercontent.com/ady1972/TELEMETRY/main/windows/GOATS-RT-Manager-Windows-V5.4.15.35.zip.sha256) · [Note di rilascio](https://github.com/ady1972/TELEMETRY/blob/main/windows/v5.4.15.35-burst4/README.md)
 
 Estrai lo ZIP e avvia `AVVIA_GOATS_RT_MANAGER_V5.bat`. Lo ZIP include già `goats_project.json` per Account GOATS e aggiornamenti firmware.
 
@@ -10,6 +10,7 @@ Ogni versione è conservata in una cartella con il progetto completo.
 
 | Versione | Progetto |
 |---|---|
+| V5.4.15.35 BURST4 — correzione e verifica del salvataggio credenziali Windows | [Progetto](v5.4.15.35-burst4/README.md) · [Pacchetto completo](GOATS-RT-Manager-Windows-V5.4.15.35.zip) |
 | V5.4.15.34 BURST4 — accesso memorizzato e aggiornamento automatico elenco firmware | [Progetto](v5.4.15.34-burst4/README.md) · [Pacchetto completo](GOATS-RT-Manager-Windows-V5.4.15.34.zip) |
 | V5.4.15.33 BURST4 — elenco firmware per modello e data dalla sezione Account | [Progetto](v5.4.15.33-burst4/README.md) · [Pacchetto completo](GOATS-RT-Manager-Windows-V5.4.15.33.zip) |
 | V5.4.15.32 BURST4 — avvisi firmware al login e storico installazioni | [Progetto](v5.4.15.32-burst4/README.md) · [Pacchetto completo](GOATS-RT-Manager-Windows-V5.4.15.32.zip) |
