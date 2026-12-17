@@ -21,7 +21,7 @@ stream
 0 747 595 95 re f
 1 1 1 rg 1 1 1 RG
 BT /F2 12 Tf 1 0 0 1 36 802 Tm (GOATS TELEMETRY) Tj ET
-BT /F2 20 Tf 1 0 0 1 36 774 Tm (Osptek RLCD 4.2 Touch | V0.0.11 PINOUT) Tj ET
+BT /F2 20 Tf 1 0 0 1 36 774 Tm (Osptek RLCD 4.2 Touch | V0.1.00       ) Tj ET
 0.15 0.2 0.26 rg 0.15 0.2 0.26 RG
 BT /F2 12 Tf 1 0 0 1 36 725 Tm (Schema cablaggio - vista ESP32-S3 con USB in alto) Tj ET
 0.12 0.15 0.18 rg 0.12 0.15 0.18 RG

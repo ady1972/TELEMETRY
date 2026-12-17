@@ -1,5 +1,5 @@
 substitutions:
-  firmware_version: "0.0.11"
+  firmware_version: "0.1.00"
   sd_enabled: "true" # lettore SDSPI a 3,3 V
 
 esphome:
@@ -17,34 +17,34 @@ esphome:
             goats_menu::init();
             goats_sd_r14_bridge::begin();  // Optional SD probe once, before acquisition.
           }
-  name: goats-osptek-rc33-v011
+  name: goats-osptek-rc33-v0100
   friendly_name: GOATS Osptek RC3.3 ${firmware_version}
   project:
     name: goats_rt.osptek_42_touch
     version: "${firmware_version}"
   includes:
-    - GOATS_OSPTEK_V011_PINOUT/include/goats_recording_clock.h
-    - GOATS_OSPTEK_V011_PINOUT/include/goats_recording_dates.h
-    - GOATS_OSPTEK_V011_PINOUT/include/goats_recording_time_runtime.h
-    - GOATS_OSPTEK_V011_PINOUT/include/osptek_sdspi.h
-    - GOATS_OSPTEK_V011_PINOUT/include/goats_usb_msc.h
-    - GOATS_OSPTEK_V011_PINOUT/include/goats_screen_mode.h
-    - GOATS_OSPTEK_V011_PINOUT/include/goats_session_control.h
-    - GOATS_OSPTEK_V011_PINOUT/include/goats_test_b.h
-    - GOATS_OSPTEK_V011_PINOUT/include/goats_track_types.h
-    - GOATS_OSPTEK_V011_PINOUT/include/goats_laptimer.h
-    - GOATS_OSPTEK_V011_PINOUT/include/goats_lap_speed_stats.h
-    - GOATS_OSPTEK_V011_PINOUT/include/goats_racing_bridge.h
-    - GOATS_OSPTEK_V011_PINOUT/include/m9n_passive.h
-    - GOATS_OSPTEK_V011_PINOUT/include/goats_postlap_ui.h
-    - GOATS_OSPTEK_V011_PINOUT/include/goats_session_archive.h
-    - GOATS_OSPTEK_V011_PINOUT/include/goats_legacy_menu_ui.h
-    - GOATS_OSPTEK_V011_PINOUT/include/goats_sd_storage.h
-    - GOATS_OSPTEK_V011_PINOUT/include/goats_sd_r14_bridge.h
-    - GOATS_OSPTEK_V011_PINOUT/include/goats_gps_trace.h
-    - GOATS_OSPTEK_V011_PINOUT/include/goats_sd_usb_export.h
-    - GOATS_OSPTEK_V011_PINOUT/include/pixel_pack.h
-    - GOATS_OSPTEK_V011_PINOUT/include/osptek_touch_ui.h
+    - GOATS_OSPTEK_V0100/include/goats_recording_clock.h
+    - GOATS_OSPTEK_V0100/include/goats_recording_dates.h
+    - GOATS_OSPTEK_V0100/include/goats_recording_time_runtime.h
+    - GOATS_OSPTEK_V0100/include/osptek_sdspi.h
+    - GOATS_OSPTEK_V0100/include/goats_usb_msc.h
+    - GOATS_OSPTEK_V0100/include/goats_screen_mode.h
+    - GOATS_OSPTEK_V0100/include/goats_session_control.h
+    - GOATS_OSPTEK_V0100/include/goats_test_b.h
+    - GOATS_OSPTEK_V0100/include/goats_track_types.h
+    - GOATS_OSPTEK_V0100/include/goats_laptimer.h
+    - GOATS_OSPTEK_V0100/include/goats_lap_speed_stats.h
+    - GOATS_OSPTEK_V0100/include/goats_racing_bridge.h
+    - GOATS_OSPTEK_V0100/include/m9n_passive.h
+    - GOATS_OSPTEK_V0100/include/goats_postlap_ui.h
+    - GOATS_OSPTEK_V0100/include/goats_session_archive.h
+    - GOATS_OSPTEK_V0100/include/goats_legacy_menu_ui.h
+    - GOATS_OSPTEK_V0100/include/goats_sd_storage.h
+    - GOATS_OSPTEK_V0100/include/goats_sd_r14_bridge.h
+    - GOATS_OSPTEK_V0100/include/goats_gps_trace.h
+    - GOATS_OSPTEK_V0100/include/goats_sd_usb_export.h
+    - GOATS_OSPTEK_V0100/include/pixel_pack.h
+    - GOATS_OSPTEK_V0100/include/osptek_touch_ui.h
 
 esp32:
   board: esp32-s3-devkitc-1
@@ -66,7 +66,7 @@ logger:
 external_components:
   - source:
       type: local
-      path: GOATS_OSPTEK_V011_PINOUT/components
+      path: GOATS_OSPTEK_V0100/components
     components: [goats_osptek]
 
 uart:
@@ -90,62 +90,62 @@ i2c:
   scan: false
 
 font:
-  - file: GOATS_OSPTEK_V011_PINOUT/fonts/RobotoCondensed-Bold.ttf
+  - file: GOATS_OSPTEK_V0100/fonts/RobotoCondensed-Bold.ttf
     id: f13
     size: 13
     bpp: 1
-  - file: GOATS_OSPTEK_V011_PINOUT/fonts/RobotoCondensed-Bold.ttf
+  - file: GOATS_OSPTEK_V0100/fonts/RobotoCondensed-Bold.ttf
     id: f16
     size: 16
     bpp: 1
-  - file: GOATS_OSPTEK_V011_PINOUT/fonts/RobotoCondensed-Bold.ttf
+  - file: GOATS_OSPTEK_V0100/fonts/RobotoCondensed-Bold.ttf
     id: f20
     size: 20
     bpp: 1
-  - file: GOATS_OSPTEK_V011_PINOUT/fonts/RobotoCondensed-Bold.ttf
+  - file: GOATS_OSPTEK_V0100/fonts/RobotoCondensed-Bold.ttf
     id: f28
     size: 28
     bpp: 1
-  - file: GOATS_OSPTEK_V011_PINOUT/fonts/RobotoCondensed-Bold.ttf
+  - file: GOATS_OSPTEK_V0100/fonts/RobotoCondensed-Bold.ttf
     id: f36
     size: 36
     bpp: 1
-  - file: GOATS_OSPTEK_V011_PINOUT/fonts/RobotoCondensed-Bold.ttf
+  - file: GOATS_OSPTEK_V0100/fonts/RobotoCondensed-Bold.ttf
     id: f42
     size: 42
     bpp: 1
-  - file: GOATS_OSPTEK_V011_PINOUT/fonts/RobotoCondensed-Bold.ttf
+  - file: GOATS_OSPTEK_V0100/fonts/RobotoCondensed-Bold.ttf
     id: f44
     size: 44
     bpp: 1
-  - file: GOATS_OSPTEK_V011_PINOUT/fonts/RobotoCondensed-Bold.ttf
+  - file: GOATS_OSPTEK_V0100/fonts/RobotoCondensed-Bold.ttf
     id: f52
     size: 52
     bpp: 1
-  - file: GOATS_OSPTEK_V011_PINOUT/fonts/RobotoCondensed-Bold.ttf
+  - file: GOATS_OSPTEK_V0100/fonts/RobotoCondensed-Bold.ttf
     id: f60
     size: 60
     bpp: 1
-  - file: GOATS_OSPTEK_V011_PINOUT/fonts/RobotoCondensed-Bold.ttf
+  - file: GOATS_OSPTEK_V0100/fonts/RobotoCondensed-Bold.ttf
     id: f64
     size: 64
     bpp: 1
-  - file: GOATS_OSPTEK_V011_PINOUT/fonts/RobotoCondensed-Bold.ttf
+  - file: GOATS_OSPTEK_V0100/fonts/RobotoCondensed-Bold.ttf
     id: f72
     size: 72
     bpp: 1
-  - file: GOATS_OSPTEK_V011_PINOUT/fonts/RobotoCondensed-Bold.ttf
+  - file: GOATS_OSPTEK_V0100/fonts/RobotoCondensed-Bold.ttf
     id: f78
     size: 78
     bpp: 1
-  - file: GOATS_OSPTEK_V011_PINOUT/fonts/RobotoCondensed-Bold.ttf
+  - file: GOATS_OSPTEK_V0100/fonts/RobotoCondensed-Bold.ttf
     id: f82
     size: 82
     bpp: 1
 
 image:
   - platform: file
-    file: GOATS_OSPTEK_V011_PINOUT/splash_assets/goats_splash_static.png
+    file: GOATS_OSPTEK_V0100/splash_assets/goats_splash_static.png
     id: goats_splash_static
     type: BINARY
 

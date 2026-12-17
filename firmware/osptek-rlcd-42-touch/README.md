@@ -10,7 +10,7 @@ sul flat del pannello ricevuto. [Scheda Osptek della variante tricolore](https:/
 [ZIP ESPHome autonomo](GOATS_OSPTEK_V012/download/GOATS_OSPTEK_V012_ESPHOME.zip) ·
 [Checksum SHA-256](GOATS_OSPTEK_V012/download/SHA256SUMS.txt).
 
-## V0.0.11 PINOUT · Cablaggio ottimizzato e GPS RX/TX (17/12/2026)
+## V0.1.00 · Cablaggio ottimizzato e GPS RX/TX (17/12/2026)
 
 Variante della V0.0.11 per semplificare il cablaggio nel case, con USB in alto.
 Non sostituisce la V0.0.11 originale né la V0.0.12.
@@ -30,18 +30,19 @@ inviato al ricevitore. LCD su SPI2, microSD su SPI3. Massa comune;
 alimentazione secondo le specifiche dei moduli. Le logiche Racing, sessioni
 e Manager restano quelle della V0.0.11.
 
-[Schema collegamenti A4 (PDF)](GOATS_OSPTEK_V011_PINOUT/Schema-collegamenti-Osptek-V011-PINOUT.pdf) ·
-[Tabella collegamenti](GOATS_OSPTEK_V011_PINOUT/COLLEGAMENTI_NUOVI.txt) ·
-[YAML ESPHome](goats_osptek_42_touch_v011_pinout.yaml) ·
-[Sorgenti e risorse](GOATS_OSPTEK_V011_PINOUT/).
+[Schema collegamenti A4 (PDF)](GOATS_OSPTEK_V0100/Schema-collegamenti-Osptek-V0100.pdf) ·
+[Tabella collegamenti](GOATS_OSPTEK_V0100/COLLEGAMENTI_NUOVI.txt) ·
+[YAML ESPHome](goats_osptek_42_touch_v0100.yaml) ·
+[Sorgenti e risorse](GOATS_OSPTEK_V0100/).
 
 Per compilare dalla cartella del progetto:
 
 ```sh
-esphome compile goats_osptek_42_touch_v011_pinout.yaml
+esphome compile goats_osptek_42_touch_v0100.yaml
 ```
 
 **Stato:** sorgenti disponibili, compilazione e collaudo hardware da eseguire.
+Il catalogo signed-v4 attuale non accetta ancora la serie 0.1.xx; firma e pubblicazione Manager richiedono un adeguamento dedicato.
 Nessun BIN factory o ZIP autonomo pubblicato per questa variante.
 Non utilizzare il binario della V0.0.11 originale con il nuovo cablaggio.
 
