@@ -1,6 +1,6 @@
 # GOATS RT Manager Windows V5.4.15.35 BURST4
 
-Estrai tutto in una cartella nuova. La configurazione pubblica goats_project.json è già inclusa nello ZIP. Avvia AVVIA_GOATS_RT_MANAGER_V5.bat. Al primo avvio serve Internet per installare le dipendenze, incluso pywin32.
+Estrai tutto in una cartella nuova. La configurazione pubblica [goats_project.json](https://raw.githubusercontent.com/ady1972/TELEMETRY/main/goats_project.json), nella stessa cartella di AVVIA_GOATS_RT_MANAGER_V5.bat, è già inclusa nello ZIP. Avvia AVVIA_GOATS_RT_MANAGER_V5.bat. Al primo avvio serve Internet per installare le dipendenze, incluso pywin32.
 
 ## Account GOATS
 
