@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+data/
+goats_project.json
+*.log
