@@ -1,5 +1,23 @@
 # GOATS Guition 4.3"
 
+## V1.0.26 ID1 USB — Schermate Racing e avviso Best Lap
+
+Riprende dalla RC3 la scelta persistente **DELTA / LAP TIME** in
+**Impostazioni → Modalità schermata**, il **NEW BEST LAP** a schermo intero
+e la sezione **Opzioni gara** con **Avvisi giro** e **Check benzina**.
+Ripristina anche i font in grassetto, il contrasto dei delta post-giro e
+il filtro dei cali brevi dell’icona batteria. Le durate iniziali di Ultimo
+giro e Best Lap sono di 5 secondi.
+
+Base V1.0.25 ID1 con UART GNSS passiva a 230400 baud, buffer RX
+da 4.096 byte e NAV-PVT a 25 Hz. I calcoli del cronometro e i colori
+dei tre settori seguono la V1.0.25.
+
+[Configurazione ESPHome](goats_guition_43_v1_0_26_id1_usb.yaml) ·
+[Immagine applicativa](usb/GOATS-GUITION_43-1.0.26.bin) ·
+[Manifesto SHA-256](usb/GOATS-GUITION_43-1.0.26.json) ·
+[Catalogo signed-v4 del Manager](https://github.com/ady1972/TELEMETRY/tree/rc3-usb-packages/signed-v4/GUITION_43/standard).
+
 ## V1.0.25 ID1 USB — Base V1.0.22 RLCD26
 
 Variante per verificare il fix GNSS sul Guition. Riparte dalla V1.0.22
