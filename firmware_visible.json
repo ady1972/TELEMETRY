@@ -1,22 +1,33 @@
 {
   "GUITION_43": [
-    "1.0.23",
+    "RC3.3",
     "1.0.24",
-    "RC3.3"
+    "1.0.23"
   ],
   "RLCD_MONO_42": [
     "RC3.9.7-PitWall",
     "RC3.9.6-PitWall",
-    "RC3.9-PitWall",
-    "RC3.9.1-PitWall",
-    "RC3.9.2-PitWall",
-    "RC3.9.3-PitWall",
+    "RC3.9.5-PitWall",
     "RC3.9.4-PitWall",
-    "RC3.9.5-PitWall"
+    "RC3.9.3-PitWall",
+    "RC3.9.2-PitWall",
+    "RC3.9.1-PitWall"
   ],
   "OSPTEK_TOUCH_42": [
-    "0.0.10",
+    "0.0.12",
     "0.0.11",
-    "0.0.12"
+    "0.0.10"
+  ],
+  "_hiddenSigned": [
+    "GUITION_43/RC3",
+    "GUITION_43/RC3.1",
+    "GUITION_43/RC3.2",
+    "RLCD_MONO_42/RC3",
+    "RLCD_MONO_42/RC3.1",
+    "RLCD_MONO_42/RC3.2",
+    "RLCD_MONO_42/RC3.3",
+    "RLCD_MONO_42/RC3.6",
+    "RLCD_MONO_42/RC3.8-PitWall",
+    "RLCD_MONO_42/RC3.9-PitWall"
   ]
 }
