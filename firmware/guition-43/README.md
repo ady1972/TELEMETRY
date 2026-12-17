@@ -1,5 +1,22 @@
 # GOATS Guition 4.3"
 
+## V1.0.25 ID1 USB — Base V1.0.22 RLCD26
+
+Variante per verificare il fix GNSS sul Guition. Riparte dalla V1.0.22
+RLCD26 USB con buffer RX da 4.096 byte, acquisizione passiva a 230400 baud
+e NAV-PVT a 25 Hz. I colori e il motore dei settori sono quelli della V1.0.22.
+Aggiunge l’identità USB ID1 con seriale G43, comandi GID e pagina Info.
+
+[Configurazione ESPHome](goats_guition_43_v1_0_25_id1_usb.yaml) ·
+[Immagine applicativa](usb/GOATS-GUITION_43-1.0.25.bin) ·
+[Manifesto SHA-256](usb/GOATS-GUITION_43-1.0.25.json).
+
+Compilazione con ESPHome 2026.7.3 ed ESP-IDF 5.5.5.
+Il [catalogo signed-v4](https://github.com/ady1972/TELEMETRY/tree/rc3-usb-packages/signed-v4/GUITION_43/standard)
+è destinato ai dispositivi già identificati dal Manager. Per la prima
+preparazione da una V1.0.22 senza identità USB, consultare le
+[istruzioni ID1](../../windows/v5.4.15.31-burst4/documentazione/LEGGIMI_COLLAUDO.txt).
+
 ## V1.0.24 ID1 USB — Buffer GNSS e colori dei settori
 
 Base Guition V1.0.23 ID1, con buffer RX GNSS di 16.384 byte. Il fucsia
