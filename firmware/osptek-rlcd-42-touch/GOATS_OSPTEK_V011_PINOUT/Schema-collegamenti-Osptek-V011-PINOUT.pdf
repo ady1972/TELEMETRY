@@ -1,0 +1,365 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 11794 >>
+stream
+0.08 0.14 0.22 rg 0.08 0.14 0.22 RG
+0 747 595 95 re f
+1 1 1 rg 1 1 1 RG
+BT /F2 12 Tf 1 0 0 1 36 802 Tm (GOATS TELEMETRY) Tj ET
+BT /F2 20 Tf 1 0 0 1 36 774 Tm (Osptek RLCD 4.2 Touch | V0.0.11 PINOUT) Tj ET
+0.15 0.2 0.26 rg 0.15 0.2 0.26 RG
+BT /F2 12 Tf 1 0 0 1 36 725 Tm (Schema cablaggio - vista ESP32-S3 con USB in alto) Tj ET
+0.12 0.15 0.18 rg 0.12 0.15 0.18 RG
+249 441 97 253 re f
+0.75 0.78 0.8 rg 0.75 0.78 0.8 RG
+258 680 33 23 re f
+304 680 33 23 re f
+267 450 61 64 re f
+1 1 1 rg 1 1 1 RG
+BT /F2 11 Tf 1 0 0 1 267 535 Tm (ESP32-S3) Tj ET
+0.8 0.82 0.84 rg 0.8 0.82 0.84 RG
+252 672 5 5 re f
+BT /F1 7 Tf 1 0 0 1 261 673 Tm (GND) Tj ET
+0.8 0.82 0.84 rg 0.8 0.82 0.84 RG
+337 672 5 5 re f
+BT /F1 7 Tf 1 0 0 1 319 673 Tm (GND) Tj ET
+0.8 0.82 0.84 rg 0.8 0.82 0.84 RG
+252 661.6 5 5 re f
+BT /F1 7 Tf 1 0 0 1 261 662.6 Tm (GND) Tj ET
+0.8 0.82 0.84 rg 0.8 0.82 0.84 RG
+337 661.6 5 5 re f
+BT /F1 7 Tf 1 0 0 1 319 662.6 Tm (5V) Tj ET
+0.8 0.82 0.84 rg 0.8 0.82 0.84 RG
+252 651.2 5 5 re f
+BT /F1 7 Tf 1 0 0 1 261 652.2 Tm (19) Tj ET
+0.8 0.82 0.84 rg 0.8 0.82 0.84 RG
+337 651.2 5 5 re f
+BT /F1 7 Tf 1 0 0 1 319 652.2 Tm (14) Tj ET
+0.1 0.35 0.7 rg 0.1 0.35 0.7 RG
+342 653.2 m 385 653.2 l S
+BT /F2 8 Tf 1 0 0 1 390 650.2 Tm (GPS TX) Tj ET
+0.8 0.82 0.84 rg 0.8 0.82 0.84 RG
+252 640.8 5 5 re f
+BT /F1 7 Tf 1 0 0 1 261 641.8 Tm (20) Tj ET
+0.8 0.82 0.84 rg 0.8 0.82 0.84 RG
+337 640.8 5 5 re f
+BT /F1 7 Tf 1 0 0 1 319 641.8 Tm (13) Tj ET
+0.1 0.35 0.7 rg 0.1 0.35 0.7 RG
+342 642.8 m 385 642.8 l S
+BT /F2 8 Tf 1 0 0 1 390 639.8 Tm (GPS RX) Tj ET
+0.8 0.82 0.84 rg 0.8 0.82 0.84 RG
+252 630.4 5 5 re f
+BT /F1 7 Tf 1 0 0 1 261 631.4 Tm (21) Tj ET
+0.8 0.82 0.84 rg 0.8 0.82 0.84 RG
+337 630.4 5 5 re f
+BT /F1 7 Tf 1 0 0 1 319 631.4 Tm (12) Tj ET
+0.05 0.48 0.28 rg 0.05 0.48 0.28 RG
+342 632.4 m 385 632.4 l S
+BT /F2 8 Tf 1 0 0 1 390 629.4 Tm (LCD CLK) Tj ET
+0.8 0.82 0.84 rg 0.8 0.82 0.84 RG
+252 620 5 5 re f
+BT /F1 7 Tf 1 0 0 1 261 621 Tm (47) Tj ET
+0.8 0.82 0.84 rg 0.8 0.82 0.84 RG
+337 620 5 5 re f
+BT /F1 7 Tf 1 0 0 1 319 621 Tm (11) Tj ET
+0.05 0.48 0.28 rg 0.05 0.48 0.28 RG
+342 622 m 385 622 l S
+BT /F2 8 Tf 1 0 0 1 390 619 Tm (LCD MOSI) Tj ET
+0.8 0.82 0.84 rg 0.8 0.82 0.84 RG
+252 609.6 5 5 re f
+BT /F1 7 Tf 1 0 0 1 261 610.6 Tm (48) Tj ET
+0.8 0.82 0.84 rg 0.8 0.82 0.84 RG
+337 609.6 5 5 re f
+BT /F1 7 Tf 1 0 0 1 319 610.6 Tm (10) Tj ET
+0.05 0.48 0.28 rg 0.05 0.48 0.28 RG
+342 611.6 m 385 611.6 l S
+BT /F2 8 Tf 1 0 0 1 390 608.6 Tm (LCD CS) Tj ET
+0.8 0.82 0.84 rg 0.8 0.82 0.84 RG
+252 599.2 5 5 re f
+BT /F1 7 Tf 1 0 0 1 261 600.2 Tm (45) Tj ET
+0.8 0.82 0.84 rg 0.8 0.82 0.84 RG
+337 599.2 5 5 re f
+BT /F1 7 Tf 1 0 0 1 319 600.2 Tm (9) Tj ET
+0.05 0.48 0.28 rg 0.05 0.48 0.28 RG
+342 601.2 m 385 601.2 l S
+BT /F2 8 Tf 1 0 0 1 390 598.2 Tm (LCD RS) Tj ET
+0.8 0.82 0.84 rg 0.8 0.82 0.84 RG
+252 588.8 5 5 re f
+BT /F1 7 Tf 1 0 0 1 261 589.8 Tm (0) Tj ET
+0.8 0.82 0.84 rg 0.8 0.82 0.84 RG
+337 588.8 5 5 re f
+BT /F1 7 Tf 1 0 0 1 319 589.8 Tm (46) Tj ET
+0.8 0.82 0.84 rg 0.8 0.82 0.84 RG
+252 578.4 5 5 re f
+BT /F1 7 Tf 1 0 0 1 261 579.4 Tm (35) Tj ET
+0.8 0.82 0.84 rg 0.8 0.82 0.84 RG
+337 578.4 5 5 re f
+BT /F1 7 Tf 1 0 0 1 319 579.4 Tm (3) Tj ET
+0.8 0.82 0.84 rg 0.8 0.82 0.84 RG
+252 568 5 5 re f
+BT /F1 7 Tf 1 0 0 1 261 569 Tm (36) Tj ET
+0.8 0.82 0.84 rg 0.8 0.82 0.84 RG
+337 568 5 5 re f
+BT /F1 7 Tf 1 0 0 1 319 569 Tm (8) Tj ET
+0.05 0.48 0.28 rg 0.05 0.48 0.28 RG
+342 570 m 385 570 l S
+BT /F2 8 Tf 1 0 0 1 390 567 Tm (LCD RESET) Tj ET
+0.8 0.82 0.84 rg 0.8 0.82 0.84 RG
+252 557.6 5 5 re f
+BT /F1 7 Tf 1 0 0 1 261 558.6 Tm (37) Tj ET
+0.8 0.82 0.84 rg 0.8 0.82 0.84 RG
+337 557.6 5 5 re f
+BT /F1 7 Tf 1 0 0 1 319 558.6 Tm (18) Tj ET
+0.8 0.82 0.84 rg 0.8 0.82 0.84 RG
+252 547.2 5 5 re f
+BT /F1 7 Tf 1 0 0 1 261 548.2 Tm (38) Tj ET
+0.8 0.82 0.84 rg 0.8 0.82 0.84 RG
+337 547.2 5 5 re f
+BT /F1 7 Tf 1 0 0 1 319 548.2 Tm (17) Tj ET
+0.8 0.82 0.84 rg 0.8 0.82 0.84 RG
+252 536.8 5 5 re f
+BT /F1 7 Tf 1 0 0 1 261 537.8 Tm (39) Tj ET
+0.7 0.35 0.04 rg 0.7 0.35 0.04 RG
+252 538.8 m 205 538.8 l S
+BT /F2 8 Tf 1 0 0 1 135 535.8 Tm (SD CLK) Tj ET
+0.8 0.82 0.84 rg 0.8 0.82 0.84 RG
+337 536.8 5 5 re f
+BT /F1 7 Tf 1 0 0 1 319 537.8 Tm (16) Tj ET
+0.8 0.82 0.84 rg 0.8 0.82 0.84 RG
+252 526.4 5 5 re f
+BT /F1 7 Tf 1 0 0 1 261 527.4 Tm (40) Tj ET
+0.7 0.35 0.04 rg 0.7 0.35 0.04 RG
+252 528.4 m 205 528.4 l S
+BT /F2 8 Tf 1 0 0 1 135 525.4 Tm (SD MOSI) Tj ET
+0.8 0.82 0.84 rg 0.8 0.82 0.84 RG
+337 526.4 5 5 re f
+BT /F1 7 Tf 1 0 0 1 319 527.4 Tm (15) Tj ET
+0.45 0.2 0.65 rg 0.45 0.2 0.65 RG
+342 528.4 m 385 528.4 l S
+BT /F2 8 Tf 1 0 0 1 390 525.4 Tm (BAT ADC) Tj ET
+0.8 0.82 0.84 rg 0.8 0.82 0.84 RG
+252 516 5 5 re f
+BT /F1 7 Tf 1 0 0 1 261 517 Tm (41) Tj ET
+0.7 0.35 0.04 rg 0.7 0.35 0.04 RG
+252 518 m 205 518 l S
+BT /F2 8 Tf 1 0 0 1 135 515 Tm (SD MISO) Tj ET
+0.8 0.82 0.84 rg 0.8 0.82 0.84 RG
+337 516 5 5 re f
+BT /F1 7 Tf 1 0 0 1 319 517 Tm (7) Tj ET
+0.05 0.48 0.28 rg 0.05 0.48 0.28 RG
+342 518 m 385 518 l S
+BT /F2 8 Tf 1 0 0 1 390 515 Tm (TOUCH SCL) Tj ET
+0.8 0.82 0.84 rg 0.8 0.82 0.84 RG
+252 505.6 5 5 re f
+BT /F1 7 Tf 1 0 0 1 261 506.6 Tm (42) Tj ET
+0.7 0.35 0.04 rg 0.7 0.35 0.04 RG
+252 507.6 m 205 507.6 l S
+BT /F2 8 Tf 1 0 0 1 135 504.6 Tm (SD CS) Tj ET
+0.8 0.82 0.84 rg 0.8 0.82 0.84 RG
+337 505.6 5 5 re f
+BT /F1 7 Tf 1 0 0 1 319 506.6 Tm (6) Tj ET
+0.05 0.48 0.28 rg 0.05 0.48 0.28 RG
+342 507.6 m 385 507.6 l S
+BT /F2 8 Tf 1 0 0 1 390 504.6 Tm (TOUCH SDA) Tj ET
+0.8 0.82 0.84 rg 0.8 0.82 0.84 RG
+252 495.2 5 5 re f
+BT /F1 7 Tf 1 0 0 1 261 496.2 Tm (2) Tj ET
+0.8 0.82 0.84 rg 0.8 0.82 0.84 RG
+337 495.2 5 5 re f
+BT /F1 7 Tf 1 0 0 1 319 496.2 Tm (5) Tj ET
+0.05 0.48 0.28 rg 0.05 0.48 0.28 RG
+342 497.2 m 385 497.2 l S
+BT /F2 8 Tf 1 0 0 1 390 494.2 Tm (TOUCH RESET) Tj ET
+0.8 0.82 0.84 rg 0.8 0.82 0.84 RG
+252 484.79999999999995 5 5 re f
+BT /F1 7 Tf 1 0 0 1 261 485.79999999999995 Tm (1) Tj ET
+0.8 0.82 0.84 rg 0.8 0.82 0.84 RG
+337 484.79999999999995 5 5 re f
+BT /F1 7 Tf 1 0 0 1 319 485.79999999999995 Tm (4) Tj ET
+0.8 0.82 0.84 rg 0.8 0.82 0.84 RG
+252 474.4 5 5 re f
+BT /F1 7 Tf 1 0 0 1 261 475.4 Tm (RX) Tj ET
+0.8 0.82 0.84 rg 0.8 0.82 0.84 RG
+337 474.4 5 5 re f
+BT /F1 7 Tf 1 0 0 1 319 475.4 Tm (RST) Tj ET
+0.8 0.82 0.84 rg 0.8 0.82 0.84 RG
+252 464 5 5 re f
+BT /F1 7 Tf 1 0 0 1 261 465 Tm (TX) Tj ET
+0.8 0.82 0.84 rg 0.8 0.82 0.84 RG
+337 464 5 5 re f
+BT /F1 7 Tf 1 0 0 1 319 465 Tm (3V3) Tj ET
+0.8 0.82 0.84 rg 0.8 0.82 0.84 RG
+252 453.6 5 5 re f
+BT /F1 7 Tf 1 0 0 1 261 454.6 Tm (GND) Tj ET
+0.8 0.82 0.84 rg 0.8 0.82 0.84 RG
+337 453.6 5 5 re f
+BT /F1 7 Tf 1 0 0 1 319 454.6 Tm (3V3) Tj ET
+0.15 0.2 0.26 rg 0.15 0.2 0.26 RG
+BT /F2 12 Tf 1 0 0 1 36 414 Tm (Collegamenti adattatore LCD / touch H1) Tj ET
+BT /F2 12 Tf 1 0 0 1 350 414 Tm (GPS e microSD) Tj ET
+0.12 0.2 0.3 rg 0.12 0.2 0.3 RG
+36 385 295 19 re f
+1 1 1 rg 1 1 1 RG
+BT /F2 9 Tf 1 0 0 1 43 391 Tm (H1) Tj ET
+BT /F2 9 Tf 1 0 0 1 116 391 Tm (Segnale) Tj ET
+BT /F2 9 Tf 1 0 0 1 249 391 Tm (ESP32) Tj ET
+0.93 0.95 0.97 rg 0.93 0.95 0.97 RG
+36 366 295 19 re f
+0.12 0.18 0.24 rg 0.12 0.18 0.24 RG
+BT /F1 9 Tf 1 0 0 1 43 372 Tm (3) Tj ET
+BT /F1 9 Tf 1 0 0 1 116 372 Tm (Touch SCL) Tj ET
+BT /F1 9 Tf 1 0 0 1 249 372 Tm (GPIO7) Tj ET
+1 1 1 rg 1 1 1 RG
+36 347 295 19 re f
+0.12 0.18 0.24 rg 0.12 0.18 0.24 RG
+BT /F1 9 Tf 1 0 0 1 43 353 Tm (4) Tj ET
+BT /F1 9 Tf 1 0 0 1 116 353 Tm (Touch SDA) Tj ET
+BT /F1 9 Tf 1 0 0 1 249 353 Tm (GPIO6) Tj ET
+0.93 0.95 0.97 rg 0.93 0.95 0.97 RG
+36 328 295 19 re f
+0.12 0.18 0.24 rg 0.12 0.18 0.24 RG
+BT /F1 9 Tf 1 0 0 1 43 334 Tm (5) Tj ET
+BT /F1 9 Tf 1 0 0 1 116 334 Tm (Touch RESET) Tj ET
+BT /F1 9 Tf 1 0 0 1 249 334 Tm (GPIO5) Tj ET
+1 1 1 rg 1 1 1 RG
+36 309 295 19 re f
+0.12 0.18 0.24 rg 0.12 0.18 0.24 RG
+BT /F1 9 Tf 1 0 0 1 43 315 Tm (7) Tj ET
+BT /F1 9 Tf 1 0 0 1 116 315 Tm (LCD RS) Tj ET
+BT /F1 9 Tf 1 0 0 1 249 315 Tm (GPIO9) Tj ET
+0.93 0.95 0.97 rg 0.93 0.95 0.97 RG
+36 290 295 19 re f
+0.12 0.18 0.24 rg 0.12 0.18 0.24 RG
+BT /F1 9 Tf 1 0 0 1 43 296 Tm (11) Tj ET
+BT /F1 9 Tf 1 0 0 1 116 296 Tm (LCD CS) Tj ET
+BT /F1 9 Tf 1 0 0 1 249 296 Tm (GPIO10) Tj ET
+1 1 1 rg 1 1 1 RG
+36 271 295 19 re f
+0.12 0.18 0.24 rg 0.12 0.18 0.24 RG
+BT /F1 9 Tf 1 0 0 1 43 277 Tm (12) Tj ET
+BT /F1 9 Tf 1 0 0 1 116 277 Tm (LCD CLK) Tj ET
+BT /F1 9 Tf 1 0 0 1 249 277 Tm (GPIO12) Tj ET
+0.93 0.95 0.97 rg 0.93 0.95 0.97 RG
+36 252 295 19 re f
+0.12 0.18 0.24 rg 0.12 0.18 0.24 RG
+BT /F1 9 Tf 1 0 0 1 43 258 Tm (13) Tj ET
+BT /F1 9 Tf 1 0 0 1 116 258 Tm (LCD MOSI) Tj ET
+BT /F1 9 Tf 1 0 0 1 249 258 Tm (GPIO11) Tj ET
+1 1 1 rg 1 1 1 RG
+36 233 295 19 re f
+0.12 0.18 0.24 rg 0.12 0.18 0.24 RG
+BT /F1 9 Tf 1 0 0 1 43 239 Tm (14) Tj ET
+BT /F1 9 Tf 1 0 0 1 116 239 Tm (LCD RESET) Tj ET
+BT /F1 9 Tf 1 0 0 1 249 239 Tm (GPIO8) Tj ET
+0.93 0.95 0.97 rg 0.93 0.95 0.97 RG
+36 214 295 19 re f
+0.12 0.18 0.24 rg 0.12 0.18 0.24 RG
+BT /F1 9 Tf 1 0 0 1 43 220 Tm (8) Tj ET
+BT /F1 9 Tf 1 0 0 1 116 220 Tm (VCC) Tj ET
+BT /F1 9 Tf 1 0 0 1 249 220 Tm (3.3 V) Tj ET
+1 1 1 rg 1 1 1 RG
+36 195 295 19 re f
+0.12 0.18 0.24 rg 0.12 0.18 0.24 RG
+BT /F1 9 Tf 1 0 0 1 43 201 Tm (1 / 6) Tj ET
+BT /F1 9 Tf 1 0 0 1 116 201 Tm (GND) Tj ET
+BT /F1 9 Tf 1 0 0 1 249 201 Tm (GND) Tj ET
+0.93 0.95 0.97 rg 0.93 0.95 0.97 RG
+36 176 295 19 re f
+0.12 0.18 0.24 rg 0.12 0.18 0.24 RG
+BT /F1 9 Tf 1 0 0 1 43 182 Tm (2 / 9 / 10) Tj ET
+BT /F1 9 Tf 1 0 0 1 116 182 Tm (Non collegati) Tj ET
+BT /F1 9 Tf 1 0 0 1 249 182 Tm (-) Tj ET
+0.12 0.2 0.3 rg 0.12 0.2 0.3 RG
+350 385 209 19 re f
+1 1 1 rg 1 1 1 RG
+BT /F2 9 Tf 1 0 0 1 357 391 Tm (Modulo / segnale) Tj ET
+BT /F2 9 Tf 1 0 0 1 462 391 Tm (ESP32) Tj ET
+0.93 0.95 0.97 rg 0.93 0.95 0.97 RG
+350 366 209 19 re f
+0.12 0.18 0.24 rg 0.12 0.18 0.24 RG
+BT /F1 9 Tf 1 0 0 1 357 372 Tm (GPS TX) Tj ET
+BT /F1 9 Tf 1 0 0 1 462 372 Tm (GPIO14 \(RX\)) Tj ET
+1 1 1 rg 1 1 1 RG
+350 347 209 19 re f
+0.12 0.18 0.24 rg 0.12 0.18 0.24 RG
+BT /F1 9 Tf 1 0 0 1 357 353 Tm (GPS RX) Tj ET
+BT /F1 9 Tf 1 0 0 1 462 353 Tm (GPIO13 \(TX\)) Tj ET
+0.93 0.95 0.97 rg 0.93 0.95 0.97 RG
+350 328 209 19 re f
+0.12 0.18 0.24 rg 0.12 0.18 0.24 RG
+BT /F1 9 Tf 1 0 0 1 357 334 Tm (GPS GND) Tj ET
+BT /F1 9 Tf 1 0 0 1 462 334 Tm (GND) Tj ET
+1 1 1 rg 1 1 1 RG
+350 309 209 19 re f
+0.12 0.18 0.24 rg 0.12 0.18 0.24 RG
+BT /F1 9 Tf 1 0 0 1 357 315 Tm (GPS VCC) Tj ET
+BT /F1 9 Tf 1 0 0 1 462 315 Tm (Secondo modulo) Tj ET
+0.93 0.95 0.97 rg 0.93 0.95 0.97 RG
+350 290 209 19 re f
+0.12 0.18 0.24 rg 0.12 0.18 0.24 RG
+BT /F1 9 Tf 1 0 0 1 357 296 Tm (SD CLK) Tj ET
+BT /F1 9 Tf 1 0 0 1 462 296 Tm (GPIO39) Tj ET
+1 1 1 rg 1 1 1 RG
+350 271 209 19 re f
+0.12 0.18 0.24 rg 0.12 0.18 0.24 RG
+BT /F1 9 Tf 1 0 0 1 357 277 Tm (SD MOSI) Tj ET
+BT /F1 9 Tf 1 0 0 1 462 277 Tm (GPIO40) Tj ET
+0.93 0.95 0.97 rg 0.93 0.95 0.97 RG
+350 252 209 19 re f
+0.12 0.18 0.24 rg 0.12 0.18 0.24 RG
+BT /F1 9 Tf 1 0 0 1 357 258 Tm (SD MISO) Tj ET
+BT /F1 9 Tf 1 0 0 1 462 258 Tm (GPIO41) Tj ET
+1 1 1 rg 1 1 1 RG
+350 233 209 19 re f
+0.12 0.18 0.24 rg 0.12 0.18 0.24 RG
+BT /F1 9 Tf 1 0 0 1 357 239 Tm (SD CS) Tj ET
+BT /F1 9 Tf 1 0 0 1 462 239 Tm (GPIO42) Tj ET
+0.93 0.95 0.97 rg 0.93 0.95 0.97 RG
+350 214 209 19 re f
+0.12 0.18 0.24 rg 0.12 0.18 0.24 RG
+BT /F1 9 Tf 1 0 0 1 357 220 Tm (SD VCC) Tj ET
+BT /F1 9 Tf 1 0 0 1 462 220 Tm (3.3 V) Tj ET
+1 1 1 rg 1 1 1 RG
+350 195 209 19 re f
+0.12 0.18 0.24 rg 0.12 0.18 0.24 RG
+BT /F1 9 Tf 1 0 0 1 357 201 Tm (SD GND) Tj ET
+BT /F1 9 Tf 1 0 0 1 462 201 Tm (GND) Tj ET
+0.15 0.2 0.26 rg 0.15 0.2 0.26 RG
+BT /F2 12 Tf 1 0 0 1 36 145 Tm (Alimentazione e note) Tj ET
+BT /F1 10 Tf 1 0 0 1 36 126 Tm (BAT ADC: GPIO15, partitore 47k / 47k. Massa comune a tutti i moduli.) Tj ET
+BT /F1 10 Tf 1 0 0 1 36 110 Tm (GPS: UART 230400 baud, buffer 8192 byte; nessun comando inviato.) Tj ET
+BT /F1 10 Tf 1 0 0 1 36 94 Tm (USB nativa: GPIO19 e GPIO20 riservati. SD su SPI3; LCD su SPI2.) Tj ET
+BT /F1 10 Tf 1 0 0 1 36 78 Tm (Verificare tensione e pinout del modulo GPS prima di alimentare.) Tj ET
+0.45 0.48 0.52 rg 0.45 0.48 0.52 RG
+BT /F1 9 Tf 1 0 0 1 36 44 Tm (17/12/2026  |  Sorgenti non compilati e cablaggio non ancora collaudato.) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+12242
+%%EOF
