@@ -1,0 +1,22 @@
+{
+  "GUITION_43": [
+    "1.0.23",
+    "1.0.24",
+    "RC3.3"
+  ],
+  "RLCD_MONO_42": [
+    "RC3.9.7-PitWall",
+    "RC3.9.6-PitWall",
+    "RC3.9-PitWall",
+    "RC3.9.1-PitWall",
+    "RC3.9.2-PitWall",
+    "RC3.9.3-PitWall",
+    "RC3.9.4-PitWall",
+    "RC3.9.5-PitWall"
+  ],
+  "OSPTEK_TOUCH_42": [
+    "0.0.10",
+    "0.0.11",
+    "0.0.12"
+  ]
+}
