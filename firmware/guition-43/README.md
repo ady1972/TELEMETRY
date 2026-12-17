@@ -1,5 +1,17 @@
 # GOATS Guition 4.3"
 
+## V1.0.27 ID1 USB — Swipe in Racing
+
+In Racing, uno swipe a sinistra, destra, in alto o in basso alterna
+**DELTA** e **LAP TIME**. La scelta viene salvata come quella nel menu
+**Modalità schermata**. Le finestre sovrapposte mantengono la precedenza.
+L’archivio si apre da **MENU → SESSIONI**.
+
+[Configurazione ESPHome](goats_guition_43_v1_0_27_id1_usb.yaml) ·
+[Immagine applicativa](usb/GOATS-GUITION_43-1.0.27.bin) ·
+[Manifesto SHA-256](usb/GOATS-GUITION_43-1.0.27.json) ·
+[Catalogo signed-v4 del Manager](https://github.com/ady1972/TELEMETRY/tree/rc3-usb-packages/signed-v4/GUITION_43/standard).
+
 ## V1.0.26 ID1 USB — Schermate Racing e avviso Best Lap
 
 Riprende dalla RC3 la scelta persistente **DELTA / LAP TIME** in
