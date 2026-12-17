@@ -1,0 +1,6 @@
+GOATS Osptek V0.0.11 - variante PINOUT
+GPS TX -> GPIO14; RX GPS -> GPIO13; UART 230400, buffer 8192 invariati.
+LCD H1: 3 SCL touch GPIO7; 4 SDA touch GPIO6; 5 reset touch GPIO5; 7 RS GPIO9; 11 CS GPIO10; 12 SCL GPIO12; 13 SDA GPIO11; 14 RESET GPIO8; 8 3V3; 1/6 GND; 2/9/10 liberi.
+SD SPI3: CS GPIO42; MOSI GPIO40; CLK GPIO39; MISO GPIO41; 3V3 e GND.
+Batteria GPIO15 invariato. USB GPIO19/20 riservati.
+Sorgenti non compilati; nessun BIN incluso. Verificare su hardware.
