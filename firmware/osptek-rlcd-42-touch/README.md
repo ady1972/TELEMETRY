@@ -10,6 +10,41 @@ sul flat del pannello ricevuto. [Scheda Osptek della variante tricolore](https:/
 [ZIP ESPHome autonomo](GOATS_OSPTEK_V012/download/GOATS_OSPTEK_V012_ESPHOME.zip) ·
 [Checksum SHA-256](GOATS_OSPTEK_V012/download/SHA256SUMS.txt).
 
+## V0.0.11 PINOUT · Cablaggio ottimizzato e GPS RX/TX (17/12/2026)
+
+Variante della V0.0.11 per semplificare il cablaggio nel case, con USB in alto.
+Non sostituisce la V0.0.11 originale né la V0.0.12.
+
+| Componente | Segnale | GPIO ESP32-S3 | Posizione |
+| --- | --- | --- | --- |
+| GPS | TX del modulo (RX ESP32) | 14 | Superiore |
+| GPS | RX del modulo (TX ESP32) | 13 | Superiore |
+| LCD | CLK / MOSI / CS / RS / RESET | 12 / 11 / 10 / 9 / 8 | Destra |
+| Touch | SCL / SDA / RESET | 7 / 6 / 5 | Destra |
+| microSD | CLK / MOSI / MISO / CS | 39 / 40 / 41 / 42 | Sinistra |
+| Batteria | ADC, partitore 47 kΩ + 47 kΩ | 15 | Destra |
+| USB nativa | D− / D+ | 19 / 20 | Riservati |
+
+UART GNSS a 230400 baud, buffer RX 8192 byte; TX predisposto ma nessun comando
+inviato al ricevitore. LCD su SPI2, microSD su SPI3. Massa comune;
+alimentazione secondo le specifiche dei moduli. Le logiche Racing, sessioni
+e Manager restano quelle della V0.0.11.
+
+[Schema collegamenti A4 (PDF)](GOATS_OSPTEK_V011_PINOUT/Schema-collegamenti-Osptek-V011-PINOUT.pdf) ·
+[Tabella collegamenti](GOATS_OSPTEK_V011_PINOUT/COLLEGAMENTI_NUOVI.txt) ·
+[YAML ESPHome](goats_osptek_42_touch_v011_pinout.yaml) ·
+[Sorgenti e risorse](GOATS_OSPTEK_V011_PINOUT/).
+
+Per compilare dalla cartella del progetto:
+
+```sh
+esphome compile goats_osptek_42_touch_v011_pinout.yaml
+```
+
+**Stato:** sorgenti disponibili, compilazione e collaudo hardware da eseguire.
+Nessun BIN factory o ZIP autonomo pubblicato per questa variante.
+Non utilizzare il binario della V0.0.11 originale con il nuovo cablaggio.
+
 ## V0.0.11 · Indicatore batteria 1S
 
 Aggiunge l’icona batteria in basso a destra, accanto a MENU.
