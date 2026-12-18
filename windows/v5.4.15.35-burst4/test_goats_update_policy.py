@@ -293,6 +293,12 @@ class ProcessFlowTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):cls.app=QApplication.instance() or QApplication([])
 
+    def setUp(self):
+        # Fake USB tests must not start real catalog HTTP workers.
+        lookup = patch('goats_firmware_usb_ui.ReleaseLoader.start')
+        lookup.start()
+        self.addCleanup(lookup.stop)
+
     def setup_panel(self):
         from goats_firmware_usb_ui import populate_update_page
         window=QWidget();window.goats_account=Account();account=window.goats_account
