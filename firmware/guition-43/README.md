@@ -1,5 +1,32 @@
 # GOATS Guition 4.3"
 
+## RC3.4 PitWall USB — Collaudo
+
+Porting del protocollo PitWall della RLCD RC3.9.6 sul GUITION. Uno swipe
+orizzontale in Racing scorre tra **LAP TIME**, **DELTA**, **QUALIFICA** e
+**GARA**. La modalità scelta viene salvata. Qualifica mostra posizione
+e distacco dalla pole. Gara mostra delta personale e distacchi davanti
+e dietro. Entrambe mostrano tempi e settori.
+
+**MENU → BLUETOOTH PITWALL** è accessibile anche dall’indicatore BT in
+Qualifica e Gara. **Abbina telefono** apre la finestra PIN per 60 secondi.
+Il dispositivo memorizza fino a quattro telefoni e riceve i dati da uno
+alla volta. Per il cambio durante la gara, scegli il telefono associato
+oppure **Automatico**, premi **Cambia telefono** e connettiti dall’app.
+Per 30 secondi il telefono precedente non riprende la connessione.
+La lista consente anche di rimuovere un telefono selezionato.
+
+Il Bluetooth si spegne dopo 10 minuti senza una connessione autenticata.
+Per riattivarlo, usa **Attiva / Spegni** o **Abbina telefono**. La radio
+si avvia all’accensione del dispositivo.
+
+[Configurazione ESPHome](goats_guition_43_rc3_4_pitwall.yaml) ·
+[Immagine applicativa](usb/GOATS-GUITION_43-RC3.4.bin) ·
+[Manifesto SHA-256](usb/GOATS-GUITION_43-RC3.4.json).
+
+Collaudo con touchscreen, due telefoni e riaccensione Bluetooth da
+eseguire sul dispositivo.
+
 ## RC3.3.2 USB — Data di compilazione nello splash
 
 Lo splash mostra la data della build fornita da ESPHome in formato GG/MM/AAAA.
