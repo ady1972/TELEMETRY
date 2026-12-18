@@ -41,13 +41,15 @@ precedente sono distribuiti nel canale `standard`.
 [Factory USB a `0x0`](GOATS_OSPTEK_V100/download/GOATS_OSPTEK_V100.factory.bin) ·
 [Applicazione per la firma](usb/GOATS-OSPTEK_TOUCH_42-1.0.0.bin) ·
 [ZIP ESPHome](GOATS_OSPTEK_V100/download/GOATS_OSPTEK_V100_ESPHOME.zip) ·
+[Pacchetto Manager firmato Ed25519](https://raw.githubusercontent.com/ady1972/TELEMETRY/rc3-usb-packages/signed-v4/OSPTEK_TOUCH_42/pinout-v2/GOATS-OSPTEK_TOUCH_42-1.0.0.zip) ·
 [SHA-256](GOATS_OSPTEK_V100/download/SHA256SUMS.txt) ·
 [Manager Windows V5.4.15.36](../../windows/v5.4.15.36-burst4/README.md).
 
-Compilazione ESPHome completata. Il pacchetto ufficiale del Manager richiede
-la firma del workflow `Pubblica firmware signed-v4`. Il collaudo USB,
-USB Mass Storage, importazione CSV e registrazione richiede il dispositivo
-fisico. Il PINOUT_V2 è destinato alle schede con il nuovo cablaggio.
+Compilazione ESPHome completata. GitHub Actions ha firmato il pacchetto
+ufficiale e il download è stato verificato con il codice del Manager
+V5.4.15.36. Il collaudo USB, Mass Storage, importazione CSV e associazione
+all’account richiede il dispositivo fisico.
+[Workflow di pubblicazione](https://github.com/ady1972/TELEMETRY/actions/runs/50272384828).
 
 ## V0.1.00 · Cablaggio ottimizzato e GPS RX/TX (17/12/2026)
 
