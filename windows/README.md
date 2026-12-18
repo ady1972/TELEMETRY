@@ -2,7 +2,7 @@
 
 ## Manager Windows ufficiale
 
-**[Scarica GOATS RT Manager Windows V5.4.15.35](https://raw.githubusercontent.com/ady1972/TELEMETRY/main/windows/GOATS-RT-Manager-Windows-V5.4.15.35.zip)** · [SHA-256](https://raw.githubusercontent.com/ady1972/TELEMETRY/main/windows/GOATS-RT-Manager-Windows-V5.4.15.35.zip.sha256) · [Note di rilascio](https://github.com/ady1972/TELEMETRY/blob/main/windows/v5.4.15.35-burst4/README.md)
+**[Scarica GOATS RT Manager Windows V5.4.15.36](https://raw.githubusercontent.com/ady1972/TELEMETRY/main/windows/GOATS-RT-Manager-Windows-V5.4.15.36.zip)** · [SHA-256](https://raw.githubusercontent.com/ady1972/TELEMETRY/main/windows/GOATS-RT-Manager-Windows-V5.4.15.36.zip.sha256) · [Note di rilascio](https://github.com/ady1972/TELEMETRY/blob/main/windows/v5.4.15.36-burst4/README.md)
 
 Estrai lo ZIP e avvia `AVVIA_GOATS_RT_MANAGER_V5.bat`. Lo ZIP include già [goats_project.json](https://raw.githubusercontent.com/ady1972/TELEMETRY/main/goats_project.json) per Account GOATS e aggiornamenti firmware.
 
