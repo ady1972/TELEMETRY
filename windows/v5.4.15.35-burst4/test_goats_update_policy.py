@@ -170,6 +170,7 @@ class FirmwareTests(unittest.TestCase):
              patch.object(fw,'connect_bootloader',return_value=cm), patch.object(fw,'check_device'), \
              patch.object(fw,'verify_boot_identity',side_effect=ValueError('changed') if changed else None,return_value=(0,0x10000)), \
              patch.object(fw,'matches_installed_image',return_value=False), \
+             patch.object(fw,'installed_release',return_value='RC3.9.6-PitWall'), \
              patch.object(fw,'require_owned_device',side_effect=ValueError('not owner') if ownership_error else None), \
              patch.object(fw,'require_firmware',side_effect=ValueError('disabled') if flag_error else None), \
              patch.object(fw,'factory_mac',return_value=R42.mac), \

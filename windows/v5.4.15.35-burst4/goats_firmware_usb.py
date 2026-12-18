@@ -35,6 +35,7 @@ MODELS = {
     ),
 }
 DOWNLOAD_VERSIONS = {"GUITION_43": "1.0.23", "RLCD_MONO_42": "RC3.9.6", "OSPTEK_TOUCH_42": "0.0.11"}
+IDENTITY_MINIMUM_VERSIONS = {"GUITION_43": "1.0.23", "RLCD_MONO_42": "RC3.9.6"}
 APPROVED_IMAGES = {
     "OSPTEK_TOUCH_42": {
         "0.0.11": "5af00e4f16cd6ca06b6b2e15f7b7d257877c9597c6c83caeab8bf2f83d477a2c",
@@ -130,7 +131,7 @@ def load_firmware(model, manifest_path):
             raise ValueError("La versione indicata nel manifesto non è supportata.")
         with sidecar.open("rb") as stream:
             signed = stream.read(catalog.MAX_CATALOG_BYTES + 1)
-        entry = catalog.verify_catalog(signed, model, MODELS[model][1], DOWNLOAD_VERSIONS[model],
+        entry = catalog.verify_catalog(signed, model, MODELS[model][1], IDENTITY_MINIMUM_VERSIONS[model],
                                        catalog.channel_for_version(version))
         if any(manifest.get(field) != entry[field] for field in ("version", "size", "sha256")):
             raise ValueError("Il manifesto non corrisponde al catalogo firmware firmato.")
@@ -318,21 +319,29 @@ def fetch_package_file(url, limit):
     return content
 
 
-def download_package(model, cache, channel="standard"):
+def download_package(model, cache, channel="standard", version=None):
     _, slot_limit, _ = MODELS[model]
     if channel not in catalog.CHANNELS[model]:
         raise ValueError("Variante non disponibile per il modello rilevato.")
     package_root = f"{CATALOG_ROOT}/{model}/{channel}"
+    if version is not None:
+        require_identity_release(model, version)
+        if catalog.channel_for_version(version) != channel:
+            raise ValueError('La versione selezionata appartiene a un’altra variante.')
+    catalog_file = f'GOATS-{model}-{version}.catalog.json' if version else 'catalog.json'
     try:
-        signed = fetch_package_file(f"{package_root}/catalog.json", catalog.MAX_CATALOG_BYTES)
+        signed = fetch_package_file(f"{package_root}/{catalog_file}", catalog.MAX_CATALOG_BYTES)
     except HTTPError as error:
         if error.code != 404:
             raise
         raise ValueError(
             "Catalogo con la nuova firma non ancora pubblicato per questo modello."
         ) from error
-    entry = catalog.verify_catalog(signed, model, slot_limit, DOWNLOAD_VERSIONS[model], channel)
+    minimum = IDENTITY_MINIMUM_VERSIONS[model] if version is not None else DOWNLOAD_VERSIONS[model]
+    entry = catalog.verify_catalog(signed, model, slot_limit, minimum, channel)
     require_identity_release(model, entry['version'])
+    if version is not None and entry['version'] != version:
+        raise ValueError('Il catalogo non corrisponde alla versione richiesta.')
     download_version = entry["version"]
     name = f"GOATS-{model}-{download_version}"
     cache.mkdir(parents=True, exist_ok=True)
@@ -357,6 +366,76 @@ def download_package(model, cache, channel="standard"):
         target.with_suffix(".catalog.json").write_bytes(signed)
         target.write_bytes(manifest.read_bytes())
         return target
+
+
+def available_releases(model, channel):
+    if model not in ('GUITION_43', 'RLCD_MONO_42') or channel != ('pitwall' if model == 'RLCD_MONO_42' else 'standard'):
+        raise ValueError('Modello o variante non compatibile con l’identità USB.')
+    rows = {}
+    # Included official images retain their pinned checksums and full validation.
+    for manifest in Path(__file__).with_name('firmware').glob(f'GOATS-{model}-*.json'):
+        if manifest.name.endswith('.catalog.json'):
+            continue
+        try:
+            version, image = load_firmware(model, manifest)
+            if catalog.channel_for_version(version) == channel:
+                rows[version] = dict(version=version, source='bundled', manifest=str(manifest),
+                                     sha256=sha256(image).hexdigest())
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
+    root = f'{CATALOG_ROOT}/{model}/{channel}'
+    versions = set()
+    warning = ''
+    try:
+        tree = json.loads(fetch_package_file(
+            'https://api.github.com/repos/ady1972/TELEMETRY/git/trees/rc3-usb-packages?recursive=1', 4*1024*1024))
+        if not isinstance(tree, dict) or tree.get('truncated') or not isinstance(tree.get('tree'), list):
+            raise ValueError('Archivio incompleto.')
+        prefix = f'{CATALOG_DIRECTORY}/{model}/{channel}/GOATS-{model}-'
+        suffix = '.catalog.json'
+        for item in tree['tree']:
+            path = item.get('path', '')
+            if item.get('type') == 'blob' and path.startswith(prefix) and path.endswith(suffix):
+                version = path[len(prefix):-len(suffix)]
+                try:
+                    require_identity_release(model, version)
+                    if catalog.channel_for_version(version) == channel:
+                        versions.add(version)
+                except ValueError:
+                    pass
+        if len(versions) > 128:
+            raise ValueError('Archivio firmware oltre il limite.')
+    except (OSError, ValueError, KeyError, TypeError):
+        warning = 'Archivio online non completo: mostro le versioni verificate disponibili.'
+    # The latest entry also works if the public GitHub directory API is unavailable.
+    files = ['catalog.json'] + [f'GOATS-{model}-{v}.catalog.json' for v in sorted(versions)]
+    for filename in files:
+        try:
+            signed = fetch_package_file(f'{root}/{filename}', catalog.MAX_CATALOG_BYTES)
+            minimum = DOWNLOAD_VERSIONS[model] if filename == 'catalog.json' else IDENTITY_MINIMUM_VERSIONS[model]
+            entry = catalog.verify_catalog(signed, model, MODELS[model][1], minimum, channel)
+            version = entry['version']
+            require_identity_release(model, version)
+            if filename != 'catalog.json' and filename != f'GOATS-{model}-{version}.catalog.json':
+                raise ValueError('Versione archivio diversa dal catalogo.')
+            pinned = APPROVED_IMAGES[model].get(version)
+            if pinned is not None and pinned != entry['sha256']:
+                raise ValueError('Immagine diversa dalla versione ufficiale inclusa.')
+            # Keep a usable bundled copy when exactly the same release is included.
+            if version not in rows:
+                rows[version] = dict(version=version, source='online', sha256=entry['sha256'])
+        except (OSError, ValueError, KeyError, TypeError):
+            warning = 'Alcuni pacchetti online non sono disponibili o verificabili. Mostro solo quelli validi.'
+    return sorted(rows.values(), key=lambda r: release_number(r['version']), reverse=True), warning
+
+
+def installed_release(loader, address):
+    header = loader.read_flash(address, 112)
+    if not isinstance(header, (bytes, bytearray)) or len(header) != 112:
+        raise ValueError('Versione installata non leggibile. Ripeti l’identificazione USB.')
+    version = header[48:80].split(b'\0', 1)[0].decode('ascii', errors='replace')
+    catalog.channel_for_version(version)
+    return version
 
 
 def verify_target(loader, model):
@@ -475,9 +554,11 @@ def verify_after_restart(port, identity):
     raise ValueError('Flash completato, ma identità dopo riavvio non confermata. Non riscrivere il seriale: controlla Info dispositivo e ripeti la lettura USB.')
 
 
-def update_firmware(model, manifest_path, port, *, access=None, commit=None):
+def update_firmware(model, manifest_path, port, *, access=None, commit=None, allow_downgrade=False):
     if not isinstance(access, Access) or access.identity is None or not callable(commit):
         raise ValueError('Aggiornamento richiesto senza sessione e identità USB verificate.')
+    if type(allow_downgrade) is not bool:
+        raise ValueError('Conferma downgrade non valida.')
     version, image = load_firmware(model, manifest_path)
     with connect_bootloader(port, allow_usb_reset=True) as device:
         check_device(device)
@@ -490,6 +571,9 @@ def update_firmware(model, manifest_path, port, *, access=None, commit=None):
             return False
 
         try:
+            current_version = installed_release(loader, address)
+            if release_number(version) < release_number(current_version) and not allow_downgrade:
+                raise ValueError('Downgrade non confermato. Ripeti il confronto e conferma la versione precedente.')
             require_owned_device(access)
             require_firmware(factory_mac(loader))
             commit()
@@ -559,10 +643,13 @@ def main(args=None, stream=None):
             print(f'GOATS_MODEL={model}', flush=True)
             print(f'GOATS_CHANNEL={channel}', flush=True)
         elif action == 'download':
-            model, cache, channel, port = args
+            if len(args) not in (4, 5):
+                raise ValueError('Parametri download non validi.')
+            model, cache, channel, port = args[:4]
+            version = args[4] if len(args) == 5 else None
             authorize_connected(port, model, access)
             await_commit(stream)
-            print(f'GOATS_PACKAGE={download_package(model, Path(cache), channel)}', flush=True)
+            print(f'GOATS_PACKAGE={download_package(model, Path(cache), channel, version)}', flush=True)
         elif action == 'compare':
             if access.identity is None:
                 raise ValueError('Rileggi l’identità USB prima di scegliere un pacchetto.')
@@ -577,8 +664,10 @@ def main(args=None, stream=None):
                 firmware_target(loader)
                 restart_application(loader)
         elif action == 'update':
+            if len(args) not in (3, 4) or (len(args) == 4 and args[3] != '--allow-downgrade'):
+                raise ValueError('Parametri aggiornamento non validi.')
             written = update_firmware(args[0], Path(args[1]), args[2], access=access,
-                                      commit=lambda: await_commit(stream))
+                                      commit=lambda: await_commit(stream), allow_downgrade=len(args) == 4)
             if not written:
                 print('GOATS_COMPARISON=same', flush=True)
             else:
