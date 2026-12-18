@@ -1,5 +1,22 @@
 # GOATS Guition 4.3"
 
+## RC3.3.1 USB — Swipe Racing e colori dei settori
+
+Variante della RC3.3 USB. In Racing lo swipe a destra o sinistra alterna
+**DELTA** e **LAP TIME** e salva la preferenza. L’archivio è in
+**MENU → SESSIONI**.
+
+Per S1–S3 il fucsia indica un settore più veloce del settore corrispondente
+del Best Lap. Il verde indica un miglioramento rispetto al giro precedente
+quando il tempo è pari o superiore a quello del settore del Best Lap.
+Il rosso indica un settore più lento di entrambi i riferimenti.
+I tempi uguali al giro precedente e i confronti senza riferimenti sufficienti
+restano neutri, salvo un miglioramento rispetto al Best Lap.
+
+[Configurazione ESPHome](goats_guition_43_rc3_3_1.yaml) ·
+[Immagine applicativa](usb/GOATS-GUITION_43-RC3.3.1.bin) ·
+[Manifesto SHA-256](usb/GOATS-GUITION_43-RC3.3.1.json).
+
 ## RC3.3 USB — Buffer GNSS da 16 KiB
 
 Variante di prova della serie V1.0.22. Il buffer RX UART passa da 4 a 16 KiB.
