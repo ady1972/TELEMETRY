@@ -15,7 +15,7 @@ on:
           - OSPTEK_TOUCH_42
         required: true
       version:
-        description: 'Versione, es. RC3.9.7-PitWall'
+        description: 'Versione, es. RC3.9.6-PitWall'
         type: string
         required: true
 

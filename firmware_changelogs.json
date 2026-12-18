@@ -115,12 +115,6 @@
         "Voce Indietro nei menu schermata, circuiti, sessioni, giri e Info GPS."
       ],
       "source": "firmware/rlcd-42/README.md"
-    },
-    "RC3.9.7-PitWall": {
-      "notes": [
-        "Buffer di ricezione GPS UART aumentato a 16 KiB."
-      ],
-      "source": "firmware/rlcd-42/README.md"
     }
   },
   "OSPTEK_TOUCH_42": {
