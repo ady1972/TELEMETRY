@@ -6,10 +6,12 @@ import json
 from hashlib import sha256
 
 from goats_firmware_notices import FirmwareNotices
+from goats_firmware_releases_ui import ReleaseLoader
+from goats_firmware_inventory_ui import changelog as release_notes
 
 from PySide6.QtCore import QProcess, QStandardPaths, Qt
 from PySide6.QtWidgets import (
-    QComboBox, QFileDialog, QLabel, QLineEdit, QMessageBox, QPushButton, QTextEdit,
+    QComboBox, QFileDialog, QLabel, QLineEdit, QMessageBox, QPushButton, QTextEdit, QWidget, QHBoxLayout,
 )
 from serial.tools.list_ports import comports
 
@@ -67,6 +69,21 @@ def populate_update_page(window, layout):
     boot_detect = QPushButton("Leggi identità e verifica account")
     restart = QPushButton("Riavvia laptimer")
     model_label = QLabel()
+    version_row = QWidget()
+    version_layout = QHBoxLayout(version_row)
+    version_layout.setContentsMargins(0, 0, 0, 0)
+    versions = QComboBox()
+    versions.setAccessibleName('Versione firmware da installare')
+    versions.addItem('Ultima versione dal catalogo', None)
+    releases_refresh = QPushButton('Rileggi versioni')
+    version_layout.addWidget(QLabel('Versione da installare'))
+    version_layout.addWidget(versions, 1)
+    version_layout.addWidget(releases_refresh)
+    release_loader = ReleaseLoader(window)
+    window.firmware_release_loader = release_loader
+    release_request = 0
+    releases_loading = False
+
     variant = QComboBox()
     variant.setAccessibleName("Variante firmware")
     variant.addItem("Firmware standard", "standard")
@@ -102,6 +119,7 @@ def populate_update_page(window, layout):
     detected_mac = ""
     detected_model = None
     selected_version = None
+    comparison_result = ''
     installed_matches = False
     running_action = None
     operation_output = bytearray()
@@ -124,7 +142,10 @@ def populate_update_page(window, layout):
         restart.setEnabled(idle and logged_in and bool(port.currentData()))
         variant.setVisible(detected_model == "RLCD_MONO_42")
         variant.setEnabled(False)  # Only the identity-capable PitWall channel is approved for RLCD.
+        versions.setEnabled(idle and authorized)
+        releases_refresh.setEnabled(idle and authorized and not releases_loading)
         download.setEnabled(idle and authorized)
+        download.setText('Prepara firmware selezionato' if versions.currentData() else 'Scarica firmware da GitHub')
         local_pitwall.setVisible(detected_model in ('RLCD_MONO_42', 'GUITION_43'))
         local_pitwall.setText('Usa firmware incluso · ' + ('Guition 1.0.23 ID1' if detected_model == 'GUITION_43' else 'RC3.9.6-PitWall'))
         local_pitwall.setEnabled(idle and authorized)
@@ -139,7 +160,14 @@ def populate_update_page(window, layout):
         comparison.setText(message)
 
     def clear_device():
-        nonlocal detected_model, detected_mac, identity, selected_version, installed_matches
+        nonlocal detected_model, detected_mac, identity, selected_version, installed_matches, comparison_result, release_request, releases_loading
+        release_request += 1
+        releases_loading = False
+        versions.blockSignals(True)
+        versions.clear()
+        versions.addItem('Ultima versione dal catalogo', None)
+        versions.blockSignals(False)
+        comparison_result = ''
         detected_model = None
         detected_mac = ''
         identity = None
@@ -230,7 +258,7 @@ def populate_update_page(window, layout):
             process.kill()
 
     def finished(code, status):
-        nonlocal detected_model, detected_mac, identity, installed_matches
+        nonlocal detected_model, detected_mac, identity, installed_matches, comparison_result
         read_output()
         # A permitted flash may finish after logout. Credit the captured owner only,
         # and only after the backend has verified the image and reboot identity.
@@ -258,11 +286,14 @@ def populate_update_page(window, layout):
             if running_action == "identify":
                 clear_device()
             if running_action == "compare":
+                comparison_result = ''
                 show_comparison("Verifica non riuscita. Il Manager riproverà prima di scrivere.")
         else:
             lines = operation_output.decode("utf-8", errors="replace").splitlines()
             result = next((line.removeprefix("GOATS_COMPARISON=") for line in lines
                            if line.startswith("GOATS_COMPARISON=")), "")
+            if running_action == 'compare':
+                comparison_result = result
             if running_action in ("compare", "update") and result == "same":
                 installed_matches = True
                 show_comparison(
@@ -273,7 +304,7 @@ def populate_update_page(window, layout):
                 if result == "newer":
                     show_comparison("NUOVA VERSIONE FIRMWARE DISPONIBILE", "#59de8b")
                 elif result == "older":
-                    show_comparison("Il pacchetto selezionato è di una versione precedente.")
+                    show_comparison("DOWNGRADE DISPONIBILE\nIl pacchetto selezionato è di una versione precedente: richiede conferma.")
                 elif result == "different":
                     show_comparison("Il firmware installato è diverso dal pacchetto selezionato.")
                 else:
@@ -297,6 +328,7 @@ def populate_update_page(window, layout):
                                     if line.startswith("GOATS_CHANNEL=")), "standard")
                     variant.setCurrentIndex(1 if result == "RLCD_MONO_42" else 0)
                     log.append(f"Rilevato: {MODEL_NAMES[result]}")
+                    refresh_releases()
             elif running_action == "download":
                 result = next((line.removeprefix("GOATS_PACKAGE=") for line in lines
                                if line.startswith("GOATS_PACKAGE=")), "")
@@ -329,12 +361,64 @@ def populate_update_page(window, layout):
     def restart_device():
         launch('restart_connected', port.currentData())
 
+    def refresh_releases():
+        nonlocal release_request, releases_loading
+        if identity is None or not account.is_logged_in() or releases_loading:
+            return
+        release_request += 1
+        releases_loading = True
+        token = (release_request, account.epoch, identity.mac, detected_model, port.currentData())
+        release_loader.start(token, detected_model, variant.currentData())
+        update_controls()
+
+    def received_releases(token, rows, warning):
+        nonlocal releases_loading
+        if (identity is None or token != (release_request, account.epoch, identity.mac, detected_model, port.currentData())
+                or not account.is_logged_in()):
+            return
+        releases_loading = False
+        versions.blockSignals(True)
+        versions.clear()
+        for row in rows:
+            source = 'incluso' if row['source'] == 'bundled' else 'catalogo firmato'
+            versions.addItem(row['version'] + ' · ' + source, row)
+        if package.text() and selected_version:
+            versions.addItem('Pacchetto selezionato · ' + selected_version,
+                             dict(source='manual', manifest=package.text(), version=selected_version))
+            versions.setCurrentIndex(versions.count()-1)
+        elif not rows:
+            versions.addItem('Ultima versione dal catalogo', None)
+        versions.blockSignals(False)
+        if warning:
+            log.append(warning)
+        update_controls()
+
+    def choose_release():
+        nonlocal selected_version, installed_matches, comparison_result
+        selected_version = None
+        installed_matches = False
+        comparison_result = ''
+        package.clear()
+        package_version.clear()
+        changelog.hide()
+        selected = versions.currentData()
+        if selected and selected.get('version'):
+            changelog.setText(selected['version'] + ' · ' + release_notes(dict(model=detected_model, version=selected['version'])))
+            changelog.show()
+        show_comparison('')
+        update_controls()
+
     def download_package():
+        selected = versions.currentData()
+        if selected and selected['source'] in ('bundled', 'manual'):
+            set_package(Path(selected['manifest']))
+            return
         cache = Path(QStandardPaths.writableLocation(QStandardPaths.CacheLocation)) / "firmware"
-        launch("download", detected_model, str(cache), variant.currentData(), port.currentData())
+        args = (selected['version'],) if selected else ()
+        launch("download", detected_model, str(cache), variant.currentData(), port.currentData(), *args)
 
     def set_package(manifest):
-        nonlocal selected_version, installed_matches
+        nonlocal selected_version, installed_matches, comparison_result
         try:
             account.firmware_context(identity)
             if identity is None:
@@ -344,14 +428,21 @@ def populate_update_page(window, layout):
             QMessageBox.warning(window, "Firmware incompatibile", str(exc))
             return
         selected_version = version
+        comparison_result = ''
         installed_matches = False
-        changes = FIRMWARE_CHANGELOGS.get((detected_model, version), ("Changelog non disponibile.",))
+        changes = FIRMWARE_CHANGELOGS.get((detected_model, version), (release_notes(dict(model=detected_model, version=version)),))
         changelog.setText(f"Changelog {version} · {MODEL_NAMES[detected_model]}\n"
                           + "\n".join(f"• {change}" for change in changes))
         changelog.show()
         show_comparison("Verifica del firmware installato…")
         package_version.setText(f"Firmware selezionato: {version}")
         package.setText(str(manifest))
+        versions.blockSignals(True)
+        row = dict(source='manual', manifest=str(manifest), version=version)
+        if not versions.currentData() or versions.currentData().get('version') != version:
+            versions.addItem('Pacchetto selezionato · ' + version, row)
+            versions.setCurrentIndex(versions.count()-1)
+        versions.blockSignals(False)
         launch("compare", detected_model, str(manifest), port.currentData())
 
     def select_package():
@@ -367,23 +458,26 @@ def populate_update_page(window, layout):
         if identity is None or detected_model is None or not account.is_logged_in():
             return
         epoch = account.epoch
+        downgrade = comparison_result == 'older'
         message = (
+            ("CONFERMA DOWNGRADE: stai installando una versione precedente.\n\n" if downgrade else "") +
             f"Installare {selected_version} su {MODEL_NAMES[detected_model]}, porta {port.currentData()}?\n\n"
             "Termina e salva eventuali sessioni. Il Manager può riavviare il laptimer "
             "in modalità BOOT sulla porta USB selezionata. Mantieni il cavo collegato."
         )
         if (QMessageBox.question(window, "Conferma aggiornamento", message) == QMessageBox.Yes
                 and epoch == account.epoch and identity is not None and account.is_logged_in()):
-            launch("update", detected_model, package.text(), port.currentData())
+            extra = ('--allow-downgrade',) if downgrade else ()
+            launch("update", detected_model, package.text(), port.currentData(), *extra)
 
-    for widget in (QLabel("Porta USB"), port, refresh, boot_detect, restart, model_label, variant, package_version, package,
+    for widget in (QLabel("Porta USB"), port, refresh, boot_detect, restart, model_label, variant, version_row, package_version, package,
                    download, local_pitwall, browse, changelog, comparison, start, log):
         layout.addWidget(widget)
     process.started.connect(send_context)
     process.readyReadStandardOutput.connect(read_output)
     account.changed.connect(account_changed)
     window.firmware_controls = dict(port=port, identify=boot_detect, download=download, browse=browse,
-                                    start=start, package=package, log=log, restart=restart)
+                                    start=start, package=package, log=log, restart=restart, versions=versions, release_refresh=releases_refresh)
     window.firmware_account_changed = account_changed
     process.finished.connect(finished)
     process.errorOccurred.connect(failed_to_start)
@@ -399,6 +493,9 @@ def populate_update_page(window, layout):
         package.clear()
         update_controls()
 
+    versions.currentIndexChanged.connect(choose_release)
+    release_loader.loaded.connect(received_releases)
+    releases_refresh.clicked.connect(refresh_releases)
     variant.currentIndexChanged.connect(variant_changed)
     refresh.clicked.connect(refresh_ports)
     boot_detect.clicked.connect(enter_boot_and_detect)

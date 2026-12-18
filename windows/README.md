@@ -10,7 +10,7 @@ Ogni versione è conservata in una cartella con il progetto completo.
 
 | Versione | Progetto |
 |---|---|
-| V5.4.15.35 BURST4 — correzione e verifica del salvataggio credenziali Windows | [Progetto](v5.4.15.35-burst4/README.md) · [Pacchetto completo](GOATS-RT-Manager-Windows-V5.4.15.35.zip) |
+| V5.4.15.35 BURST4 — credenziali Windows, scelta firmware e downgrade USB | [Progetto](v5.4.15.35-burst4/README.md) · [Pacchetto completo](GOATS-RT-Manager-Windows-V5.4.15.35.zip) |
 | V5.4.15.34 BURST4 — accesso memorizzato e aggiornamento automatico elenco firmware | [Progetto](v5.4.15.34-burst4/README.md) · [Pacchetto completo](GOATS-RT-Manager-Windows-V5.4.15.34.zip) |
 | V5.4.15.33 BURST4 — elenco firmware per modello e data dalla sezione Account | [Progetto](v5.4.15.33-burst4/README.md) · [Pacchetto completo](GOATS-RT-Manager-Windows-V5.4.15.33.zip) |
 | V5.4.15.32 BURST4 — avvisi firmware al login e storico installazioni | [Progetto](v5.4.15.32-burst4/README.md) · [Pacchetto completo](GOATS-RT-Manager-Windows-V5.4.15.32.zip) |
