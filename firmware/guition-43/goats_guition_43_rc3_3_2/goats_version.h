@@ -1,0 +1,4 @@
+#pragma once
+static constexpr const char *GOATS_RT_FW_VERSION = "V1.0.22 RC3.3.2 USB";
+static constexpr const char *GOATS_RT_FW_LABEL = "FW V1.0.22 RC3.3.2 USB";
+static constexpr const char *GOATS_RT_FW_FULL = "GOATS GUITION 4.3 V1.0.22 RC3.3.2 USB";

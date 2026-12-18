@@ -1,5 +1,13 @@
 # GOATS Guition 4.3"
 
+## RC3.3.2 USB — Data di compilazione nello splash
+
+Lo splash mostra la data della build fornita da ESPHome in formato GG/MM/AAAA.
+
+[Configurazione ESPHome](goats_guition_43_rc3_3_2.yaml) ·
+[Immagine applicativa](usb/GOATS-GUITION_43-RC3.3.2.bin) ·
+[Manifesto SHA-256](usb/GOATS-GUITION_43-RC3.3.2.json).
+
 ## RC3.3.1 USB — Swipe Racing e colori dei settori
 
 Variante della RC3.3 USB. In Racing lo swipe a destra o sinistra alterna
