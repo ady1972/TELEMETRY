@@ -18,7 +18,7 @@ Premi **Aggiorna firmware via USB**. Se il pacchetto è precedente, compare **CO
 
 Il flash con account mantiene il supporto per **Guition da 1.0.23** e **RLCD monocromatico da RC3.9.6-PitWall**: le release anteriori prive dell'identità USB richiesta restano escluse. Sono proposte soltanto immagini ufficiali incluse e verificate oppure pacchetti con firma signed-v4 valida. Un aggiornamento più recente del Manager non alza automaticamente il limite minimo per le release archiviate compatibili.
 
-Il catalogo verificato durante il collaudo software propone Guition 1.0.23–1.0.27 e RLCD RC3.9.6-PitWall/RC3.9.7-PitWall; nuove release firmate compaiono senza cambiare Manager. I filtri dell'elenco informativo restano indipendenti dalle verifiche di installazione USB.
+Le nuove release firmate compaiono nel catalogo senza cambiare Manager. I filtri dell'elenco informativo restano indipendenti dalle verifiche di installazione USB.
 
 Verifica software: 77 test eseguiti (76 superati, uno saltato perché la fixture factory originale non è distribuita). Download reale di Guition 1.0.24 e RLCD RC3.9.7-PitWall verificato con firme e checksum; downgrade senza consenso, permessi, modello errato e annullamento coperti da test simulati. Il flash fisico/downgrade su LapTimer resta da collaudare. La versione del Manager rimane V5.4.15.35.
 

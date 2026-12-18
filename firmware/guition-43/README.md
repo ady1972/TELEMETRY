@@ -1,30 +1,5 @@
 # GOATS Guition 4.3"
 
-## V1.0.23 ID1 USB — identificazione del dispositivo
-
-[Immagine applicativa](usb/GOATS-GUITION_43-1.0.23.bin) · [Manifesto SHA-256](usb/GOATS-GUITION_43-1.0.23.json) · [Istruzioni di collaudo](../../windows/v5.4.15.31-burst4/documentazione/LEGGIMI_COLLAUDO.txt)
-
-Copia verificata del firmware incluso nel Manager V5.4.15.31 per Guition 4.3 (G43).
-La pagina Impostazioni → Info mostra MAC, seriale GOATS e categoria.
-Per il primo passaggio dalla V1.0.22 serve una preparazione separata.
-Questo BIN contiene solo l’applicazione. Non usarlo come immagine factory.
-Il pacchetto originale **1.0.23 ID1 USB**, recuperato dalla chat e conservato
-senza modifiche, è ora disponibile anche nella repository:
-
-- [ZIP completo originale](usb/GOATS-Guition-1.0.23-ID1-TEST.zip) ·
-  [SHA-256 dello ZIP](usb/GOATS-Guition-1.0.23-ID1-TEST.zip.sha256).
-- [Configurazione ESPHome](goats_guition_43_v1_0_23_id1_usb.yaml) e
-  [componenti originali](goats_guition_43_v1_0_23_id1_usb/), da tenere affiancati.
-- Lo ZIP include l'applicazione, il factory, la tabella partizioni, i checksum
-  originali e le note di collaudo del 15/12/2026.
-
-Il BIN applicativo è identico a quello già pubblicato: SHA-256
-`ebb7610f1ed30c96321f82ed394503d078e28db5e410e271bc855b7e191172eb`.
-La pubblicazione archivia i file originali senza ricompilarli. Le note nello
-ZIP descrivono lo stato del collaudo alla data della consegna originale.
-La versione canonica del Manager resta `1.0.23`; **ID1 USB** è l'etichetta del
-firmware. La voce è già selezionata in `firmware_visible.json`.
-
 ## RC3.3 USB — Buffer GNSS da 16 KiB
 
 Variante di prova della serie V1.0.22. Il buffer RX UART passa da 4 a 16 KiB.

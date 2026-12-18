@@ -119,8 +119,8 @@ def populate_update_page(window, layout):
         variant.setVisible(detected_model == "RLCD_MONO_42")
         variant.setEnabled(False)  # Only the identity-capable PitWall channel is approved for RLCD.
         download.setEnabled(idle and authorized)
-        local_pitwall.setVisible(detected_model in ('RLCD_MONO_42', 'GUITION_43'))
-        local_pitwall.setText('Usa firmware incluso · ' + ('Guition 1.0.23 ID1' if detected_model == 'GUITION_43' else 'RC3.9.6-PitWall'))
+        local_pitwall.setVisible(detected_model == "RLCD_MONO_42")
+        local_pitwall.setText("Usa firmware incluso · RC3.9.6-PitWall")
         local_pitwall.setEnabled(idle and authorized)
         browse.setEnabled(idle and authorized)
         start.setEnabled(idle and authorized and bool(package.text()) and not installed_matches)
@@ -371,7 +371,7 @@ def populate_update_page(window, layout):
     restart.clicked.connect(restart_device)
     download.clicked.connect(download_package)
     local_pitwall.clicked.connect(lambda: set_package(Path(__file__).with_name('firmware') /
-        ('GOATS-GUITION_43-1.0.23.json' if detected_model == 'GUITION_43' else 'GOATS-RLCD_MONO_42-RC3.9.6-PitWall.json')))
+        'GOATS-RLCD_MONO_42-RC3.9.6-PitWall.json'))
     browse.clicked.connect(select_package)
     start.clicked.connect(begin)
     refresh_ports()

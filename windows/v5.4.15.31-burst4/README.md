@@ -1,12 +1,12 @@
 # GOATS RT Manager Windows V5.4.15.31 BURST4
 
-**[Scarica GOATS RT Manager Windows V5.4.15.31](https://raw.githubusercontent.com/ady1972/TELEMETRY/manager-v5.4.15.31/windows/GOATS-RT-Manager-Windows-V5.4.15.31.zip)** · [SHA-256](https://raw.githubusercontent.com/ady1972/TELEMETRY/manager-v5.4.15.31/windows/GOATS-RT-Manager-Windows-V5.4.15.31.zip.sha256)
+**[Scarica GOATS RT Manager Windows V5.4.15.31](https://raw.githubusercontent.com/ady1972/TELEMETRY/main/windows/GOATS-RT-Manager-Windows-V5.4.15.31.zip)** · [SHA-256](https://raw.githubusercontent.com/ady1972/TELEMETRY/main/windows/GOATS-RT-Manager-Windows-V5.4.15.31.zip.sha256)
 
 ## Account e aggiornamenti USB
 
 Le funzioni ordinarie restano disponibili senza login. Per accedere a Firmware USB, entra in Account GOATS con il profilo associato al dispositivo. Se necessario, seleziona **Registra LapTimer via USB**. Gli aggiornamenti richiedono la verifica online del dispositivo e del permesso firmware.
 
-Il nuovo flusso supporta RLCD 4.2 mono e Guition 4.3. RLCD colori/Osptek è escluso. Il pacchetto contiene RLCD RC3.9.6-PitWall e Guition 1.0.23 ID1 per uso locale. I cataloghi firmware online restano invariati.
+Il nuovo flusso supporta RLCD 4.2 mono e Guition 4.3. RLCD colori/Osptek è escluso. Il pacchetto contiene RLCD RC3.9.6-PitWall per uso locale. I cataloghi firmware online restano invariati.
 
 Estrai in una cartella nuova. Per le funzioni online usa la copia preconfigurata oppure aggiungi il tuo `goats_project.json` accanto a `AVVIA_GOATS_RT_MANAGER_V5.bat`, quindi avvia il file BAT. Nessuna migrazione SQL richiesta.
 

@@ -129,13 +129,6 @@ class FirmwareTests(unittest.TestCase):
                 fw.require_identity_release(model, version)
         fw.require_identity_release('GUITION_43', '1.0.23')
 
-    def test_compiled_guition_manifest_and_identity(self):
-        manifest=Path(__file__).parent/'firmware/GOATS-GUITION_43-1.0.23.json'
-        version,image=fw.load_firmware('GUITION_43',manifest)
-        self.assertEqual(version,'1.0.23')
-        self.assertEqual(image[48:80].split(b'\0')[0],b'1.0.23')
-        self.assertIn(b'GID_DATA G43 ',image)
-
     def test_no_cli_login_no_download_or_flash(self):
         for action in ('download', 'update'):
             with patch.object(fw, 'connect_bootloader') as connect, patch.object(fw, 'fetch_package_file') as fetch:

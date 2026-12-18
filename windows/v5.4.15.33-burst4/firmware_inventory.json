@@ -1,16 +1,6 @@
 [
   {
     "model": "GUITION_43",
-    "version": "1.0.23",
-    "channel": "standard",
-    "branch": "main",
-    "path": "firmware/guition-43/usb/GOATS-GUITION_43-1.0.23.bin",
-    "blob": "f49a97dcd2b78355e66f91f0abd76c6cf41dbd09",
-    "rank": 200,
-    "published_at": "2026-12-16T13:58:02Z"
-  },
-  {
-    "model": "GUITION_43",
     "version": "RC3.3",
     "channel": "standard",
     "branch": "main",

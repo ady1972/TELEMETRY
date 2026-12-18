@@ -42,7 +42,6 @@ APPROVED_IMAGES = {
         "0.0.11": "5af00e4f16cd6ca06b6b2e15f7b7d257877c9597c6c83caeab8bf2f83d477a2c",
     },
     "GUITION_43": {
-        "1.0.23": "ebb7610f1ed30c96321f82ed394503d078e28db5e410e271bc855b7e191172eb",
         "RC3": "ef1da62b21a7b68d95caa2395d099e3b75539eb0297ae82f459aba74857e66b5",
         "RC3.1": "bac17785f949e09a59aa6809f513eda4cef15c0952432c53d8aa0270719ea707",
         "RC3.2": "4e560f2278d68dab84e4ae66298f12d33ff47e546f127ddbb18c19af5982dd80",

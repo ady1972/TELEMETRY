@@ -1,12 +1,5 @@
 {
   "GUITION_43": {
-    "1.0.23": {
-      "notes": [
-        "Identità commerciale USB G43 con seriale persistente in NVS.",
-        "Scrittura consentita da IMPOSTAZIONI → INFO a sessione ferma."
-      ],
-      "source": "windows/v5.4.15.33-burst4/goats_firmware_usb_ui.py"
-    },
     "RC3": {
       "notes": [
         "Aggiornamento firmware via USB dal Manager Windows.",
