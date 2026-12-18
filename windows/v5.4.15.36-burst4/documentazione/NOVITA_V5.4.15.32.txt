@@ -1,0 +1,9 @@
+GOATS RT Manager V5.4.15.32
+- Avviso firmware al login per modello e seriale del proprio LapTimer.
+- Cataloghi firmati e pacchetti ufficiali inclusi verificati.
+- Storico locale persistente, distinto per progetto, account e dispositivo.
+- Download distinto da installazione USB verificata; nessun avviso ripetuto
+  per la stessa versione installata e verificata sullo stesso dispositivo.
+- Verifica manuale e storico dalla pagina Firmware USB.
+- Lo storico non contiene credenziali e non è sincronizzato tra PC.
+- Nessuna modifica firmware, protocolli o configurazione GNSS.

@@ -37,11 +37,15 @@ def main():
         prefix = f"GOATS-{model}-"
         for binary in (root / "firmware" / folder / "usb").glob(f"{prefix}*.bin"):
             version = binary.stem.removeprefix(prefix)
-            channel = catalog.channel_for_version(version)
+            channel = catalog.channel_for_version(version, model)
+            if channel == "pinout-v2":
+                minimum_for_channel = "1.0.0"
+            else:
+                minimum_for_channel = minimum
             directory = args.distribution / "signed-v4" / model / channel
             sidecar = directory / f"{binary.stem}.catalog.json"
-            current = signed_entry(directory / "catalog.json", model, channel, minimum)
-            archived = signed_entry(sidecar, model, channel, minimum)
+            current = signed_entry(directory / "catalog.json", model, channel, minimum_for_channel)
+            archived = signed_entry(sidecar, model, channel, minimum_for_channel)
             if archived and archived["version"] != version:
                 raise ValueError(f"Versione inattesa nel manifesto firmato: {sidecar}")
             signed = archived or (current if current and current["version"] == version else None)

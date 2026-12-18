@@ -26,5 +26,5 @@ jobs:
       - name: Confronta i binari con signed-v4
         run: |
           set -o pipefail
-          PYTHONPATH=windows/v5.4.15.31-burst4 python tools/list_unsigned_firmware.py distribution |
+          PYTHONPATH=windows/v5.4.15.36-burst4 python tools/list_unsigned_firmware.py distribution |
             tee -a "$GITHUB_STEP_SUMMARY"
