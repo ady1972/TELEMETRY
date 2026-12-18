@@ -2,6 +2,25 @@
 
 Sistema di telemetria e cronometraggio GPS per kart.
 
+## Ultimi firmware — Sorgenti e download
+
+Ultime versioni presenti nel repository per ciascun dispositivo. I pacchetti
+ESPHome, i binari applicativi e gli ZIP per il Manager sono indicati separatamente.
+
+| Dispositivo / componente | Ultima versione | Sorgenti e istruzioni | Download | Stato |
+| --- | --- | --- | --- | --- |
+| Guition 4.3 | RC3.3.2 USB | [YAML ESPHome](firmware/guition-43/goats_guition_43_rc3_3_2.yaml) · [File del firmware](firmware/guition-43/goats_guition_43_rc3_3_2/) · [Note](firmware/guition-43/README.md) | [BIN applicativo](https://raw.githubusercontent.com/ady1972/TELEMETRY/main/firmware/guition-43/usb/GOATS-GUITION_43-RC3.3.2.bin) · [Manifesto SHA-256](firmware/guition-43/usb/GOATS-GUITION_43-RC3.3.2.json) | ZIP Manager signed-v4 non pubblicato per questa versione. |
+| RLCD 4.2 monocromatico | RC3.9.6-PitWall | [YAML ESPHome](firmware/rlcd-42/goats_rlcd_rc3_9_6_pitwall.yaml) · [File del firmware](firmware/rlcd-42/GOATS_RLCD_RC3_9_6_PITWALL/) · [Istruzioni](firmware/rlcd-42/GOATS_RLCD_RC3_9_6_PITWALL/LEGGIMI.md) | [BIN applicativo](https://raw.githubusercontent.com/ady1972/TELEMETRY/main/windows/v5.4.15.37-burst4/firmware/GOATS-RLCD_MONO_42-RC3.9.6-PitWall.bin) · [Manifesto SHA-256](windows/v5.4.15.37-burst4/firmware/GOATS-RLCD_MONO_42-RC3.9.6-PitWall.json) | Incluso localmente nel Manager; pubblicazione signed-v4 in attesa di firma. Collaudo fisico da completare. |
+| Osptek RLCD 4.2 touch — PINOUT_V2 | V1.0.0 | [YAML ESPHome](firmware/osptek-rlcd-42-touch/goats_osptek_42_touch_v100.yaml) · [File del firmware](firmware/osptek-rlcd-42-touch/GOATS_OSPTEK_V100/) · [Istruzioni e cablaggio](firmware/osptek-rlcd-42-touch/README.md) | [ZIP ESPHome](https://raw.githubusercontent.com/ady1972/TELEMETRY/main/firmware/osptek-rlcd-42-touch/GOATS_OSPTEK_V100/download/GOATS_OSPTEK_V100_ESPHOME.zip) · [BIN factory](https://raw.githubusercontent.com/ady1972/TELEMETRY/main/firmware/osptek-rlcd-42-touch/GOATS_OSPTEK_V100/download/GOATS_OSPTEK_V100.factory.bin) · [ZIP Manager signed-v4](https://raw.githubusercontent.com/ady1972/TELEMETRY/rc3-usb-packages/signed-v4/OSPTEK_TOUCH_42/pinout-v2/GOATS-OSPTEK_TOUCH_42-1.0.0.zip) · [SHA-256](firmware/osptek-rlcd-42-touch/GOATS_OSPTEK_V100/download/SHA256SUMS.txt) | Nuovo cablaggio PINOUT_V2; compilazione e download Manager verificati, collaudo hardware da eseguire. |
+| RLCD 4.2 a tre colori | RACING DELTA TEST 02 OSPTEK BOLD | [YAML ESPHome](firmware/rlcd-42-3-colori/goats_racing_delta_test_02_osptek_bold.yaml) · [File del firmware](firmware/rlcd-42-3-colori/RACING_DELTA_TEST_02_OSPTEK_BOLD/) · [Istruzioni](firmware/rlcd-42-3-colori/RACING_DELTA_TEST_02_OSPTEK_BOLD/README.md) | [ZIP ESPHome con binari USB](https://raw.githubusercontent.com/ady1972/TELEMETRY/main/firmware/rlcd-42-3-colori/RACING_DELTA_TEST_02_OSPTEK_BOLD/download/RACING_DELTA_TEST_02_OSPTEK_BOLD_ESPHOME.zip) | Variante sperimentale; leggibilità e stabilità da validare sul dispositivo. |
+| 5 pollici transflettivo | GPS DIAG3 / V0.1.0 | [YAML ESPHome](firmware/5%20pollici%20transflettivo/goats_5_gps_diag3.yaml) · [File del firmware](firmware/5%20pollici%20transflettivo/GOATS_5_GPS_DIAG3/) · [Istruzioni](firmware/5%20pollici%20transflettivo/GOATS_5_GPS_DIAG3/README.md) | [ZIP ESPHome con binario USB](https://raw.githubusercontent.com/ady1972/TELEMETRY/main/firmware/5%20pollici%20transflettivo/GOATS_5_GPS_DIAG3/download/GOATS_5_GPS_DIAG3_ESPHOME.zip) · [SHA-256](firmware/5%20pollici%20transflettivo/GOATS_5_GPS_DIAG3/download/SHA256SUMS.txt) | Diagnostico GPS, senza cronometraggio o sessioni; collaudo GNSS e display da eseguire. |
+| Manager Windows | V5.4.15.37 | [Progetto Windows](windows/v5.4.15.37-burst4/) · [Note di rilascio](windows/v5.4.15.37-burst4/README.md) | [Scarica ZIP](https://raw.githubusercontent.com/ady1972/TELEMETRY/main/windows/GOATS-RT-Manager-Windows-V5.4.15.37.zip) · [SHA-256](windows/GOATS-RT-Manager-Windows-V5.4.15.37.zip.sha256) | Pacchetto ufficiale. |
+
+Per ESPHome tenere lo YAML e la relativa cartella di supporto affiancati.
+Per Osptek V1.0.0 seguire il cablaggio **PINOUT_V2**; le versioni per il
+cablaggio precedente sono descritte nell'indice del dispositivo.
+Le sezioni dedicate alle release precedenti più sotto restano come storico.
+
 **[Guida PDF · Firma e pubblicazione di un nuovo firmware USB](Firma-firmware-GOATS.pdf)** · Procedura PowerShell per il catalogo `signed-v4`, con esempio Guition 4.3 ID1.
 
 ## Manager Windows ufficiale
@@ -32,13 +51,7 @@ scarica il firmware dal catalogo firmato RLCD, a partire da
 Il [Manager Windows V5.4.15.19](windows/v5.4.15.19-burst4/) scarica RC3.2
 per il GUITION 4.3. [Dettagli e firmware](firmware/guition-43/README.md).
 
-## RC3.1 — Sorgenti e download
-
-| Componente | Sorgenti | Pacchetto ZIP |
-| --- | --- | --- |
-| Guition 4.3 RC3.1 | [Configurazione ESPHome](https://github.com/ady1972/TELEMETRY/blob/4c249067e2f524bc63283dae62bd6abdda6cabd0/firmware/guition-43/goats_guition_43_rc3_1.yaml) · [File del firmware](https://github.com/ady1972/TELEMETRY/tree/4c249067e2f524bc63283dae62bd6abdda6cabd0/firmware/guition-43/goats_guition_43_rc3_1) | [Scarica](https://raw.githubusercontent.com/ady1972/TELEMETRY/rc3-usb-packages/GOATS-GUITION_43-RC3.1.zip) |
-| RLCD 4.2 monocromatico RC3.1 | [Configurazione ESPHome](firmware/rlcd-42/goats_rlcd_rc3_1.yaml) · [File del firmware](firmware/rlcd-42/GOATS_RLCD_RC3_1/) | [Scarica](https://raw.githubusercontent.com/ady1972/TELEMETRY/rc3-usb-packages/GOATS-RLCD_MONO_42-RC3.1.zip) |
-| Manager Windows V5.4.15.18 | [Progetto Windows](windows/v5.4.15.18-burst4/) | [Scarica](https://raw.githubusercontent.com/ady1972/TELEMETRY/rc3-usb-packages/GOATS-RT-Manager-Windows-V5.4.15.18.zip) |
+## RC3.1 — Versione precedente
 
 RC3.1 ripristina il riconoscimento del traguardo sul Guition quando il riepilogo
 dopo il salvataggio si chiude da solo. Entrambi i firmware si aggiornano via USB
@@ -53,7 +66,7 @@ I progetti completi sono organizzati per piattaforma e versione:
   nella stessa cartella cloud del PC.
 - GOATS Windows include aggiornamento firmware USB, sincronizzazione delle
   sessioni, configurazione GNSS e replay fino a 10x.
-  [Manager V5.4.15.18](windows/v5.4.15.18-burst4/README.md).
+  [Manager V5.4.15.37](windows/v5.4.15.37-burst4/README.md).
 
 [Guida alla cartella cloud comune](docs/CLOUD_SYNC_MOBILE_WINDOWS.md).
 
@@ -69,19 +82,16 @@ raccolgono le versioni disponibili, ciascuna con sorgenti e dipendenze propri.
 - Acquisizione GPS UBX a 25 Hz
 
 ## Firmware
+
+Per versioni correnti, sorgenti e download consultare la
+[tabella all'inizio della pagina](#ultimi-firmware--sorgenti-e-download).
+Gli indici dei dispositivi raccolgono anche le versioni precedenti:
+
 - [Guition 4.3](firmware/guition-43/README.md)
 - [RLCD 4.2 monocromatico](firmware/rlcd-42/README.md)
-- [5 pollici transflettivo](firmware/5%20pollici%20transflettivo/README.md):
-  progetto ESPHome 0.1.0 con acquisizione GNSS passiva e test card display opzionale;
-  cronometraggio, Racing, sessioni e microSD ancora da implementare.
-- [RLCD 4.2 a tre colori](firmware/rlcd-42-3-colori/README.md):
-  V0.40.5 BOOT FAST + FONT TEST, driver ST7306, font piccoli nativi 16px,
-  motore giri/settori/delta, quattro pulsanti e storage giri NVS.
-  Versione sperimentale importata dall'archivio del 03/11/2026;
-  compilazione e funzionamento hardware non verificati per la V0.40.5 originale.
-  La nuova [V0.40.6 TEST26](firmware/rlcd-42-3-colori/GOATS_V0406_TEST26/README.md)
-  allinea GNSS, logiche e menu a TEST26 e aggiunge microSD SDMMC e USB nativa;
-  mantiene la Racing e i font del display tricolore. Da collaudare su hardware.
+- [Osptek RLCD 4.2 touch](firmware/osptek-rlcd-42-touch/README.md)
+- [RLCD 4.2 a tre colori](firmware/rlcd-42-3-colori/README.md)
+- [5 pollici transflettivo](firmware/5%20pollici%20transflettivo/README.md)
 
 
 RC1 recepisce l’allineamento di tempi e funzionamento riferito dall’utente
