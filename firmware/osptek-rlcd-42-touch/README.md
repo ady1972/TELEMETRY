@@ -10,6 +10,45 @@ sul flat del pannello ricevuto. [Scheda Osptek della variante tricolore](https:/
 [ZIP ESPHome autonomo](GOATS_OSPTEK_V012/download/GOATS_OSPTEK_V012_ESPHOME.zip) ·
 [Checksum SHA-256](GOATS_OSPTEK_V012/download/SHA256SUMS.txt).
 
+## V1.0.0 · Nuovo cablaggio e identificazione USB
+
+Derivata dalla V0.1.00. Il Manager V5.4.15.36 usa l’identità USB GOATS
+(`GID_GET`) con modello commerciale `T42` e MAC eFuse di fabbrica.
+Per sincronizzare il seriale dal registro, aprire **MENU → INFO GPS** a
+sessione ferma. Il firmware registra la variante `PINOUT_V2` insieme al
+seriale in NVS. Il MAC resta stabile anche dopo una cancellazione completa
+della flash. In quel caso risincronizzare il seriale esistente dal registro.
+L’associazione usa il flusso GOATS esistente con codice monouso.
+
+Il connettore della scheda va verificato prima della prima installazione
+factory. Il Manager riconosce la famiglia dall’identità dell’applicazione
+installata e verifica la compatibilità del canale prima di aggiornare,
+anche con pacchetti firmati selezionati a mano. Il canale dedicato è
+`signed-v4/OSPTEK_TOUCH_42/pinout-v2/`. I firmware per il cablaggio
+precedente sono distribuiti nel canale `standard`.
+
+| Modulo | Segnali e GPIO ESP32-S3 |
+|---|---|
+| GNSS | TX modulo → GPIO14 (RX), RX modulo → GPIO13 (TX) |
+| LCD (SPI2) | CLK GPIO12, MOSI GPIO11, CS GPIO10, RS GPIO9, RESET GPIO8 |
+| Touch | SCL GPIO7, SDA GPIO6, RESET GPIO5 |
+| microSD (SPI3) | CLK GPIO39, MOSI GPIO40, MISO GPIO41, CS GPIO42 |
+| Batteria | ADC GPIO15, partitore 47 kΩ + 47 kΩ |
+| USB nativa | D− GPIO19, D+ GPIO20 |
+
+[PDF A4](GOATS_OSPTEK_V100/Schema-collegamenti-Osptek-V100.pdf) ·
+[YAML](goats_osptek_42_touch_v100.yaml) · [Sorgenti](GOATS_OSPTEK_V100/) ·
+[Factory USB a `0x0`](GOATS_OSPTEK_V100/download/GOATS_OSPTEK_V100.factory.bin) ·
+[Applicazione per la firma](usb/GOATS-OSPTEK_TOUCH_42-1.0.0.bin) ·
+[ZIP ESPHome](GOATS_OSPTEK_V100/download/GOATS_OSPTEK_V100_ESPHOME.zip) ·
+[SHA-256](GOATS_OSPTEK_V100/download/SHA256SUMS.txt) ·
+[Manager Windows V5.4.15.36](../../windows/v5.4.15.36-burst4/README.md).
+
+Compilazione ESPHome completata. Il pacchetto ufficiale del Manager richiede
+la firma del workflow `Pubblica firmware signed-v4`. Il collaudo USB,
+USB Mass Storage, importazione CSV e registrazione richiede il dispositivo
+fisico. Il PINOUT_V2 è destinato alle schede con il nuovo cablaggio.
+
 ## V0.1.00 · Cablaggio ottimizzato e GPS RX/TX (17/12/2026)
 
 Variante della V0.0.11 per semplificare il cablaggio nel case, con USB in alto.

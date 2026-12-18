@@ -10,6 +10,7 @@ Ogni versione è conservata in una cartella con il progetto completo.
 
 | Versione | Progetto |
 |---|---|
+| V5.4.15.36 BURST4 — identità USB Osptek e canale PINOUT_V2 | [Progetto](v5.4.15.36-burst4/README.md) · [Pacchetto completo](GOATS-RT-Manager-Windows-V5.4.15.36.zip) |
 | V5.4.15.35 BURST4 — credenziali Windows, scelta firmware e downgrade USB | [Progetto](v5.4.15.35-burst4/README.md) · [Pacchetto completo](GOATS-RT-Manager-Windows-V5.4.15.35.zip) |
 | V5.4.15.34 BURST4 — accesso memorizzato e aggiornamento automatico elenco firmware | [Progetto](v5.4.15.34-burst4/README.md) · [Pacchetto completo](GOATS-RT-Manager-Windows-V5.4.15.34.zip) |
 | V5.4.15.33 BURST4 — elenco firmware per modello e data dalla sezione Account | [Progetto](v5.4.15.33-burst4/README.md) · [Pacchetto completo](GOATS-RT-Manager-Windows-V5.4.15.33.zip) |
