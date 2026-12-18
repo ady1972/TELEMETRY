@@ -20,16 +20,6 @@
     "published_at": "2026-12-16T13:47:33Z"
   },
   {
-    "model": "GUITION_43",
-    "version": "1.0.24",
-    "channel": "standard",
-    "branch": "main",
-    "path": "firmware/guition-43/usb/GOATS-GUITION_43-1.0.24.bin",
-    "blob": "f00e67897fd2e12406d16d4e0e024fb17640b0c5",
-    "rank": 200,
-    "published_at": null
-  },
-  {
     "model": "OSPTEK_TOUCH_42",
     "version": "0.0.12",
     "channel": "standard",
