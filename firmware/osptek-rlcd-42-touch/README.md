@@ -29,6 +29,9 @@ La build N16R8 richiede il collaudo sul dispositivo.
 [ZIP ESPHome](GOATS_OSPTEK_V100_N16R8/download/GOATS_OSPTEK_V100_N16R8_ESPHOME.zip) ·
 [Checksum SHA-256](GOATS_OSPTEK_V100_N16R8/download/SHA256SUMS.txt).
 
+Per diagnosticare uno schermo bianco dopo il cambio di cablaggio, usare il
+[test display e touch per N16R8](test-display-n16r8/README.md).
+
 ## V1.0.0 · PINOUT_V3 per installazione factory
 
 Variante con revisione hardware `PINOUT_V3` e versione a display **V1.0.0**.
