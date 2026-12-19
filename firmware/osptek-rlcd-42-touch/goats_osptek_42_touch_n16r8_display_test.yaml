@@ -1,0 +1,103 @@
+substitutions:
+  lcd_spi_rate: 1MHz
+
+esphome:
+  name: goats-osptek-n16r8-lcd-test
+  friendly_name: GOATS Osptek N16R8 Display Test
+  includes:
+    - GOATS_OSPTEK_V100_N16R8/include/pixel_pack.h
+  on_boot:
+    priority: -100
+    then:
+      - lambda: |-
+          ESP_LOGI("LCD_TEST", "Avvio N16R8: RESET=4 SDI=5 SCK=6 CS=7 RS=15, SPI2 a ${lcd_spi_rate}");
+          ESP_LOGI("LCD_TEST", "Touch: RESET=16 SDA=17 SCL=18, FT3269 a 0x38");
+
+esp32:
+  board: esp32-s3-devkitc-1
+  flash_size: 8MB
+  framework:
+    type: esp-idf
+
+logger:
+  hardware_uart: USB_SERIAL_JTAG
+  level: INFO
+
+external_components:
+  - source:
+      type: local
+      path: GOATS_OSPTEK_V100_N16R8/components
+    components: [goats_osptek]
+
+spi:
+  interface: spi2
+  clk_pin: GPIO6
+  mosi_pin: GPIO5
+
+i2c:
+  sda: GPIO17
+  scl: GPIO18
+  frequency: 100kHz
+  scan: false
+
+font:
+  - file: GOATS_OSPTEK_V100_N16R8/fonts/RobotoCondensed-Bold.ttf
+    id: test_font
+    size: 28
+
+display:
+  - platform: goats_osptek
+    id: test_panel
+    cs_pin: GPIO7
+    dc_pin: GPIO15
+    reset_pin: GPIO4
+    touch_reset_pin: GPIO16
+    data_rate: ${lcd_spi_rate}
+    update_interval: 250ms
+    auto_clear_enabled: false
+    lambda: |-
+      const Color white(0, 0, 0);
+      const Color black(255, 255, 255);
+      const Color red(255, 0, 0);
+      static const uint32_t started = millis();
+      const uint32_t stage = std::min<uint32_t>((millis() - started) / 3000U, 3U);
+      static uint32_t reported_stage = 4;
+      if (stage != reported_stage) {
+        const char *names[] = {"BIANCO", "NERO", "ROSSO", "TOUCH"};
+        ESP_LOGI("LCD_TEST", "Quadro richiesto: %s", names[stage]);
+        reported_stage = stage;
+      }
+      if (stage < 3) {
+        const Color colors[] = {white, black, red};
+        it.fill(colors[stage]);
+        return;
+      }
+
+      it.fill(white);
+      it.rectangle(0, 0, 400, 300, black);
+      it.print(200, 30, id(test_font), black, TextAlign::CENTER, "OSPTEK N16R8 - TEST");
+      it.print(200, 258, id(test_font), black, TextAlign::CENTER, "TOCCA IL DISPLAY");
+
+      const auto &touch = id(test_panel).touch();
+      if (touch.presses) {
+        it.filled_circle(touch.tap_x, touch.tap_y, 8, red);
+        it.printf(200, 290, id(test_font), black, TextAlign::BOTTOM_CENTER,
+                  "X %d  Y %d", touch.tap_x, touch.tap_y);
+      }
+
+interval:
+  - interval: 250ms
+    then:
+      - lambda: |-
+          const auto &touch = id(test_panel).touch();
+          static uint32_t reported_presses = 0;
+          if (touch.presses != reported_presses) {
+            reported_presses = touch.presses;
+            ESP_LOGI("LCD_TEST", "Touch %lu: x=%d y=%d", (unsigned long)touch.presses, touch.tap_x, touch.tap_y);
+          }
+  - interval: 10s
+    then:
+      - lambda: |-
+          ESP_LOGI("LCD_TEST", "ESP attivo: touch_i2c=%s, invio SPI max=%lu us",
+                   id(test_panel).touch().online ? "OK" : "ASSENTE",
+                   (unsigned long)id(test_panel).max_frame_us());
