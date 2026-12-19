@@ -10,6 +10,35 @@ sul flat del pannello ricevuto. [Scheda Osptek della variante tricolore](https:/
 [ZIP ESPHome autonomo](GOATS_OSPTEK_V012/download/GOATS_OSPTEK_V012_ESPHOME.zip) ·
 [Checksum SHA-256](GOATS_OSPTEK_V012/download/SHA256SUMS.txt).
 
+## V1.0.0 · PINOUT_V3 per installazione factory
+
+Variante con revisione hardware `PINOUT_V3` e versione a display **V1.0.0**.
+Richiede GPIO35–38 liberi. Sui moduli ESP32-S3 con memoria octal, ad esempio
+ESP32-S3-WROOM-1-N8R8, GPIO35–37 sono riservati. Su alcune DevKit GPIO38
+è collegato al LED RGB. Verificare il modello e lo schema della scheda
+prima di saldare.
+
+| Modulo | Collegamenti GPIO ESP32-S3 |
+|---|---|
+| LCD (SPI2) | RESET 4, SDI 5, SCK 6, CS 7, RS 15 |
+| Touch | TP_RST 16, TP_SDA 17, TP_SCL 18 |
+| GPS | TX modulo → 14, RX modulo ← 13 |
+| microSD (SPI3) | CS 35, MOSI 36, CLK 37, MISO 38 |
+| Batteria | ADC1 su GPIO1, partitore 47 kΩ + 47 kΩ |
+| USB nativa | D− 19, D+ 20 |
+
+Installare via USB con il binario factory a `0x0`. La variante ha
+un’identità applicativa distinta dal firmware firmato `pinout-v2`.
+Il cablaggio PINOUT_V3 richiede il binario indicato qui. La compilazione
+è verificata. Il collaudo di display, touch, GPS, microSD e batteria
+va effettuato su una scheda con i GPIO richiesti disponibili.
+
+[PDF A4](GOATS_OSPTEK_V100_PINOUT_V3/Schema-collegamenti-Osptek-V100-PINOUT-V3.pdf) ·
+[YAML](goats_osptek_42_touch_v100_pinout_v3.yaml) ·
+[Binario factory](GOATS_OSPTEK_V100_PINOUT_V3/download/GOATS_OSPTEK_V100_PINOUT_V3.factory.bin) ·
+[ZIP ESPHome](GOATS_OSPTEK_V100_PINOUT_V3/download/GOATS_OSPTEK_V100_PINOUT_V3_ESPHOME.zip) ·
+[Checksum SHA-256](GOATS_OSPTEK_V100_PINOUT_V3/download/SHA256SUMS.txt).
+
 ## V1.0.0 · Nuovo cablaggio e identificazione USB
 
 Derivata dalla V0.1.00. Il Manager V5.4.15.36 usa l’identità USB GOATS
