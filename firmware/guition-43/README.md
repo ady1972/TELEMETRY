@@ -1,5 +1,21 @@
 # GOATS Guition 4.3"
 
+## RC3.4.1 PitWall USB — Cambio automatico del telefono
+
+Quando il telefono attivo si scollega, il GUITION torna disponibile per le
+app PitWall dei telefoni già associati. Con più di un telefono associato,
+per i primi 10 secondi dà precedenza agli altri. Se nessuno subentra,
+accetta anche il telefono appena scollegato. Con un solo telefono associato,
+la riconnessione è disponibile da subito.
+
+Il telefono di riserva deve avere l’app PitWall in attesa di connessione.
+Resta disponibile il cambio manuale dal menu Bluetooth. Il cambio aggiorna
+i dati PitWall senza intervenire sul cronometro o sulla registrazione.
+
+[Configurazione ESPHome](goats_guition_43_rc3_4_1_pitwall.yaml) ·
+[Immagine applicativa](usb/GOATS-GUITION_43-RC3.4.1.bin) ·
+[Manifesto SHA-256](usb/GOATS-GUITION_43-RC3.4.1.json).
+
 ## RC3.4 PitWall USB — Collaudo
 
 Porting del protocollo PitWall della RLCD RC3.9.6 sul GUITION. Uno swipe
