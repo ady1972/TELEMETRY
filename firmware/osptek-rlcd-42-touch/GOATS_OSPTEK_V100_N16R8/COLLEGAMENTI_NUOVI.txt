@@ -1,0 +1,46 @@
+GOATS Osptek RLCD 4,2″ Touch V1.0.0 · N16R8
+
+ESP32-S3 N16R8 con flash da 16 MB e PSRAM octal da 8 MB.
+Lasciare liberi GPIO35, GPIO36 e GPIO37, riservati alla memoria.
+Il firmware usa il layout esistente nella prima metà della flash.
+
+Adattatore display e touch Osptek H1 (seguire le sigle dell’adattatore)
+Segnale               ESP32-S3    H1
+LCD RESET             GPIO4       14
+LCD SDI / MOSI        GPIO5       13
+LCD SCK               GPIO6       12
+LCD CS                GPIO7       11
+LCD RS / D-C          GPIO15       7
+TP_RST                GPIO16       5
+TP_SDA                GPIO17       4
+TP_SCL                GPIO18       3
+3V3 regolato          3V3          8
+GND comune            GND          1 o 6
+
+GPS MG902
+TX del modulo         GPIO14 (RX ESP32-S3)
+RX del modulo         GPIO13 (TX ESP32-S3)
+GND                   GND comune
+VCC                   Alimentazione prevista dal modulo
+UART a 230400 baud, buffer RX 8192 byte, ricezione passiva UBX NAV-PVT.
+
+Lettore microSD a 3,3 V (ordine delle serigrafie)
+3V3                   3V3 regolato
+CS                    GPIO42
+MOSI                  GPIO40
+CLK                   GPIO39
+MISO                  GPIO41
+GND                   GND comune
+Display su SPI2 e lettore su SPI3. Inserire una microSD FAT32 a scheda spenta.
+
+Batteria Li-ion/LiPo 1S e partitore
+IN+ boost ── 47 kΩ ──●── 47 kΩ ── IN− boost / GND ESP32-S3
+                     └── GPIO1 (ADC1)
+Prelevare IN+ a valle dell’interruttore tra caricatore e boost.
+Prima di collegare GPIO1, misurare ● rispetto a GND. Attesi circa
+2,10 V con 4,20 V in ingresso al boost e 0 V a interruttore spento.
+Condensatore da 100 nF tra GPIO1 e GND facoltativo.
+
+USB nativa su GPIO19 (D−) e GPIO20 (D+).
+Installazione con binario factory N16R8 via USB. Il catalogo
+Manager pinout-v2 è per il cablaggio precedente.
