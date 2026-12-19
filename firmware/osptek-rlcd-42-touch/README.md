@@ -10,6 +10,25 @@ sul flat del pannello ricevuto. [Scheda Osptek della variante tricolore](https:/
 [ZIP ESPHome autonomo](GOATS_OSPTEK_V012/download/GOATS_OSPTEK_V012_ESPHOME.zip) ·
 [Checksum SHA-256](GOATS_OSPTEK_V012/download/SHA256SUMS.txt).
 
+## V1.0.0 · ESP32-S3 N16R8
+
+Variante factory per ESP32-S3 con flash da 16 MB e PSRAM octal da 8 MB.
+GPIO35–37 sono riservati alla memoria. Il lettore microSD su SPI3 usa
+**CS GPIO42, MOSI GPIO40, CLK GPIO39 e MISO GPIO41**. Display e touch
+usano GPIO4–7 e GPIO15–18, GPS usa GPIO14/13 e batteria usa GPIO1,
+come nel PINOUT_V3. Si conserva il layout firmware nei primi 8 MB
+della flash. [Datasheet Espressif ESP32-S3-WROOM-1 e WROOM-1U](https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf).
+
+Per l’installazione via USB usare il factory N16R8 a `0x0`.
+Il pacchetto del canale Manager `pinout-v2` è per il cablaggio precedente.
+La build N16R8 richiede il collaudo sul dispositivo.
+
+[Schema A4](GOATS_OSPTEK_V100_N16R8/Schema-collegamenti-Osptek-V100-N16R8.pdf) ·
+[YAML](goats_osptek_42_touch_v100_n16r8.yaml) ·
+[Binario factory](GOATS_OSPTEK_V100_N16R8/download/GOATS_OSPTEK_V100_N16R8.factory.bin) ·
+[ZIP ESPHome](GOATS_OSPTEK_V100_N16R8/download/GOATS_OSPTEK_V100_N16R8_ESPHOME.zip) ·
+[Checksum SHA-256](GOATS_OSPTEK_V100_N16R8/download/SHA256SUMS.txt).
+
 ## V1.0.0 · PINOUT_V3 per installazione factory
 
 Variante con revisione hardware `PINOUT_V3` e versione a display **V1.0.0**.
