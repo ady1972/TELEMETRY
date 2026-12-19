@@ -10,6 +10,44 @@ sul flat del pannello ricevuto. [Scheda Osptek della variante tricolore](https:/
 [ZIP ESPHome autonomo](GOATS_OSPTEK_V012/download/GOATS_OSPTEK_V012_ESPHOME.zip) ·
 [Checksum SHA-256](GOATS_OSPTEK_V012/download/SHA256SUMS.txt).
 
+## V1.1.0 PitWall · ESP32-S3 N16R8
+
+Variante di collaudo con schermate **Gara** e **Qualifica** basate sulle
+griglie da 400 × 300 della RLCD 4.2 RC3.9.6 PitWall. Gara mostra delta
+giro e settori, posizione, distacchi davanti/dietro, giro corrente,
+best lap e velocità. Qualifica mostra delta e settori, posizione,
+distacco dalla pole e giro corrente. Sul tricolore i delta favorevoli
+usano il fondo rosso. I valori PitWall scaduti o mancanti sono indicati
+con un trattino.
+
+- In Racing, scorrere a sinistra per avanzare **Delta → Lap Time →
+  Qualifica → Gara**, a destra per tornare alla schermata precedente.
+  Per scegliere la schermata di avvio usare **MENU → OPZIONI GARA →
+  MODALITA SCHERMATA**.
+- Aprire **MENU → BLUETOOTH → ASSOCIA TELEFONO**. L’app PitWall usa
+  il servizio BLE della RC3.9.6. Scegliere **GOATS OSPTEK 4.2** e
+  confermare il codice mostrato sul display entro 60 secondi.
+- Si possono memorizzare quattro telefoni. Uno alla volta invia i dati.
+  Per associarne un altro, disconnettere il telefono attivo, aprire di
+  nuovo l’associazione e inserire il nuovo codice. **TELEFONI ASSOCIATI**
+  consente di rimuovere un telefono con conferma.
+- Se il telefono attivo perde il collegamento, i distacchi mostrano un trattino
+  mentre la pagina attende dati nuovi.
+  Gli altri telefoni associati hanno 10 secondi di precedenza prima
+  che il precedente possa ricollegarsi. L’app sul telefono subentrante
+  deve essere in modalità di collegamento o riconnessione.
+- In Qualifica e Gara tenere premuto **MENU** per 3 secondi per aprire
+  la conferma di fine sessione.
+
+Usare il cablaggio N16R8 già documentato. Installazione factory USB a
+`0x0` o tramite ESPHome. Questa build è separata dai pacchetti del
+Manager. Conservare il factory V1.0.0 N16R8 per il ripristino.
+
+[ZIP ESPHome](GOATS_OSPTEK_V110_N16R8_PITWALL/download/GOATS_OSPTEK_V110_N16R8_PITWALL_ESPHOME.zip) ·
+[Binario factory](GOATS_OSPTEK_V110_N16R8_PITWALL/download/GOATS_OSPTEK_V110_N16R8_PITWALL.factory.bin) ·
+[SHA-256](GOATS_OSPTEK_V110_N16R8_PITWALL/download/SHA256SUMS.txt) ·
+[PDF collegamenti N16R8](GOATS_OSPTEK_V100_N16R8/Schema-collegamenti-Osptek-V100-N16R8.pdf).
+
 ## V1.0.0 · ESP32-S3 N16R8
 
 Variante factory per ESP32-S3 con flash da 16 MB e PSRAM octal da 8 MB.
