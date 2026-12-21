@@ -28,5 +28,5 @@ Per usare le funzioni ordinarie del Manager 5.4.15.31 puoi restare disconnesso. 
 ## Verifiche
 
 - Da registry, con Node.js e @electric-sql/pglite 0.6.3, esegui `node test.mjs`. Autenticazione e Vault sono simulati.
-- Da windows/v5.4.15.31-burst4 con le dipendenze installate esegui `python -m unittest test_goats_account test_goats_update_policy`.
+- Da windows/old%20versions/v5.4.15.31-burst4 con le dipendenze installate esegui `python -m unittest test_goats_account test_goats_update_policy`.
 - Verifica separatamente le porte USB sulle tre schede, la persistenza dopo riavvio, il servizio email reale e il catalogo online dopo la firma.

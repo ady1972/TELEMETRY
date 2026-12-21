@@ -5,19 +5,19 @@
         "Aggiornamento firmware via USB dal Manager Windows.",
         "Caratteri in grassetto, inclusi i widget con font predefinito."
       ],
-      "source": "windows/v5.4.15.33-burst4/goats_firmware_usb_ui.py"
+      "source": "windows/old versions/v5.4.15.33-burst4/goats_firmware_usb_ui.py"
     },
     "RC3.1": {
       "notes": [
         "Il cronometro si riarma anche quando il riepilogo di fine sessione si chiude da solo."
       ],
-      "source": "windows/v5.4.15.33-burst4/goats_firmware_usb_ui.py"
+      "source": "windows/old versions/v5.4.15.33-burst4/goats_firmware_usb_ui.py"
     },
     "RC3.2": {
       "notes": [
         "Indicatore batteria stabile durante i cali brevi e riempimento arrotondato."
       ],
-      "source": "windows/v5.4.15.33-burst4/goats_firmware_usb_ui.py"
+      "source": "windows/old versions/v5.4.15.33-burst4/goats_firmware_usb_ui.py"
     },
     "RC3.3": {
       "notes": [
@@ -38,39 +38,39 @@
         "Aggiornamento firmware via USB dal Manager Windows.",
         "Interfaccia con caratteri Roboto Condensed in grassetto."
       ],
-      "source": "windows/v5.4.15.33-burst4/goats_firmware_usb_ui.py"
+      "source": "windows/old versions/v5.4.15.33-burst4/goats_firmware_usb_ui.py"
     },
     "RC3.1": {
       "notes": [
         "Azzeramento delle statistiche di velocità del giro alla chiusura della sessione."
       ],
-      "source": "windows/v5.4.15.33-burst4/goats_firmware_usb_ui.py"
+      "source": "windows/old versions/v5.4.15.33-burst4/goats_firmware_usb_ui.py"
     },
     "RC3.9.1-PitWall": {
       "notes": [
         "In Gara: DAVANTI a sinistra, POSIZIONE al centro e DIETRO a destra."
       ],
-      "source": "windows/v5.4.15.33-burst4/goats_firmware_usb_ui.py"
+      "source": "windows/old versions/v5.4.15.33-burst4/goats_firmware_usb_ui.py"
     },
     "RC3.8-PitWall": {
       "notes": [
         "Gara con delta a tutta larghezza, tre settori, posizione, distacchi e velocità.",
         "In Qualifica, l'etichetta è POSIZIONE QUALIFICA."
       ],
-      "source": "windows/v5.4.15.33-burst4/goats_firmware_usb_ui.py"
+      "source": "windows/old versions/v5.4.15.33-burst4/goats_firmware_usb_ui.py"
     },
     "RC3.3": {
       "notes": [
         "La schermata di avvio mostra la stessa versione della schermata Info."
       ],
-      "source": "windows/v5.4.15.33-burst4/goats_firmware_usb_ui.py"
+      "source": "windows/old versions/v5.4.15.33-burst4/goats_firmware_usb_ui.py"
     },
     "RC3.2": {
       "notes": [
         "Chiusura della sessione differita e scrittura a gruppi dei punti GPS residui.",
         "In Racing, KEY breve alterna DELTA e LAP TIME. BOOT breve apre il menu."
       ],
-      "source": "windows/v5.4.15.33-burst4/goats_firmware_usb_ui.py"
+      "source": "windows/old versions/v5.4.15.33-burst4/goats_firmware_usb_ui.py"
     },
     "RC3.4": {
       "notes": [

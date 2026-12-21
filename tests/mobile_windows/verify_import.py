@@ -15,7 +15,7 @@ if len(sys.argv) < 2 or sys.argv[1] not in ('windows', 'mobile'):
     raise SystemExit('Usage: python tests/mobile_windows/verify_import.py windows|mobile')
 MODE = sys.argv.pop(1)
 MOBILE = REPO / 'mobile/v0.2.1'
-WINDOWS = REPO / 'windows/v5.4.15.4-burst4'
+WINDOWS = REPO / 'windows/old versions/v5.4.15.4-burst4'
 MOBILE_ENGINE = MOBILE / 'fullapp/src/main/python'
 ROOT = WINDOWS if MODE == 'windows' else MOBILE_ENGINE
 sys.path.insert(0, str(ROOT))

@@ -57,7 +57,7 @@ Non modificare senza autorizzazione:
   conservate per le versioni già distribuite.
 - Usare `tools/sign_firmware_catalog.py` con il binario applicativo verificato
   e la chiave privata Ed25519 corrispondente a signed-v4, custodita fuori
-  dal repository. La procedura è nel [README del Manager V5.4.15.26](windows/v5.4.15.26-burst4/README.md).
+  dal repository. La procedura è nel [README del Manager V5.4.15.26](windows/old%20versions/v5.4.15.26-burst4/README.md).
   Se la chiave non è disponibile, preparare il binario e indicare che la
   pubblicazione dal Manager è in attesa di firma.
 - Dopo la pubblicazione, verificare il download dal Manager corrente per
@@ -84,7 +84,7 @@ Non modificare senza autorizzazione:
 ## Android e Windows — migrazione Codex (15/11/2026)
 - Leggere `docs/HANDOFF_MOBILE_WINDOWS.md` prima di lavorare sulle app.
 - Conservare intatti i firmware durante la migrazione. Integrare le app in `main` solo su richiesta esplicita dell'utente.
-- Le cartelle `mobile/` e `windows/` raccolgono progetti completi per versione: Android in `mobile/v0.2.1/`, Windows in `windows/v5.4.15.4-burst4/`. Conservare ogni versione in una sottocartella distinta.
+- Le cartelle `mobile/` e `windows/` raccolgono progetti completi per versione: Android in `mobile/v0.2.1/`, Windows in `windows/old%20versions/v5.4.15.4-burst4/`. Conservare ogni versione in una sottocartella distinta.
 - Dalle release Windows successive alla V5.4.15.5, raccogliere tutti i `.txt` descrittivi e le note di versione in `documentazione/` nella cartella della release. Lasciare nella radice i file funzionali richiesti da launcher, installazione o verifica (per esempio `requirements.txt` e `SHA256SUMS.txt`). Conservare invariati i pacchetti già pubblicati.
 - Non considerare implementate funzionalità soltanto perché citate nelle chat.
 - Verificare compatibilità dei protocolli, dei CSV e degli archivi storici.

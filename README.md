@@ -52,7 +52,7 @@ scarica il firmware dal catalogo firmato RLCD, a partire da
 
 ## RC3.2 GUITION — Collaudo USB
 
-Il [Manager Windows V5.4.15.19](windows/v5.4.15.19-burst4/) scarica RC3.2
+Il [Manager Windows V5.4.15.19](windows/old%20versions/v5.4.15.19-burst4/) scarica RC3.2
 per il GUITION 4.3. [Dettagli e firmware](firmware/guition-43/README.md).
 
 ## RC3.1 — Versione precedente

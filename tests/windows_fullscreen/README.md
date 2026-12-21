@@ -7,7 +7,7 @@ credenziale o registrazione personale viene utilizzata.
 Installazione ed esecuzione dalla root, preferibilmente in un ambiente virtuale:
 
 ```sh
-python -m pip install -r windows/v5.4.15.5-burst4/requirements.txt playwright
+python -m pip install -r windows/old%20versions/v5.4.15.5-burst4/requirements.txt playwright
 python -m playwright install chromium
 python tests/windows_fullscreen/test_fullscreen.py
 ```

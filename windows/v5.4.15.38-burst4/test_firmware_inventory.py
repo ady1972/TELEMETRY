@@ -24,8 +24,8 @@ class InventoryTests(unittest.TestCase):
             'signed-v4/GUITION_43/standard/GOATS-GUITION_43-1.0.23.bin',
             'signed-v4/OSPTEK_TOUCH_42/standard/GOATS-OSPTEK_TOUCH_42-0.0.11.bin')
         main=tree(PATH,'firmware/osptek-rlcd-42-touch/GOATS_OSPTEK_V004/download/GOATS_OSPTEK_V004.factory.bin',
-            'windows/v5.4.15.27-burst4/firmware/GOATS-RLCD_MONO_42-RC3.9.6-PitWall.bin',
-            'windows/v5.4.15.32-burst4/firmware/GOATS-RLCD_MONO_42-RC3.9.6-PitWall.bin')
+            'windows/old versions/v5.4.15.27-burst4/firmware/GOATS-RLCD_MONO_42-RC3.9.6-PitWall.bin',
+            'windows/old versions/v5.4.15.32-burst4/firmware/GOATS-RLCD_MONO_42-RC3.9.6-PitWall.bin')
         def api(path,params):
             if path.startswith('/git/trees/'):return main if path.endswith('/main') else distribution
             return [dict(commit=dict(committer=dict(date=DATE)))]

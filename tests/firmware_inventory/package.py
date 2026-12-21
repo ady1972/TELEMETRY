@@ -4,13 +4,13 @@ from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 root = Path(__file__).resolve().parents[2]
-source = root / 'windows/v5.4.15.33-burst4'
+source = root / 'windows/old versions/v5.4.15.33-burst4'
 names = []
 for line in (source / 'SHA256SUMS.txt').read_text().splitlines():
     digest, name = line.split('  ', 1)
     assert sha256((source/name).read_bytes()).hexdigest() == digest, name
     names.append(name)
-output = root / 'windows/GOATS-RT-Manager-Windows-V5.4.15.33.zip'
+output = root / 'windows/old versions/GOATS-RT-Manager-Windows-V5.4.15.33.zip'
 with ZipFile(output, 'w', compression=ZIP_DEFLATED) as archive:
     for name in sorted(names + ['SHA256SUMS.txt']):
         info = ZipInfo('GOATS_RT_Manager_V5.4.15.33/' + name, date_time=(2026, 12, 16, 0, 0, 0))

@@ -24,7 +24,7 @@ funzionante fornita dall'utente mantiene i sorgenti originali.
 ## Provenienza, struttura e completezza
 
 Su richiesta dell'utente, i progetti sono organizzati in sottocartelle per
-versione: `mobile/v0.2.1/` e `windows/v5.4.15.4-burst4/`. Gli indici delle
+versione: `mobile/v0.2.1/` e `windows/old%20versions/v5.4.15.4-burst4/`. Gli indici delle
 piattaforme rimangono in `mobile/README.md` e `windows/README.md`.
 La riorganizzazione sposta insieme tutti i file di ciascun pacchetto,
 preservandone i contenuti e i percorsi relativi interni. Test, workflow e
@@ -35,7 +35,7 @@ spostamento; tutti i 146 file originali conservano gli stessi digest SHA256.
 | Progetto | Archivio | Contenuto importato |
 |---|---|---|
 | Android | `GOATS_RT_Manager_Android_V0_2_1_TRACK_EDITOR_WIFI_CLOUD_SYNC.zip` | 46 file in `mobile/v0.2.1/`: 8 Kotlin, 4 Python, Gradle, manifest e risorse, workflow originale e documentazione |
-| Windows | `GOATS_RT_Manager_V5.4.15.4_BURST4.zip` | 100 file in `windows/v5.4.15.4-burst4/`: 17 Python, launcher e diagnostica BAT, requisiti, logo, manuali PDF/DOCX, esempi e note storiche |
+| Windows | `GOATS_RT_Manager_V5.4.15.4_BURST4.zip` | 100 file in `windows/old%20versions/v5.4.15.4-burst4/`: 17 Python, launcher e diagnostica BAT, requisiti, logo, manuali PDF/DOCX, esempi e note storiche |
 
 SHA256 degli archivi ricevuti:
 
@@ -46,7 +46,7 @@ SHA256 degli archivi ricevuti:
 
 Tutti i 146 file importati sono identici byte per byte agli ZIP; i manifest
 `mobile/v0.2.1/IMPORTED_SOURCE_SHA256SUMS.txt` e
-`windows/v5.4.15.4-burst4/IMPORTED_SOURCE_SHA256SUMS.txt` ne registrano i digest.
+`windows/old%20versions/v5.4.15.4-burst4/IMPORTED_SOURCE_SHA256SUMS.txt` ne registrano i digest.
 `mobile/v0.2.1/gradlew` è stato reso eseguibile senza cambiarne il contenuto.
 Tutti gli import Python locali delle applicazioni trovano il modulo corrispondente.
 Le dipendenze esterne restano quelle dichiarate dai progetti.
@@ -81,7 +81,7 @@ e il percorso reale dell'APK. I workflow firmware esistenti non cambiano.
   artificiale di coordinate e velocità. Nessun archivio personale è allegato.
 - Le regole Git escludono runtime, chiavi, database, log e archivi generati
   nelle posizioni convenzionali. I circuiti Windows creati dall'utente in
-  `windows/v5.4.15.4-burst4/tracks/` sono esclusi salvo `esempio.json`.
+  `windows/old%20versions/v5.4.15.4-burst4/tracks/` sono esclusi salvo `esempio.json`.
 
 ## Funzionalità effettivamente presenti
 

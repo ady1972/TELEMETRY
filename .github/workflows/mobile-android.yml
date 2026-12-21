@@ -10,7 +10,7 @@ on:
       - 'tests/mobile_windows/**'
       - 'tests/cloud_gnss/**'
       - 'tests/session_lifecycle/**'
-      - 'windows/v5.4.15.7-burst4/goats_cloud_sync.py'
+      - 'windows/old versions/v5.4.15.7-burst4/goats_cloud_sync.py'
       - '.github/workflows/mobile-android.yml'
   pull_request:
     paths:
@@ -19,7 +19,7 @@ on:
       - 'tests/mobile_windows/**'
       - 'tests/cloud_gnss/**'
       - 'tests/session_lifecycle/**'
-      - 'windows/v5.4.15.7-burst4/goats_cloud_sync.py'
+      - 'windows/old versions/v5.4.15.7-burst4/goats_cloud_sync.py'
       - '.github/workflows/mobile-android.yml'
 
 permissions:
