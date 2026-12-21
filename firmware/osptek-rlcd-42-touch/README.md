@@ -10,6 +10,16 @@ sul flat del pannello ricevuto. [Scheda Osptek della variante tricolore](https:/
 [ZIP ESPHome autonomo](GOATS_OSPTEK_V012/download/GOATS_OSPTEK_V012_ESPHOME.zip) ·
 [Checksum SHA-256](GOATS_OSPTEK_V012/download/SHA256SUMS.txt).
 
+## V1.1.2 PitWall · ESP32-S3 N16R8
+
+Nella barra inferiore **MENU** è a sinistra dell’icona batteria. Il testo
+rimane grande e l’area touch coincide con il nuovo riquadro di MENU.
+Il Manager V5.4.15.39 rileva la build nel canale firmato `n16r8`.
+
+[ZIP ESPHome](GOATS_OSPTEK_V112_N16R8_PITWALL/download/GOATS_OSPTEK_V112_N16R8_PITWALL_ESPHOME.zip) ·
+[Binario factory](GOATS_OSPTEK_V112_N16R8_PITWALL/download/GOATS_OSPTEK_V112_N16R8_PITWALL.factory.bin) ·
+[SHA-256](GOATS_OSPTEK_V112_N16R8_PITWALL/download/SHA256SUMS.txt).
+
 ## V1.1.1 PitWall · ESP32-S3 N16R8
 
 **INFO GPS** mostra il seriale commerciale assegnato. Il pulsante

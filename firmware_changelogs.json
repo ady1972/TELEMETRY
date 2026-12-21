@@ -178,6 +178,11 @@
         "Icona batteria separata dal pulsante MENU e testo MENU più grande.",
         "Aggiornamenti firmati sul canale N16R8 PitWall."
       ]
+    },
+    "1.1.2": {
+      "notes": [
+        "MENU resta grande e si trova a sinistra dell’indicatore della batteria. L’area touch segue il pulsante."
+      ]
     }
   }
 }
