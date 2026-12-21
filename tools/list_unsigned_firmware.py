@@ -40,6 +40,8 @@ def main():
             channel = catalog.channel_for_version(version, model)
             if channel == "pinout-v2":
                 minimum_for_channel = "1.0.0"
+            elif channel == "n16r8":
+                minimum_for_channel = usb.minimum_release(model, channel)
             else:
                 minimum_for_channel = minimum
             directory = args.distribution / "signed-v4" / model / channel

@@ -24,11 +24,13 @@ def main():
     manager = "v5.4.15.31-burst4" if identity_guition else "v5.4.15.26-burst4"
     if model == "OSPTEK_TOUCH_42" and version.startswith("1.0."):
         manager = "v5.4.15.36-burst4"
+    if model == "OSPTEK_TOUCH_42" and version.startswith("1.1."):
+        manager = "v5.4.15.38-burst4"
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "windows" / manager))
     import goats_firmware_catalog as catalog
     import goats_firmware_usb as usb
 
-    channel = (catalog.channel_for_version(version, model) if manager == "v5.4.15.36-burst4"
+    channel = (catalog.channel_for_version(version, model) if manager in ("v5.4.15.36-burst4", "v5.4.15.38-burst4")
                else catalog.channel_for_version(version))
     if channel not in catalog.CHANNELS[model]:
         parser.error("Variante non disponibile per questo modello.")
@@ -52,7 +54,8 @@ def main():
         "payload": b64encode(payload).decode(),
         "signature": b64encode(key.sign(payload)).decode(),
     }, indent=2).encode() + b"\n"
-    minimum = "1.0.0" if channel == "pinout-v2" else usb.DOWNLOAD_VERSIONS[model]
+    minimum = (usb.minimum_release(model, channel) if channel == "n16r8"
+               else "1.0.0" if channel == "pinout-v2" else usb.DOWNLOAD_VERSIONS[model])
     limit = usb.MODELS[model][1]
     catalog.verify_catalog(envelope, model, limit, version.partition("-")[0] if args.historical else minimum, channel)
     target = args.destination / usb.CATALOG_DIRECTORY / model / channel
