@@ -2,7 +2,7 @@
 
 ## Manager Windows ufficiale
 
-**[Scarica GOATS RT Manager Windows V5.4.15.38](https://raw.githubusercontent.com/ady1972/TELEMETRY/main/windows/GOATS-RT-Manager-Windows-V5.4.15.38.zip)** · [SHA-256](https://raw.githubusercontent.com/ady1972/TELEMETRY/main/windows/GOATS-RT-Manager-Windows-V5.4.15.38.zip.sha256) · [Note di rilascio](https://github.com/ady1972/TELEMETRY/blob/main/windows/v5.4.15.38-burst4/README.md)
+**[Scarica GOATS RT Manager Windows V5.4.15.39](https://raw.githubusercontent.com/ady1972/TELEMETRY/main/windows/GOATS-RT-Manager-Windows-V5.4.15.39.zip)** · [SHA-256](https://raw.githubusercontent.com/ady1972/TELEMETRY/main/windows/GOATS-RT-Manager-Windows-V5.4.15.39.zip.sha256) · [Note di rilascio](https://github.com/ady1972/TELEMETRY/blob/main/windows/v5.4.15.39-burst4/README.md)
 
 Estrai lo ZIP e avvia `AVVIA_GOATS_RT_MANAGER_V5.bat`. Lo ZIP include già [goats_project.json](https://raw.githubusercontent.com/ady1972/TELEMETRY/main/goats_project.json) per Account GOATS e aggiornamenti firmware.
 
@@ -10,6 +10,7 @@ Ogni versione è conservata in una cartella con il progetto completo.
 
 | Versione | Progetto |
 |---|---|
+| V5.4.15.39 BURST4 — aggiornamento da Osptek factory N16R8 | [Progetto](v5.4.15.39-burst4/README.md) · [Pacchetto completo](GOATS-RT-Manager-Windows-V5.4.15.39.zip) |
 | V5.4.15.38 BURST4 — canale firmato Osptek N16R8 PitWall | [Progetto](v5.4.15.38-burst4/README.md) · [Pacchetto completo](GOATS-RT-Manager-Windows-V5.4.15.38.zip) |
 | V5.4.15.37 BURST4 — changelog firmware centralizzato | [Progetto](v5.4.15.37-burst4/README.md) · [Pacchetto completo](GOATS-RT-Manager-Windows-V5.4.15.37.zip) |
 | V5.4.15.36 BURST4 — identità USB Osptek e canale PINOUT_V2 | [Progetto](v5.4.15.36-burst4/README.md) · [Pacchetto completo](GOATS-RT-Manager-Windows-V5.4.15.36.zip) |

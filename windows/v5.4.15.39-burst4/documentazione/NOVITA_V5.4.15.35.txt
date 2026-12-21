@@ -1,0 +1,1 @@
+La V5.4.15.35 corregge il formato delle credenziali inviate a Windows e ne verifica la lettura dopo il salvataggio. Per provare l’accesso automatico seleziona “Ricorda accesso su questo PC Windows”, accedi, chiudi la finestra con la X e riapri il Manager. Il pulsante “Esci” cancella le credenziali salvate.
