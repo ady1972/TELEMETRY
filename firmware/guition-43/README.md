@@ -85,7 +85,7 @@ identità USB. Questa build appartiene alla serie RC3.
 
 ## RC3.2 USB — Indicatore batteria
 
-Variante GUITION per il collaudo via USB dal [Manager presente su `main`](../../windows/v5.4.15.18-burst4/).
+Variante GUITION per il collaudo via USB dal [Manager presente su `main`](../../windows/old%20versions/v5.4.15.18-burst4/).
 [Configurazione ESPHome RC3.2](https://github.com/ady1972/TELEMETRY/blob/77bec9a/firmware/guition-43/goats_guition_43_rc3_1.yaml) · [Pacchetto applicativo](usb/GOATS-GUITION_43-RC3.2.bin).
 L’icona arrotonda il
 riempimento al pixel più vicino e mostra un calo solo dopo tre secondi sotto il

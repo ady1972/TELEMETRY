@@ -57,7 +57,7 @@ class SessionFileTests(unittest.TestCase):
         self.assertEqual(adopt_existing(self.store,self.archive)['copied'],0)
 
     def test_opens_actual_previous_schema_and_preserves_existing_session(self):
-        spec=importlib.util.spec_from_file_location('previous_store',ROOT/'windows/v5.4.15.6-burst4/goats_store.py')
+        spec=importlib.util.spec_from_file_location('previous_store',ROOT/'windows/old versions/v5.4.15.6-burst4/goats_store.py')
         previous=importlib.util.module_from_spec(spec);spec.loader.exec_module(previous)
         path=self.root/'previous.sqlite3';old=previous.SessionStore(path)
         sid=old.import_session(parse_any(str(self.source))[0]);old.update_notes(sid,'Versione precedente');old.close()

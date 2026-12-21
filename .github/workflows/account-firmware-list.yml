@@ -2,10 +2,10 @@ name: Windows Manager V5.4.15.33 account firmware list
 on:
   workflow_dispatch:
   pull_request:
-    paths: ['windows/v5.4.15.33-burst4/**', 'tests/firmware_inventory/**', '.github/workflows/account-firmware-list.yml']
+    paths: ['windows/old versions/v5.4.15.33-burst4/**', 'tests/firmware_inventory/**', '.github/workflows/account-firmware-list.yml']
   push:
     branches: [main, codex/account-firmware-list]
-    paths: ['windows/v5.4.15.33-burst4/**', 'tests/firmware_inventory/**', '.github/workflows/account-firmware-list.yml']
+    paths: ['windows/old versions/v5.4.15.33-burst4/**', 'tests/firmware_inventory/**', '.github/workflows/account-firmware-list.yml']
 permissions:
   contents: read
 jobs:
@@ -20,13 +20,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - run: python -m pip install -r windows/v5.4.15.33-burst4/requirements.txt
-      - run: python -m compileall -q windows/v5.4.15.33-burst4
-      - run: python -m unittest discover -s windows/v5.4.15.33-burst4 -p "test_*.py" -v
+      - run: python -m pip install -r windows/old versions/v5.4.15.33-burst4/requirements.txt
+      - run: python -m compileall -q windows/old versions/v5.4.15.33-burst4
+      - run: python -m unittest discover -s windows/old versions/v5.4.15.33-burst4 -p "test_*.py" -v
       - run: python tests/firmware_inventory/package.py
       - uses: actions/upload-artifact@v4
         with:
           name: GOATS-RT-Manager-Windows-V5.4.15.33
           path: |
-            windows/GOATS-RT-Manager-Windows-V5.4.15.33.zip
-            windows/GOATS-RT-Manager-Windows-V5.4.15.33.zip.sha256
+            windows/old versions/GOATS-RT-Manager-Windows-V5.4.15.33.zip
+            windows/old versions/GOATS-RT-Manager-Windows-V5.4.15.33.zip.sha256

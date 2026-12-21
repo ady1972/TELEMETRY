@@ -54,7 +54,7 @@
     "version": "RC3.9.6-PitWall",
     "channel": "pitwall",
     "branch": "main",
-    "path": "windows/v5.4.15.27-burst4/firmware/GOATS-RLCD_MONO_42-RC3.9.6-PitWall.bin",
+    "path": "windows/old versions/v5.4.15.27-burst4/firmware/GOATS-RLCD_MONO_42-RC3.9.6-PitWall.bin",
     "blob": "7972e5b0e1eaf884665d918fd03a3aa201a6573e",
     "rank": 50,
     "published_at": "2026-12-15T16:02:31Z"

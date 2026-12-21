@@ -26,7 +26,10 @@ def main():
         manager = "v5.4.15.36-burst4"
     if model == "OSPTEK_TOUCH_42" and version.startswith("1.1."):
         manager = "v5.4.15.38-burst4"
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "windows" / manager))
+    manager_path = Path(manager)
+    if manager in ("v5.4.15.26-burst4", "v5.4.15.31-burst4"):
+        manager_path = Path("old versions") / manager_path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "windows" / manager_path))
     import goats_firmware_catalog as catalog
     import goats_firmware_usb as usb
 

@@ -20,9 +20,9 @@ class MobileBridgeTests(unittest.TestCase):
         for folder in ('cloud','pc/sessions','pc/tracks','pc/cache'):(self.root/folder).mkdir(parents=True)
 
     def test_imports_session_and_circuit_into_real_mobile_database(self):
-        sample=ROOT/'windows/v5.4.15.5-burst4/sample_test.grt'
+        sample=ROOT/'windows/old versions/v5.4.15.5-burst4/sample_test.grt'
         (self.root/'pc/sessions/test.grt').write_bytes(sample.read_bytes())
-        track=json.loads((ROOT/'windows/v5.4.15.5-burst4/tracks/esempio.json').read_text())
+        track=json.loads((ROOT/'windows/old versions/v5.4.15.5-burst4/tracks/esempio.json').read_text())
         track['id']='pista_pc';track['name']='Pista PC'
         (self.root/'pc/tracks/pista_pc.json').write_text(json.dumps(track))
         sync.sync_folder(self.root/'cloud',self.root/'pc/sessions',self.root/'pc/tracks',self.root/'pc/cache')
@@ -37,7 +37,7 @@ class MobileBridgeTests(unittest.TestCase):
         self.assertTrue(json.loads(bridge.track_json('pista_pc'))['ok'])
 
     def test_mobile_track_save_is_visible_to_pc(self):
-        track=json.loads((ROOT/'windows/v5.4.15.5-burst4/tracks/esempio.json').read_text())
+        track=json.loads((ROOT/'windows/old versions/v5.4.15.5-burst4/tracks/esempio.json').read_text())
         track.update(id='pista_mobile',name='Pista Mobile',trigger_radius_m=35)
         bridge.save_track_json(json.dumps(track));bridge.sync_cloud_folder(str(self.root/'cloud'))
         result=sync.sync_folder(self.root/'cloud',self.root/'pc/sessions',self.root/'pc/tracks',self.root/'pc/cache')

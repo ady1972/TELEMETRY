@@ -16,7 +16,7 @@ class MobileDeletionTests(unittest.TestCase):
         self.root=Path(self.tmp.name);self.cloud=self.root/'cloud';self.cloud.mkdir()
         bridge.init_app(str(self.root/'phone'));self.addCleanup(bridge._STORE.conn.close)
         self.source=self.cloud/'session.grt'
-        self.source.write_bytes((ROOT/'windows/v5.4.15.7-burst4/sample_test.grt').read_bytes())
+        self.source.write_bytes((ROOT/'windows/old versions/v5.4.15.7-burst4/sample_test.grt').read_bytes())
         self.h=sync.digest(self.source)
 
     def test_windows_deletion_removes_mobile_rows_and_managed_original(self):
@@ -32,7 +32,7 @@ class MobileDeletionTests(unittest.TestCase):
 
     def test_receipt_arriving_before_session_prevents_initial_import(self):
         sync.delete_session_files(self.cloud,self.root/'pc/files',self.root/'pc/cache',self.h)
-        self.source.write_bytes((ROOT/'windows/v5.4.15.7-burst4/sample_test.grt').read_bytes())
+        self.source.write_bytes((ROOT/'windows/old versions/v5.4.15.7-burst4/sample_test.grt').read_bytes())
         result=json.loads(bridge.sync_cloud_folder(str(self.cloud)))
         self.assertEqual(result['imported'],0);self.assertEqual(bridge._STORE.sessions(),[])
         self.assertFalse(self.source.exists())

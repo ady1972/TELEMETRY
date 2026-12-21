@@ -18,33 +18,33 @@ The requirements below remain historical context, not implementation claims.
 Each complete application version lives in its own directory:
 
 - Android V0.2.1: `mobile/v0.2.1/` (Gradle project root).
-- Windows V5.4.15.4 BURST4: `windows/v5.4.15.4-burst4/` (launcher and modules).
-- Windows V5.4.15.5 BURST4: `windows/v5.4.15.5-burst4/`, derived from V5.4.15.4
+- Windows V5.4.15.4 BURST4: `windows/old%20versions/v5.4.15.4-burst4/` (launcher and modules).
+- Windows V5.4.15.5 BURST4: `windows/old%20versions/v5.4.15.5-burst4/`, derived from V5.4.15.4
   with independent fullscreen visibility controls for braking analysis, corner
   speeds and the speed graph; removes the map description overlay in both views.
 
 - Android V0.2.2: `mobile/v0.2.2/`, shared session/track folder with Windows.
-- Windows V5.4.15.6: `windows/v5.4.15.6-burst4/`, shared session/track sync and
+- Windows V5.4.15.6: `windows/old%20versions/v5.4.15.6-burst4/`, shared session/track sync and
   direct USB-UART M9N constellation/output profiles. The user explicitly requested
   these GNSS receiver changes and confirmed direct UART, not a laptimer bridge.
   Rate/baud and firmware remain unchanged. See `docs/CLOUD_SYNC_MOBILE_WINDOWS.md`
   and the version README for capabilities and hardware/provider test limits.
 
 - Android V0.2.3: `mobile/v0.2.3/`, receives Windows session deletion receipts.
-- Windows V5.4.15.7: `windows/v5.4.15.7-burst4/`, managed originals, startup check
+- Windows V5.4.15.7: `windows/old%20versions/v5.4.15.7-burst4/`, managed originals, startup check
   independent of periodic sync, legacy source adoption and physical session
   deletion with receipts preventing offline copies from resurrecting files.
   These session deletions were explicitly requested by the user; track deletions
   remain local. External sources/microSD and older release folders are retained.
 
-- Windows V5.4.15.8: `windows/v5.4.15.8-burst4/`, automatic RAM/BBR/flash
+- Windows V5.4.15.8: `windows/old%20versions/v5.4.15.8-burst4/`, automatic RAM/BBR/flash
   persistence with separate storage readback, plus measurement/navigation rate
   readback. On 19 Nov the user confirmed receiver parameter application works
   but reported reversion after reboot and explicitly requested automatic flash
   saving and frequency readback. New persistence still needs a physical power
   cycle test; UART1 only, no firmware changes. Mobile V0.2.3 remains compatible.
 
-- Windows V5.4.15.9: `windows/v5.4.15.9-burst4/`, adds the already-read
+- Windows V5.4.15.9: `windows/old%20versions/v5.4.15.9-burst4/`, adds the already-read
   GNSS frequency, period, NAV divisor and UART1 baud to the log summary. The user
   confirmed the selector updates correctly and requested the same data in the log.
   Receiver backend and persistence are identical to V5.4.15.8.

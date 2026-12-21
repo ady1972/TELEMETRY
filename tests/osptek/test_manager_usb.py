@@ -11,7 +11,7 @@ from unittest.mock import patch
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 ROOT = Path(__file__).resolve().parents[2]
-MANAGER = ROOT / "windows/v5.4.15.25-burst4"
+MANAGER = ROOT / "windows/old versions/v5.4.15.25-burst4"
 sys.path.insert(0, str(MANAGER))
 import goats_firmware_catalog as catalog
 import goats_firmware_usb as usb

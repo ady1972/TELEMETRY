@@ -10,7 +10,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 # Use the shipped legacy verifier, including its original key and pinned BINs.
-sys.path.insert(0, str(ROOT / "windows/v5.4.15.25-burst4"))
+sys.path.insert(0, str(ROOT / "windows/old versions/v5.4.15.25-burst4"))
 import goats_firmware_catalog as legacy_catalog
 import goats_firmware_usb as legacy_usb
 
@@ -21,7 +21,7 @@ def collect_packages(previous):
     for directory in roots[1:]:
         manifests.extend(sorted(directory.glob("*/*/GOATS-*.json")))
     manifests.append(
-        ROOT / "windows/v5.4.15.25-burst4/firmware/GOATS-OSPTEK_TOUCH_42-0.0.11.json"
+        ROOT / "windows/old versions/v5.4.15.25-burst4/firmware/GOATS-OSPTEK_TOUCH_42-0.0.11.json"
     )
 
     packages = {}

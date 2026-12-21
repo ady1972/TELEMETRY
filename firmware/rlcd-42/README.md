@@ -24,14 +24,14 @@ un altro telefono associato può subentrare automaticamente.
 
 [Configurazione ESPHome](goats_rlcd_rc3_9_4_pitwall.yaml) ·
 [Pacchetto USB firmato](GOATS-RLCD_MONO_42-RC3.9.4-PitWall.zip) ·
-[Manager V5.4.15.23](../../windows/v5.4.15.23-burst4/README.md).
+[Manager V5.4.15.23](../../windows/old%20versions/v5.4.15.23-burst4/README.md).
 
 ## RC3.8-PitWall — Layout Gara e aggiornamento USB
 
 Delta giro a tutta larghezza, settori e distacchi in due fasce, tempi e
 velocità in basso. In Qualifica, **POSIZIONE QUALIFICA**.
 [Configurazione ESPHome](goats_rlcd_rc3_8_pitwall.yaml) ·
-[Download USB da GitHub con Manager V5.4.15.22](../../windows/v5.4.15.22-burst4/README.md).
+[Download USB da GitHub con Manager V5.4.15.22](../../windows/old%20versions/v5.4.15.22-burst4/README.md).
 
 ## RC3.7-PitWall — Qualifica e Gara
 
@@ -89,7 +89,7 @@ Lo splash copre la vecchia dicitura incorporata nel logo e mostra la stessa
 versione della schermata Info. [Configurazione ESPHome](goats_rlcd_rc3_3.yaml) ·
 [File del firmware](GOATS_RLCD_RC3_3/).
 
-Aggiornamento USB via [Manager V5.4.15.20](../../windows/v5.4.15.20-burst4/README.md).
+Aggiornamento USB via [Manager V5.4.15.20](../../windows/old%20versions/v5.4.15.20-burst4/README.md).
 [Pacchetto RC3.3 per uso offline](https://raw.githubusercontent.com/ady1972/TELEMETRY/rc3-usb-packages/GOATS-RLCD_MONO_42-RC3.3.zip).
 
 ## RC3.2 — Candidato per il collaudo della chiusura sessione
@@ -97,7 +97,7 @@ Aggiornamento USB via [Manager V5.4.15.20](../../windows/v5.4.15.20-burst4/READM
 [Configurazione ESPHome](goats_rlcd_rc3_2.yaml) · [File del firmware](GOATS_RLCD_RC3_2/).
 Tenere lo YAML e la cartella affiancati in ESPHome.
 Build ESPHome 2026.7.3 e test software superati. Per aggiornare via USB
-usare il [Manager Windows V5.4.15.19](../../windows/v5.4.15.19-burst4/README.md).
+usare il [Manager Windows V5.4.15.19](../../windows/old%20versions/v5.4.15.19-burst4/README.md).
 [Scarica il pacchetto USB RC3.2](https://raw.githubusercontent.com/ady1972/TELEMETRY/rc3-usb-packages/GOATS-RLCD_MONO_42-RC3.2.zip).
 
 - In Racing, premere brevemente **KEY** (tasto di navigazione) per alternare

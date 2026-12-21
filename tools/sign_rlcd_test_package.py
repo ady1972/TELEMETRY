@@ -10,7 +10,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "windows/v5.4.15.20-burst4"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "windows/old versions/v5.4.15.20-burst4"))
 import goats_firmware_catalog as catalog
 import goats_firmware_usb as usb
 
