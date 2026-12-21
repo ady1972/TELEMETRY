@@ -1,0 +1,15 @@
+GOATS RT Manager V5.4.15.35 - scelta firmware e downgrade
+
+Firmware USB -> Leggi identità e verifica account -> Versione da installare
+Seleziona la release compatibile e premi Prepara firmware selezionato.
+Aggiorna firmware via USB richiede conferma esplicita per il downgrade.
+Il controllo viene ripetuto nel backend prima di scrivere.
+
+Guition: 1.0.23 o successivo. RLCD mono: RC3.9.6-PitWall o successivo.
+Solo pacchetti ufficiali inclusi con SHA-256 verificato o cataloghi signed-v4
+con firma valida. Restano attive le verifiche di account, dispositivo,
+seriale e permesso firmware. Nessun erase dell'intera flash o dei seriali.
+
+Versione Manager invariata: V5.4.15.35. Nessuna modifica firmware o GNSS.
+77 test software eseguiti, uno saltato per fixture non distribuita.
+Flash e downgrade fisici ancora da collaudare sul dispositivo.
