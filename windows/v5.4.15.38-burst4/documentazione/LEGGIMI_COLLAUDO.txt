@@ -1,0 +1,1 @@
+Verificare accesso, riavvio, Esci, filtro e aggiornamento offline secondo README.md. Eseguire il collaudo Windows prima della distribuzione.

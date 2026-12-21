@@ -171,6 +171,13 @@
         "Identificazione USB tramite MAC di fabbrica e associazione all’account GOATS.",
         "Aggiornamenti firmati sul canale pinout-v2."
       ]
+    },
+    "1.1.1": {
+      "notes": [
+        "INFO GPS mostra il seriale commerciale assegnato.",
+        "Icona batteria separata dal pulsante MENU e testo MENU più grande.",
+        "Aggiornamenti firmati sul canale N16R8 PitWall."
+      ]
     }
   }
 }
