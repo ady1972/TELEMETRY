@@ -1,0 +1,33 @@
+{
+  "diagnostic": "PRECISION PISTA R1",
+  "base_commit": "832cc417aa7fcd34df5bb249a09816651a0b2e9a",
+  "source_sha256": "bcf02ab72ff8942dbbfee9b287e4b3a6e3ebf5fd963f9086546e34ca73f684be",
+  "fingerprint_rule": "SHA256(canonical JSON name->SHA256 of YAML and top-level H, excluding generated manifest H)",
+  "files": {
+    "goats_guition_43_rc3_4_1_precision_pista.yaml": "240e26b54530598b2cc7ab8275d52cec2674ec98cc0f49c843437ce866c4b7da",
+    "goats_crash_diag.h": "1d75b095ac9683946ee1d45bb8b4bae74a0d54c8d82ae5f69d3e5af75c41914a",
+    "goats_diagnostics.h": "657844349e149e9ea058193f9efe6ec308be0d6f7b37912556d218167f9d8580",
+    "goats_gnss_assist_v1023.h": "d419d887bbfb45c8b8883d2a00925e5aa12effc2804cdf3716d65c6e8098bf31",
+    "goats_lap_journal.h": "448b7c78969ee83e560f7bcc5ca5aa863d7be9c25dc4bafc790b0196750337aa",
+    "goats_laptimer.h": "dbbbd278f37dd057d958cf11e342b51bd284f968b90ec9642593ff0ea3be36b8",
+    "goats_nav_sample_queue.h": "ef85528aa4d426c76b91c2ec2c1ee34df73161d55c93e48a1088d03c1fbd5cb8",
+    "goats_pipeline.h": "4f31ddd2b6df4c14bf276d4fd7d1757bb8a502b03df17644d3ad71571ccb4a39",
+    "goats_pitwall_ble.h": "5f71d4dcb0cfc04fd10e12e11b0ef2657ca0a99e7ae6dae7586061ab9278cb63",
+    "goats_pitwall_frame.h": "65e91758c23f11a0d104a2d7d3498e9b9522db1d4a396bdd5941df54c8414f07",
+    "goats_port_types.h": "1253f7d1d0ed3b2076067bc4a956b65cfe6622e39a2c9264cb62a2a33dc2ec5a",
+    "goats_precision.h": "6de778dca7b588567b2997213c750f2c0984384f602227dfabbb5421580554c8",
+    "goats_recording_clock.h": "fc44a7c13e9cfab65f0c0d11539ce1e2bff489ca80f8a7d3f39f1c91f0cfe190",
+    "goats_recording_time_runtime.h": "6e490cdb81ae415903424b54fcc9d2eec1d2c5e1d5c6f507fa47251576314a65",
+    "goats_screen_mode.h": "cceed95d0da6042c2f0c0c5a41c17db6e7e6cd73484643f15eb30f17a0c57b51",
+    "goats_sd_storage.h": "92dcf82c3562b51e49e0d86e2c09a4a63259ba4fd64a69ce09ded11f6ed1523b",
+    "goats_sessions.h": "0c2aea9d3c6e095e78b3aab94da7710120d9ed15e74d83402edcd20c8c465bac",
+    "goats_summary_ui.h": "ed2c90ec7ce0c1edb0982d53693cb48b2137231e3609b20caa4bc1eb4b689791",
+    "goats_timing_diag.h": "1e436c096c34688699c7893e6df1547ccc75c6c3f09f7a28948a0272e41a0116",
+    "goats_timing_diag_sd.h": "f3174c18226238da873617ec7055c6afbbac695356a6409fb09390bc5bdffc4f",
+    "goats_ubx_m9n_v11.h": "66c0673ca81a1caebc4aa42a07d4d76bd6a878001dedd161463e5126792c7acc",
+    "goats_usb_activity_v11.h": "eef51e00e42f4b1375a77b19a34c79faa6169983bf3c2326424e48da399186dd",
+    "goats_usb_sd_msc.h": "d1223333e2d48c05a72f59cdfc374b3e9095ada890ae5d44c763d194e0e9a263",
+    "goats_usb_tracks_v1025.h": "23dc139e3f6f210a2c053387af0886022e5b4733e9834c7c0bc98525b80a7ffd",
+    "goats_version.h": "d991115cd132991523d9abeada9a54bd83e6684ab427e8c7aff3badfa50cbb15"
+  }
+}
