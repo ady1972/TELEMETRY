@@ -14,6 +14,10 @@ suoi settori passano a **B**, basato sull’iTOW del campione di attraversamento
 Un giro con riferimenti B incompleti è invalido. Il delta live confronta il
 giro corrente e la traccia del Best Lap sulla stessa base temporale.
 
+Il BIN per il flash manuale include le indicazioni **KEY / BOOT** in una fascia
+separata al bordo inferiore dei menu. Il pacchetto del Manager corrisponde
+alla pubblicazione firmata precedente della stessa versione.
+
 [Guida e flash manuale](GOATS_RLCD_RC3_9_6_PITWALL_CRON_C/LEGGIMI.md) ·
 [BIN applicativo](GOATS_RLCD_RC3_9_6_PITWALL_CRON_C/download/GOATS-RLCD-42-cron-C.app.bin) ·
 [ZIP sorgenti](GOATS_RLCD_RC3_9_6_PITWALL_CRON_C/download/GOATS-RLCD-42-cron-C-sorgenti.zip) ·

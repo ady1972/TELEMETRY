@@ -488,8 +488,13 @@ display:
           }
           racing_row(226,30,"INDIETRO",true,id(f20));
         }
-        it.line(24,260,376,260,W);
-        it.print(200,267,id(f13),W,TextAlign::BOTTOM_CENTER,page==8?"KEY: SCORRI/LUNGO ANNULLA  BOOT: OK": "KEY: AVANTI   BOOT: OK   BOOT LUNGO: INDIETRO");
+        const char *button_hint = page==8?"KEY: SCORRI/LUNGO ANNULLA  BOOT: OK"
+                                        :"KEY: AVANTI   BOOT: OK   BOOT LUNGO: INDIETRO";
+        // Keep the footer below every menu row, including Info dispositivo.
+        const int footer_bottom = it.get_height();
+        const int divider_y = footer_bottom - id(f13)->get_height() - 3;
+        it.line(24,divider_y,376,divider_y,W);
+        it.print(200,footer_bottom,id(f13),W,TextAlign::BOTTOM_CENTER,button_hint);
         return;  // Menu a schermo intero: evita il disegno racing sottostante.
       }
 
