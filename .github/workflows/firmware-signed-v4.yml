@@ -99,8 +99,12 @@ jobs:
             echo "::error::La chiave Ed25519 raw deve contenere 32 byte"
             exit 1
           fi
+          options=()
+          if [[ "$FIRMWARE_MODEL" == RLCD_MONO_42 && "$FIRMWARE_VERSION" == RC3.9.8-PitWall ]]; then
+            options+=(--historical)
+          fi
           python tools/sign_firmware_catalog.py "$FIRMWARE_MODEL" "$FIRMWARE_VERSION" \
-            "$RUNNER_TEMP/firmware-app.bin" "$key" distribution
+            "$RUNNER_TEMP/firmware-app.bin" "$key" distribution "${options[@]}"
           rm -f -- "$key"
           git -C distribution add -- signed-v4
           if ! git -C distribution diff --cached --quiet; then
@@ -122,6 +126,12 @@ jobs:
           if [[ "$FIRMWARE_MODEL" == OSPTEK_TOUCH_42 && "$FIRMWARE_VERSION" == 1.1.* ]]; then
             manager=v5.4.15.38-burst4
           fi
+          if [[ "$FIRMWARE_MODEL" == RLCD_MONO_42 && "$FIRMWARE_VERSION" == RC3.9.8-PitWall ]]; then
+            manager=v5.4.15.39-burst4
+          fi
+          case "$manager" in
+            v5.4.15.26-burst4|v5.4.15.31-burst4) manager="old versions/$manager" ;;
+          esac
           PYTHONPATH="windows/$manager" python - <<'PY'
           import os
           from pathlib import Path
@@ -133,13 +143,17 @@ jobs:
 
           model = os.environ["FIRMWARE_MODEL"]
           expected_version = os.environ["FIRMWARE_VERSION"]
-          channel = (catalog.channel_for_version(expected_version, model) if model == "OSPTEK_TOUCH_42" and expected_version.startswith("1.")
+          channel = (catalog.channel_for_version(expected_version, model) if ((model == "OSPTEK_TOUCH_42" and expected_version.startswith("1."))
+                             or (model == "RLCD_MONO_42" and expected_version == "RC3.9.8-PitWall"))
                      else catalog.channel_for_version(expected_version))
           expected_image = (Path(os.environ["RUNNER_TEMP"]) / "firmware-app.bin").read_bytes()
           with TemporaryDirectory() as directory:
               for attempt in range(12):
                   try:
-                      manifest = usb.download_package(model, Path(directory), channel)
+                      if model == "RLCD_MONO_42" and expected_version == "RC3.9.8-PitWall":
+                          manifest = usb.download_package(model, Path(directory), channel, version=expected_version)
+                      else:
+                          manifest = usb.download_package(model, Path(directory), channel)
                       version, image = usb.load_firmware(model, manifest)
                       if version == expected_version and image == expected_image:
                           print(f"Download verificato: {model} {version}")

@@ -27,6 +27,13 @@
     }
   },
   "RLCD_MONO_42": {
+    "RC3.9.8-PitWall": {
+      "notes": [
+        "cron-C, build sperimentale per la prova in pista.",
+        "Giri e settori interpolati su iTOW, con ripiego coerente su B."
+      ],
+      "source": "firmware/rlcd-42/GOATS_RLCD_RC3_9_6_PITWALL_CRON_C/LEGGIMI.md"
+    },
     "RC3.9.6-PitWall": {
       "notes": [
         "Info dispositivo con MAC, seriale e categoria; sincronizzazione dell’identità via USB."

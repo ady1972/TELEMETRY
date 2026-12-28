@@ -43,7 +43,10 @@ def main():
         if usb.osptek_project_version(image[80:112].split(b"\0", 1)[0]) != version:
             parser.error("La versione nell’immagine Osptek non corrisponde al pacchetto.")
     elif model == "RLCD_MONO_42":
-        if f"RLCD {version}\0".encode() not in image:
+        app_version = image[48:80].split(b"\0", 1)[0].decode("ascii", errors="replace")
+        cron_c = (version == "RC3.9.8-PitWall" and app_version == version
+                  and b"RLCD RC3.9.6-PitWall-cron-C\0" in image)
+        if f"RLCD {version}\0".encode() not in image and not cron_c:
             parser.error("La versione dello splash RLCD non corrisponde al pacchetto.")
     elif f"Build {version} USB\0".encode() not in image and image[48:80].split(b"\0", 1)[0] != version.encode():
         parser.error("La versione nell'immagine Guition non corrisponde al pacchetto.")
