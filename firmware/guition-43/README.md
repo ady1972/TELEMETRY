@@ -20,6 +20,11 @@ regole preesistenti per fucsia, rosso e verde e il metodo di calcolo dei delta.
 Build ESPHome verificata. L'allineamento finale dei glifi e la resa
 del giallo sono da verificare sul display fisico.
 
+## CRON-C — Collaudo in pista
+
+Variante sperimentale basata sulla UI1 ufficiale, con cronometraggio GNSS
+interpolato. [Sorgenti, binario e verifiche](sperimentale/cron-c/).
+
 ## RC3.4.1 PitWall USB — Versione precedente e cambio automatico del telefono
 
 Quando il telefono attivo si scollega, il GUITION torna disponibile per le
