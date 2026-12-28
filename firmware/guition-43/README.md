@@ -1,5 +1,24 @@
 # GOATS Guition 4.3"
 
+## RC3.4.1 PitWall USB UI1 — Layout Racing
+
+Il delta live è centrato verticalmente sia nel riquadro di LAP TIME sia
+nel pannello principale di DELTA. I valori S1–S3 sono centrati nei loro
+riquadri. La velocità usa Roboto grassetto a 72 px, con l'unità separata
+nell'angolo inferiore destro del pannello.
+
+Un settore neutro con un delta disponibile appare giallo. In Racing il
+testo è nero sulla barra gialla. Nelle schermate PitWall il valore neutro
+disponibile è giallo. Un settore senza valore resta neutro. Restano le
+regole preesistenti per fucsia, rosso e verde e il metodo di calcolo dei delta.
+
+[Configurazione ESPHome](goats_guition_43_rc3_4_1_pitwall.yaml) ·
+[Immagine applicativa USB](usb/GOATS-GUITION_43-RC3.4.1-UI1.bin) ·
+[SHA256](usb/GOATS-GUITION_43-RC3.4.1-UI1.sha256).
+
+Build ESPHome verificata. L'allineamento finale dei glifi e la resa
+del giallo sono da verificare sul display fisico.
+
 ## RC3.4.1 PitWall USB — Cambio automatico del telefono
 
 Quando il telefono attivo si scollega, il GUITION torna disponibile per le

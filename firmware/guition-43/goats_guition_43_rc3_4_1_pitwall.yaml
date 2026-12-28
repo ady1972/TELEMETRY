@@ -18,14 +18,14 @@
 
 substitutions:
   device_name: goats-rt-laptimer-v2
-  friendly_name: "GOATS GUITION 4.3 RC3.4.1 PitWall USB"
+  friendly_name: "GOATS GUITION 4.3 RC3.4.1 PitWall USB UI1"
 
 esphome:
   name: ${device_name}
   friendly_name: ${friendly_name}
   project:
     name: goats_rt.guition43
-    version: "1.0.22-rc3.4.1-pitwall"
+    version: "1.0.22-rc3.4.1-pitwall-ui1"
   includes:
     - goats_guition_43_rc3_4_1_pitwall/goats_screen_mode.h
     - goats_guition_43_rc3_4_1_pitwall/goats_pitwall_frame.h
@@ -197,9 +197,9 @@ script:
           const bool delta = goats_screen_mode::delta();
           lv_obj_set_parent(id(lbl_delta), delta ? id(racing_primary_panel) : id(time_delta_panel));
           lv_obj_set_parent(id(lbl_current_lap), delta ? id(time_delta_panel) : id(racing_primary_panel));
-          lv_obj_set_pos(id(lbl_delta), delta ? 8 : 45, delta ? 7 : 4);
           lv_obj_set_width(id(lbl_delta), delta ? 464 : 184);
           lv_obj_set_style_text_font(id(lbl_delta), delta ? id(roboto_condensed_bold_74)->get_lv_font() : id(roboto_48)->get_lv_font(), LV_PART_MAIN);
+          lv_obj_align(id(lbl_delta), delta ? LV_ALIGN_CENTER : LV_ALIGN_LEFT_MID, delta ? 0 : 44, 0);
           lv_obj_set_pos(id(lbl_current_lap), delta ? 26 : 8, delta ? 0 : 7);
           lv_obj_set_width(id(lbl_current_lap), delta ? 204 : 464);
           lv_obj_set_style_text_font(id(lbl_current_lap), delta ? id(roboto_42)->get_lv_font() : id(roboto_condensed_bold_74)->get_lv_font(), LV_PART_MAIN);
@@ -279,7 +279,7 @@ script:
             lv_label_set_text(sectors[i], text);
             lv_obj_set_style_text_color(sectors[i], lv_color_hex(
                 status == 1 ? 0xFF00A8 : status == 2 ? 0xFF4545 :
-                status == 3 ? 0x00E065 : 0xFFFFFF), LV_PART_MAIN);
+                status == 3 ? 0x00E065 : std::isfinite(value) ? 0xFFDE00 : 0xFFFFFF), LV_PART_MAIN);
           }
           char footer[64];
           if (qualify) snprintf(footer, sizeof(footer), "DELTA %s   |   %.0f km/h", delta, id(gps_speed_kmh));
@@ -1184,7 +1184,7 @@ lvgl:
                   x: 0
                   y: 195
                   width: 480
-                  text: "GOATS GUITION 4.3 RC3.4.1 PitWall USB"
+                  text: "GOATS GUITION 4.3 RC3.4.1 PitWall USB UI1"
                   text_align: CENTER
                   text_font: roboto_14
                   text_color: 0xFFFFFF
@@ -1296,10 +1296,8 @@ lvgl:
             widgets:
               - label:
                   id: lbl_sector_1
-                  x: 1
-                  y: 0
+                  align: CENTER
                   width: 158
-                  height: 35
                   text_align: CENTER
                   text: "S1"
                   text_font: roboto_36
@@ -1320,10 +1318,8 @@ lvgl:
             widgets:
               - label:
                   id: lbl_sector_2
-                  x: 1
-                  y: 0
+                  align: CENTER
                   width: 158
-                  height: 35
                   text_align: CENTER
                   text: "S2"
                   text_font: roboto_36
@@ -1344,10 +1340,8 @@ lvgl:
             widgets:
               - label:
                   id: lbl_sector_3
-                  x: 1
-                  y: 0
+                  align: CENTER
                   width: 158
-                  height: 35
                   text_align: CENTER
                   text: "S3"
                   text_font: roboto_36
@@ -1378,8 +1372,8 @@ lvgl:
                   text_color: 0xFFFFFF
               - label:
                   id: lbl_delta
-                  x: 45
-                  y: 4
+                  align: LEFT_MID
+                  x: 44
                   width: 184
                   text_align: CENTER
                   text: "--.---"
@@ -1434,14 +1428,14 @@ lvgl:
               - label: {x: 8, y: 3, text: "VELOCITA'", text_font: roboto_18, text_color: 0xFFFFFF}
               - label:
                   id: lbl_speed
-                  x: 27
-                  y: 27
-                  width: 174
+                  x: 8
+                  y: 20
+                  width: 176
                   text_align: CENTER
                   text: "0"
-                  text_font: roboto_56
+                  text_font: roboto_72
                   text_color: 0xFFFFFF
-              - label: {x: 190, y: 82, text: "km/h", text_font: roboto_18, text_color: 0xFFFFFF}
+              - label: {align: BOTTOM_RIGHT, x: -7, y: -3, text: "km/h", text_font: roboto_18, text_color: 0xFFFFFF}
         - button:
             id: btn_gps_layout8
             x: 0
@@ -3729,7 +3723,7 @@ lvgl:
                       x: 18
                       y: 55
                       width: 320
-                      text: "Firmware RC3.4.1 PitWall USB"
+                      text: "Firmware RC3.4.1 PitWall USB UI1"
                       text_align: CENTER
                       text_font: roboto_18
                       text_color: 0x00D084
@@ -3737,7 +3731,7 @@ lvgl:
                       x: 18
                       y: 82
                       width: 320
-                      text: "Build RC3.4.1 USB"
+                      text: "Build RC3.4.1 USB UI1"
                       text_align: CENTER
                       text_font: roboto_14
                       text_color: 0xAAB2BD
@@ -5033,7 +5027,7 @@ interval:
 
   # V11.0.2.40 - BARRE SETTORI sotto GIRO CORRENTE.
   # Stato:
-  # 0 neutro; 1 fucsia = meglio del settore del Best Lap;
+  # 0 giallo con delta disponibile, grigio senza riferimento; 1 fucsia = meglio del settore del Best Lap;
   # 2 rosso = peggio del giro precedente;
   # 3 verde = tra Best Lap e giro precedente.
   - interval: 100ms
@@ -5057,26 +5051,28 @@ interval:
             lv_obj_set_width(bars[i], 160);
 
             const int status = goats_laptimer_sector_display_status(i, millis());
-            lv_color_t color = lv_color_hex(0x3A434D);  // neutro
-            if (status == 1) color = lv_color_hex(0xFF00A8); // fucsia
-            else if (status == 2) color = lv_color_hex(0xD62828); // rosso settori
-            else if (status == 3) color = lv_color_hex(0x00FF00); // verde puro settori
-
             // Evita aggiornamenti grafici se il settore non cambia.
-            static int last_sector_status[3] = {-1, -1, -1};
+            static int last_sector_status[3] = {-2, -2, -2};
             static int last_sector_delta_ms[3] = {-2147483647, -2147483647, -2147483647};
             lv_obj_t *sector_labels[3] = {
               id(lbl_sector_1), id(lbl_sector_2), id(lbl_sector_3)
             };
             const float delta = goats_laptimer_sector_delta_best_seconds(i);
-            const int delta_ms = isnan(delta) ? -2147483647 :
-                                 static_cast<int>(lroundf(delta * 1000.0f));
-            if (status != last_sector_status[i]) {
+            const bool available = std::isfinite(delta);
+            const int appearance = status == 0 && !available ? -1 : status;
+            const int delta_ms = available ? static_cast<int>(lroundf(delta * 1000.0f))
+                                           : -2147483647;
+            if (appearance != last_sector_status[i]) {
+              const auto color = lv_color_hex(
+                  appearance == 1 ? 0xFF00A8 :
+                  appearance == 2 ? 0xD62828 :
+                  appearance == 3 ? 0x00FF00 :
+                  appearance == 0 ? 0xFFDE00 : 0x262626);
               lv_obj_set_style_bg_color(bars[i], color, LV_PART_MAIN | LV_STATE_DEFAULT);
               lv_obj_set_style_text_color(sector_labels[i],
-                  status == 3 ? lv_color_hex(0x000000) : lv_color_hex(0xFFFFFF),
+                  lv_color_hex(appearance == 0 || appearance == 3 ? 0x000000 : 0xFFFFFF),
                   LV_PART_MAIN | LV_STATE_DEFAULT);
-              last_sector_status[i] = status;
+              last_sector_status[i] = appearance;
             }
             if (delta_ms != last_sector_delta_ms[i]) {
               char text[24];
