@@ -1,6 +1,7 @@
 # RLCD monocromatico — versione del firmware condivisa con splash e Info.
 substitutions:
   firmware_version: "RC3.9.6-PitWall-cron-C"
+  catalog_version: "RC3.9.8-PitWall"
 
 # FASE2 R12.1 - LAP TIME in alto, DELTA/BEST/VELOCITA al centro, GPS/AUTO/BAT in basso
 # GOATS RLCD V1.5 — FASE 2 R12.1 — GPS GRANDE AUTO CENTRO — 2026-11-02
@@ -72,7 +73,7 @@ esp32:
       CONFIG_BT_NIMBLE_MAX_CONNECTIONS: "1"
       CONFIG_BT_NIMBLE_MAX_BONDS: "4"
       CONFIG_APP_PROJECT_VER_FROM_CONFIG: "y"
-      CONFIG_APP_PROJECT_VER: '"${firmware_version}"'
+      CONFIG_APP_PROJECT_VER: '"${catalog_version}"'
       CONFIG_TINYUSB_MSC_ENABLED: "y"
       CONFIG_TINYUSB_MSC_BUFSIZE: "8192"
 

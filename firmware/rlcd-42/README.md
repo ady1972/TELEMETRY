@@ -1,5 +1,25 @@
 # GOATS RLCD 4.2"
 
+## RC3.9.8-PitWall · cron-C
+
+Build sperimentale per RLCD 4,2″ monocromatico, basata su RC3.9.6-PitWall.
+Sul display compare **RC3.9.6-PitWall-cron-C**. Nel Manager seleziona
+**RC3.9.8-PitWall** tra le versioni PitWall disponibili.
+
+La variante **C** è il cronometro ufficiale quando tutti i passaggi del giro
+sono validi. Interpola in doppia precisione l’iTOW di due campioni GNSS
+distanti al massimo 80 ms, usando il punto di intersezione con il segmento
+del traguardo o del settore. Se manca un riferimento C, il giro e tutti i
+suoi settori passano a **B**, basato sull’iTOW del campione di attraversamento.
+Un giro con riferimenti B incompleti è invalido. Il delta live confronta il
+giro corrente e la traccia del Best Lap sulla stessa base temporale.
+
+[Guida e flash manuale](GOATS_RLCD_RC3_9_6_PITWALL_CRON_C/LEGGIMI.md) ·
+[BIN applicativo](GOATS_RLCD_RC3_9_6_PITWALL_CRON_C/download/GOATS-RLCD-42-cron-C.app.bin) ·
+[ZIP sorgenti](GOATS_RLCD_RC3_9_6_PITWALL_CRON_C/download/GOATS-RLCD-42-cron-C-sorgenti.zip) ·
+[SHA256](GOATS_RLCD_RC3_9_6_PITWALL_CRON_C/download/SHA256SUMS.txt)
+
+
 ## RC3.9.6-PitWall — Informazioni dispositivo e sincronizzazione USB
 
 [Configurazione ESPHome](goats_rlcd_rc3_9_6_pitwall.yaml) · [Istruzioni](GOATS_RLCD_RC3_9_6_PITWALL/LEGGIMI.md) · [Registro 1.6](../../registry/README.md)
