@@ -1,4 +1,4 @@
-# GOATS RT Manager Windows V5.4.15.36 BURST4
+# GOATS RT Manager Windows V5.4.15.39 BURST4
 
 Basata sulla [V5.4.15.38](../v5.4.15.38-burst4/README.md).
 Avviare `AVVIA_GOATS_RT_MANAGER_V5.bat`.
@@ -8,6 +8,16 @@ l’aggiornamento firmato V1.1.1 dal canale `n16r8`. La V1.0.0
 `PINOUT_V2` ha lo stesso numero a display e un’identità applicativa
 diversa. Il Manager verifica quell’identità prima di autorizzare il
 pacchetto. Il canale N16R8 resta valido per le build PitWall V1.1.x.
+
+## Schermata Firmware USB più leggibile
+
+La versione resta **V5.4.15.39**. I comandi sono raccolti nella colonna sinistra; **Changelog del firmware selezionato** e **Avanzamento flash e messaggi USB** sono due riquadri di testo separati sulla destra. Entrambi mostrano più righe contemporaneamente, permettono selezione/copia e hanno scorrimenti indipendenti.
+
+Trascina il divisore verticale per cambiare la larghezza dei comandi e il divisore orizzontale per assegnare più altezza al changelog oppure al log. I riquadri non si chiudono completamente trascinando il divisore. Su finestre basse i comandi scorrono nella propria colonna, senza comprimere i due riquadri di lettura.
+
+Durante il flash i nuovi messaggi vengono aggiunti in fondo. Se scorri verso l'alto o selezioni il testo per leggerlo, l'arrivo di nuovi messaggi non riporta la vista in fondo e non sovrascrive la selezione. Torna in fondo al log per seguirne nuovamente l'avanzamento automatico.
+
+Verifica software: 89 test eseguiti, uno saltato perché la fixture factory originale non è distribuita; controlli su righe visibili a dimensioni ridotte, scorrimenti indipendenti, selezione del testo e regressioni USB/account. La resa grafica verificata a 850×700 mostra circa 10 righe di changelog e 18 di log simultanee, secondo font e scala del sistema. Logica di flash, downgrade, firme e autorizzazioni invariata.
 
 ## Note firmware condivise
 

@@ -10,7 +10,7 @@ Ogni versione è conservata in una cartella con il progetto completo.
 
 | Versione | Progetto |
 |---|---|
-| V5.4.15.39 BURST4 — aggiornamento da Osptek factory N16R8 | [Progetto](v5.4.15.39-burst4/README.md) · [Pacchetto completo](GOATS-RT-Manager-Windows-V5.4.15.39.zip) |
+| V5.4.15.39 BURST4 — Osptek N16R8 e schermata Firmware USB con changelog/log ampliati | [Progetto](v5.4.15.39-burst4/README.md) · [Pacchetto completo](GOATS-RT-Manager-Windows-V5.4.15.39.zip) |
 | V5.4.15.38 BURST4 — canale firmato Osptek N16R8 PitWall | [Progetto](v5.4.15.38-burst4/README.md) · [Pacchetto completo](GOATS-RT-Manager-Windows-V5.4.15.38.zip) |
 | V5.4.15.37 BURST4 — changelog firmware centralizzato | [Progetto](v5.4.15.37-burst4/README.md) · [Pacchetto completo](GOATS-RT-Manager-Windows-V5.4.15.37.zip) |
 | V5.4.15.36 BURST4 — identità USB Osptek e canale PINOUT_V2 | [Progetto](v5.4.15.36-burst4/README.md) · [Pacchetto completo](GOATS-RT-Manager-Windows-V5.4.15.36.zip) |

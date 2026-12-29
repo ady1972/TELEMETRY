@@ -23,9 +23,10 @@ class InventoryTests(unittest.TestCase):
             'signed-v4/RLCD_MONO_42/pitwall/GOATS-RLCD_MONO_42-RC3.9.7-PitWall.bin',
             'signed-v4/GUITION_43/standard/GOATS-GUITION_43-1.0.23.bin',
             'signed-v4/OSPTEK_TOUCH_42/standard/GOATS-OSPTEK_TOUCH_42-0.0.11.bin')
+        # Use maintained package paths; the older bundles moved to old versions/.
         main=tree(PATH,'firmware/osptek-rlcd-42-touch/GOATS_OSPTEK_V004/download/GOATS_OSPTEK_V004.factory.bin',
-            'windows/old versions/v5.4.15.27-burst4/firmware/GOATS-RLCD_MONO_42-RC3.9.6-PitWall.bin',
-            'windows/old versions/v5.4.15.32-burst4/firmware/GOATS-RLCD_MONO_42-RC3.9.6-PitWall.bin')
+            'windows/v5.4.15.38-burst4/firmware/GOATS-RLCD_MONO_42-RC3.9.6-PitWall.bin',
+            'windows/v5.4.15.39-burst4/firmware/GOATS-RLCD_MONO_42-RC3.9.6-PitWall.bin')
         def api(path,params):
             if path.startswith('/git/trees/'):return main if path.endswith('/main') else distribution
             return [dict(commit=dict(committer=dict(date=DATE)))]
@@ -33,7 +34,7 @@ class InventoryTests(unittest.TestCase):
         self.assertEqual(len(rows),6);self.assertFalse(warning)
         self.assertEqual({r['model'] for r in rows},set(inv.MODELS))
         self.assertEqual(sum(r['version']=='RC3.9.7-PitWall' for r in rows),1)
-        self.assertEqual(next(r for r in rows if r['version']=='RC3.9.6-PitWall')['path'].split('/')[1],'v5.4.15.27-burst4')
+        self.assertEqual(next(r for r in rows if r['version']=='RC3.9.6-PitWall')['path'].split('/')[1],'v5.4.15.38-burst4')
         self.assertTrue(all(r['published_at']==DATE for r in rows))
     def test_dates_reused_only_for_identical_blob(self):
         cached=[dict(ROW,published_at=DATE)]
