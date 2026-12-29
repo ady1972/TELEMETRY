@@ -1,9 +1,9 @@
-# GOATS RLCD 4.2 RC3.9.6-PitWall-cron-C
+# GOATS RLCD 4.2 RC3.9.9-PitWall-cron-C
 
 Variante sperimentale per RLCD 4,2″ monocromatico ST7305, ESP32-S3 a 16 MB con
 MG-902. Base RC3.9.6-PitWall da `main` al commit
-`832cc417aa7fcd34df5bb249a09816651a0b2e9a`. Il nome mostrato è **RC3.9.6-PitWall-cron-C**. Nel catalogo Manager la build
-è identificata come **RC3.9.8-PitWall**. Il riferimento per continuità iTOW, perdita fix
+`832cc417aa7fcd34df5bb249a09816651a0b2e9a`. Il nome mostrato è **RC3.9.9-PitWall-cron-C**. Nel catalogo Manager la build
+è identificata come **RC3.9.9-PitWall**. Il riferimento per continuità iTOW, perdita fix
 e finestra di 80 ms è Guition Precision Pista R1, commit
 `ffad9e1d3ad951ee16346a9bad1d96bd33a1793c`, file `goats_precision.h`.
 

@@ -12,11 +12,11 @@ applicativi e gli ZIP per il Manager sono indicati separatamente.
 | Dispositivo / componente | Ultima versione | ESPHome / sorgenti e istruzioni | Binari / Manager | Stato |
 | --- | --- | --- | --- | --- |
 | Guition 4.3 | RC3.4.1 PitWall USB UI1 | [Scarica ESPHome (ZIP)](https://raw.githubusercontent.com/ady1972/TELEMETRY/main/firmware/guition-43/goats_guition_43_rc3_4_1_pitwall/download/GOATS_GUITION_43_RC3_4_1_PITWALL_UI1_ESPHOME.zip) · [File del firmware](firmware/guition-43/goats_guition_43_rc3_4_1_pitwall/) · [Note](firmware/guition-43/README.md) | [BIN applicativo](https://raw.githubusercontent.com/ady1972/TELEMETRY/main/firmware/guition-43/usb/GOATS-GUITION_43-RC3.4.1-UI1.bin) · [Manifesto SHA-256](firmware/guition-43/usb/GOATS-GUITION_43-RC3.4.1-UI1.json) | Versione ufficiale con interfaccia Racing aggiornata. Collaudo display da completare. |
-| RLCD 4.2 monocromatico | RC3.9.6-PitWall | [Scarica ESPHome (ZIP)](https://raw.githubusercontent.com/ady1972/TELEMETRY/main/firmware/rlcd-42/GOATS_RLCD_RC3_9_6_PITWALL/download/GOATS_RLCD_RC3_9_6_PITWALL_ESPHOME.zip) · [File del firmware](firmware/rlcd-42/GOATS_RLCD_RC3_9_6_PITWALL/) · [Istruzioni](firmware/rlcd-42/GOATS_RLCD_RC3_9_6_PITWALL/LEGGIMI.md) | [BIN applicativo](https://raw.githubusercontent.com/ady1972/TELEMETRY/main/windows/v5.4.15.37-burst4/firmware/GOATS-RLCD_MONO_42-RC3.9.6-PitWall.bin) · [Manifesto SHA-256](windows/v5.4.15.37-burst4/firmware/GOATS-RLCD_MONO_42-RC3.9.6-PitWall.json) | Incluso localmente nel Manager; pubblicazione signed-v4 in attesa di firma. Collaudo fisico da completare. |
+| RLCD 4.2 monocromatico | RC3.9.9-PitWall · cron-C | [Scarica ESPHome (ZIP)](https://raw.githubusercontent.com/ady1972/TELEMETRY/main/firmware/rlcd-42/GOATS_RLCD_RC3_9_6_PITWALL_CRON_C/download/GOATS-RLCD-42-cron-C-sorgenti.zip) · [Istruzioni](firmware/rlcd-42/GOATS_RLCD_RC3_9_6_PITWALL_CRON_C/LEGGIMI.md) | [BIN applicativo](https://raw.githubusercontent.com/ady1972/TELEMETRY/main/firmware/rlcd-42/GOATS_RLCD_RC3_9_6_PITWALL_CRON_C/download/GOATS-RLCD-42-cron-C.app.bin) · [ZIP Manager signed-v4](https://raw.githubusercontent.com/ady1972/TELEMETRY/rc3-usb-packages/signed-v4/RLCD_MONO_42/pitwall/GOATS-RLCD_MONO_42-RC3.9.9-PitWall.zip) · [SHA-256](firmware/rlcd-42/GOATS_RLCD_RC3_9_6_PITWALL_CRON_C/download/SHA256SUMS.txt) | Cronometraggio C per giri e settori con ripiego B. Indicazioni KEY e BOOT al bordo inferiore. Collaudo in pista da completare. |
 | Osptek RLCD 4.2 touch — PINOUT_V2 | V1.0.0 | [Scarica ESPHome (ZIP)](https://raw.githubusercontent.com/ady1972/TELEMETRY/main/firmware/osptek-rlcd-42-touch/GOATS_OSPTEK_V100/download/GOATS_OSPTEK_V100_ESPHOME.zip) · [File del firmware](firmware/osptek-rlcd-42-touch/GOATS_OSPTEK_V100/) · [Istruzioni e cablaggio](firmware/osptek-rlcd-42-touch/README.md) | [BIN factory](https://raw.githubusercontent.com/ady1972/TELEMETRY/main/firmware/osptek-rlcd-42-touch/GOATS_OSPTEK_V100/download/GOATS_OSPTEK_V100.factory.bin) · [ZIP Manager signed-v4](https://raw.githubusercontent.com/ady1972/TELEMETRY/rc3-usb-packages/signed-v4/OSPTEK_TOUCH_42/pinout-v2/GOATS-OSPTEK_TOUCH_42-1.0.0.zip) · [SHA-256](firmware/osptek-rlcd-42-touch/GOATS_OSPTEK_V100/download/SHA256SUMS.txt) | Nuovo cablaggio PINOUT_V2; compilazione e download Manager verificati, collaudo hardware da eseguire. |
 | RLCD 4.2 a tre colori | RACING DELTA TEST 02 OSPTEK BOLD | [Scarica ESPHome (ZIP)](https://raw.githubusercontent.com/ady1972/TELEMETRY/main/firmware/rlcd-42-3-colori/RACING_DELTA_TEST_02_OSPTEK_BOLD/download/RACING_DELTA_TEST_02_OSPTEK_BOLD_ESPHOME.zip) · [File del firmware](firmware/rlcd-42-3-colori/RACING_DELTA_TEST_02_OSPTEK_BOLD/) · [Istruzioni](firmware/rlcd-42-3-colori/RACING_DELTA_TEST_02_OSPTEK_BOLD/README.md) | Binari USB inclusi nello ZIP ESPHome | Variante sperimentale; leggibilità e stabilità da validare sul dispositivo. |
 | 5 pollici transflettivo | GPS DIAG3 / V0.1.0 | [Scarica ESPHome (ZIP)](https://raw.githubusercontent.com/ady1972/TELEMETRY/main/firmware/5%20pollici%20transflettivo/GOATS_5_GPS_DIAG3/download/GOATS_5_GPS_DIAG3_ESPHOME.zip) · [File del firmware](firmware/5%20pollici%20transflettivo/GOATS_5_GPS_DIAG3/) · [Istruzioni](firmware/5%20pollici%20transflettivo/GOATS_5_GPS_DIAG3/README.md) | BIN factory incluso nello ZIP ESPHome · [SHA-256](firmware/5%20pollici%20transflettivo/GOATS_5_GPS_DIAG3/download/SHA256SUMS.txt) | Diagnostico GPS, senza cronometraggio o sessioni; collaudo GNSS e display da eseguire. |
-| Manager Windows | V5.4.15.37 | [Progetto Windows](windows/v5.4.15.37-burst4/) · [Note di rilascio](windows/v5.4.15.37-burst4/README.md) | [Scarica ZIP](https://raw.githubusercontent.com/ady1972/TELEMETRY/main/windows/GOATS-RT-Manager-Windows-V5.4.15.37.zip) · [SHA-256](windows/GOATS-RT-Manager-Windows-V5.4.15.37.zip.sha256) | Pacchetto ufficiale. |
+| Manager Windows | V5.4.15.39 | [Progetto Windows](windows/v5.4.15.39-burst4/) · [Note di rilascio](windows/v5.4.15.39-burst4/README.md) | [Scarica ZIP](https://raw.githubusercontent.com/ady1972/TELEMETRY/main/windows/GOATS-RT-Manager-Windows-V5.4.15.39.zip) · [SHA-256](windows/GOATS-RT-Manager-Windows-V5.4.15.39.zip.sha256) | Pacchetto ufficiale. |
 
 Per ESPHome scaricare ed estrarre **tutto lo ZIP**, tenendo lo YAML e la
 relativa cartella di supporto affiancati. Aprire lo YAML in ESPHome Builder
@@ -26,6 +26,23 @@ cablaggio precedente sono descritte nell'indice del dispositivo.
 Le sezioni dedicate alle release precedenti più sotto restano come storico.
 
 **[Guida PDF · Firma e pubblicazione di un nuovo firmware USB](Firma-firmware-GOATS.pdf)** · Procedura PowerShell per il catalogo `signed-v4`, con esempio Guition 4.3 ID1.
+
+## Sviluppo del cronometraggio GNSS
+
+| Metodo | Come assegna il tempo al passaggio |
+| --- | --- |
+| **A** | Usa il clock monotono locale dell’ESP32 al rilevamento o alla conferma dell’attraversamento. Dipende da quando il firmware elabora il campione. |
+| **B** | Usa l’iTOW di UBX NAV-PVT del campione di attraversamento. Il passaggio è datato all’epoca GNSS del campione, con una cadenza nominale di 40 ms a 25 Hz. |
+| **C** | Stima l’iTOW all’intersezione con la linea tra due campioni GNSS validi, nella stessa sequenza e distanti al massimo 80 ms. L’interpolazione in doppia precisione conserva la frazione di millisecondo fino alla conversione per display e archivio. |
+
+Nel prototipo Guition Precision Pista R1, A era il tempo ufficiale e B e C
+servivano al confronto nei log. [Note del prototipo Guition](https://github.com/ady1972/TELEMETRY/tree/ffad9e1d3ad951ee16346a9bad1d96bd33a1793c/firmware/guition-43/sperimentale/precision-pista-r1)
+
+In **RC3.9.9-PitWall · cron-C**, C è la base ufficiale per giri e settori.
+Se manca un passaggio C valido, l’intero giro usa B quando tutti i riferimenti
+B sono disponibili. Altrimenti il giro è invalido. Il delta live confronta
+giro corrente e riferimento sulla stessa base temporale.
+
 
 ## Manager Windows ufficiale
 

@@ -27,6 +27,13 @@
     }
   },
   "RLCD_MONO_42": {
+    "RC3.9.9-PitWall": {
+      "notes": [
+        "Cronometraggio C interpolato per giri e settori con ripiego sul metodo B.",
+        "Indicazioni KEY e BOOT al bordo inferiore dei menu."
+      ],
+      "source": "firmware/rlcd-42/README.md"
+    },
     "RC3.9.8-PitWall": {
       "notes": [
         "cron-C, build sperimentale per la prova in pista.",

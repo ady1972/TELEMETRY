@@ -1,7 +1,7 @@
 # RLCD monocromatico — versione del firmware condivisa con splash e Info.
 substitutions:
-  firmware_version: "RC3.9.6-PitWall-cron-C"
-  catalog_version: "RC3.9.8-PitWall"
+  firmware_version: "RC3.9.9-PitWall-cron-C"
+  catalog_version: "RC3.9.9-PitWall"
 
 # FASE2 R12.1 - LAP TIME in alto, DELTA/BEST/VELOCITA al centro, GPS/AUTO/BAT in basso
 # GOATS RLCD V1.5 — FASE 2 R12.1 — GPS GRANDE AUTO CENTRO — 2026-11-02

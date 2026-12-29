@@ -126,7 +126,7 @@ jobs:
           if [[ "$FIRMWARE_MODEL" == OSPTEK_TOUCH_42 && "$FIRMWARE_VERSION" == 1.1.* ]]; then
             manager=v5.4.15.38-burst4
           fi
-          if [[ "$FIRMWARE_MODEL" == RLCD_MONO_42 && "$FIRMWARE_VERSION" == RC3.9.8-PitWall ]]; then
+          if [[ "$FIRMWARE_MODEL" == RLCD_MONO_42 && "$FIRMWARE_VERSION" =~ ^RC3\.9\.[89]-PitWall$ ]]; then
             manager=v5.4.15.39-burst4
           fi
           case "$manager" in
@@ -144,7 +144,7 @@ jobs:
           model = os.environ["FIRMWARE_MODEL"]
           expected_version = os.environ["FIRMWARE_VERSION"]
           channel = (catalog.channel_for_version(expected_version, model) if ((model == "OSPTEK_TOUCH_42" and expected_version.startswith("1."))
-                             or (model == "RLCD_MONO_42" and expected_version == "RC3.9.8-PitWall"))
+                             or (model == "RLCD_MONO_42" and expected_version in ("RC3.9.8-PitWall", "RC3.9.9-PitWall")))
                      else catalog.channel_for_version(expected_version))
           expected_image = (Path(os.environ["RUNNER_TEMP"]) / "firmware-app.bin").read_bytes()
           with TemporaryDirectory() as directory:
