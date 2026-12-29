@@ -10,8 +10,10 @@ from goats_firmware_releases_ui import ReleaseLoader
 from goats_firmware_changelogs import notes_for
 
 from PySide6.QtCore import QProcess, QStandardPaths, Qt
+from PySide6.QtGui import QFontDatabase, QTextCursor
 from PySide6.QtWidgets import (
     QComboBox, QFileDialog, QLabel, QLineEdit, QMessageBox, QPushButton, QTextEdit, QWidget, QHBoxLayout,
+    QVBoxLayout, QGridLayout, QSplitter, QScrollArea,
 )
 from serial.tools.list_ports import comports
 
@@ -26,23 +28,38 @@ MODEL_NAMES = {"GUITION_43": "Guition 4.3", "RLCD_MONO_42": "RLCD 4.2 monocromat
 
 
 def populate_update_page(window, layout):
-    notices = FirmwareNotices(window, layout)
+    notice_area = QWidget()
+    notice_layout = QVBoxLayout(notice_area)
+    notice_layout.setContentsMargins(0, 0, 0, 0)
+    notices = FirmwareNotices(window, notice_layout)
+    notice_actions = QHBoxLayout()
+    for button in (notices.check_button, notices.history_button):
+        notice_layout.removeWidget(button)
+        notice_actions.addWidget(button)
+    notice_layout.addLayout(notice_actions)
+    layout.addWidget(notice_area)
     window.firmware_notices = notices
     port = QComboBox()
+    port.setMinimumContentsLength(12)
+    port.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
     refresh = QPushButton("Aggiorna elenco porte")
     boot_detect = QPushButton("Leggi identità e verifica account")
     restart = QPushButton("Riavvia laptimer")
     model_label = QLabel()
+    model_label.setWordWrap(True)
     version_row = QWidget()
-    version_layout = QHBoxLayout(version_row)
+    version_layout = QGridLayout(version_row)
     version_layout.setContentsMargins(0, 0, 0, 0)
     versions = QComboBox()
     versions.setAccessibleName('Versione firmware da installare')
     versions.addItem('Ultima versione dal catalogo', None)
     releases_refresh = QPushButton('Rileggi versioni')
-    version_layout.addWidget(QLabel('Versione da installare'))
-    version_layout.addWidget(versions, 1)
-    version_layout.addWidget(releases_refresh)
+    versions.setMinimumContentsLength(10)
+    versions.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
+    version_layout.addWidget(QLabel('Versione da installare'), 0, 0, 1, 2)
+    version_layout.addWidget(versions, 1, 0)
+    version_layout.addWidget(releases_refresh, 1, 1)
+    version_layout.setColumnStretch(0, 1)
     release_loader = ReleaseLoader(window)
     window.firmware_release_loader = release_loader
     release_request = 0
@@ -58,10 +75,14 @@ def populate_update_page(window, layout):
     package.setReadOnly(True)
     package.setPlaceholderText("File firmware")
     package_version = QLabel()
-    changelog = QLabel()
-    changelog.setTextFormat(Qt.PlainText)
-    changelog.setWordWrap(True)
-    changelog.hide()
+    package_version.setWordWrap(True)
+    changelog = QTextEdit()
+    changelog.setObjectName('firmwareChangelog')
+    changelog.setReadOnly(True)
+    changelog.setAcceptRichText(False)
+    changelog.setLineWrapMode(QTextEdit.WidgetWidth)
+    changelog.setPlaceholderText('Seleziona una versione firmware per leggere le novità.')
+    changelog.setMinimumHeight(8 * changelog.fontMetrics().lineSpacing() + 32)
     comparison = QLabel()
     comparison.setWordWrap(True)
     comparison.setTextFormat(Qt.PlainText)
@@ -70,7 +91,15 @@ def populate_update_page(window, layout):
     browse = QPushButton("Apri file firmware locale")
     start = QPushButton("Aggiorna firmware via USB")
     log = QTextEdit()
+    log.setObjectName('firmwareFlashLog')
     log.setReadOnly(True)
+    log.setAcceptRichText(False)
+    log.setFont(QFontDatabase.systemFont(QFontDatabase.FixedFont))
+    log.setLineWrapMode(QTextEdit.NoWrap)
+    log.setPlaceholderText('Qui compaiono le operazioni USB e l’avanzamento della scrittura.')
+    log.setMinimumHeight(10 * log.fontMetrics().lineSpacing() + 48)
+    for editor in (changelog, log):
+        editor.setStyleSheet('QTextEdit { border: 1px solid #2b3744; border-radius: 6px; padding: 8px; }')
     process = QProcess(window)
     window.firmware_update_process = process
     process.setProcessChannelMode(QProcess.MergedChannels)
@@ -129,7 +158,7 @@ def populate_update_page(window, layout):
 
     def show_comparison(message, color=None):
         comparison.setStyleSheet(
-            f"color: {color}; font-size: 18pt; font-weight: 700;" if color else ""
+            f"color: {color}; font-size: 12pt; font-weight: 700;" if color else ""
         )
         comparison.setText(message)
 
@@ -150,7 +179,7 @@ def populate_update_page(window, layout):
         installed_matches = False
         package_version.clear()
         changelog.clear()
-        changelog.hide()
+        changelog.clear()
         show_comparison("")
         package.clear()
         update_controls()
@@ -210,8 +239,14 @@ def populate_update_page(window, layout):
         chunk = bytes(process.readAllStandardOutput())
         operation_output.extend(chunk)
         pending_output.extend(chunk)
-        log.insertPlainText(chunk.decode("utf-8", errors="replace"))
-        log.ensureCursorVisible()
+        # Append independently of the selection; let the user read older lines.
+        scroll = log.verticalScrollBar()
+        position = scroll.value()
+        follow_tail = position >= scroll.maximum() - 2
+        cursor = QTextCursor(log.document())
+        cursor.movePosition(QTextCursor.End)
+        cursor.insertText(chunk.decode("utf-8", errors="replace"))
+        scroll.setValue(scroll.maximum() if follow_tail else position)
         while b'\n' in pending_output:
             line, _, rest = pending_output.partition(b'\n')
             pending_output[:] = rest
@@ -376,7 +411,7 @@ def populate_update_page(window, layout):
 
     def show_release_notes(version):
         notes = notes_for(detected_model, version)
-        changelog.setText(f"Changelog {version} · {MODEL_NAMES[detected_model]}\n"
+        changelog.setPlainText(f"Changelog {version} · {MODEL_NAMES[detected_model]}\n"
                           + "\n".join(f"• {note}" for note in notes))
         changelog.show()
 
@@ -387,7 +422,7 @@ def populate_update_page(window, layout):
         comparison_result = ''
         package.clear()
         package_version.clear()
-        changelog.hide()
+        changelog.clear()
         selected = versions.currentData()
         if selected and selected.get('version'):
             show_release_notes(selected['version'])
@@ -455,14 +490,63 @@ def populate_update_page(window, layout):
             extra = ('--allow-downgrade',) if downgrade else ()
             launch("update", detected_model, package.text(), port.currentData(), *extra)
 
-    for widget in (QLabel("Porta USB"), port, refresh, boot_detect, restart, model_label, variant, version_row, package_version, package,
-                   download, local_pitwall, browse, changelog, comparison, start, log):
-        layout.addWidget(widget)
+    controls = QWidget()
+    controls.setMinimumWidth(320)
+    control_layout = QVBoxLayout(controls)
+    control_layout.setContentsMargins(0, 0, 8, 0)
+    control_layout.setSpacing(6)
+    control_layout.addWidget(QLabel('Porta USB'))
+    control_layout.addWidget(port)
+    connection_actions = QHBoxLayout()
+    connection_actions.addWidget(refresh)
+    connection_actions.addWidget(restart)
+    control_layout.addLayout(connection_actions)
+    for widget in (boot_detect, model_label, variant, version_row, package_version, package,
+                   download, local_pitwall, browse, comparison, start):
+        control_layout.addWidget(widget)
+    control_layout.addStretch()
+    controls_scroll = QScrollArea()
+    controls_scroll.setObjectName('firmwareControlsScroll')
+    controls_scroll.setWidgetResizable(True)
+    controls_scroll.setFrameShape(QScrollArea.NoFrame)
+    controls_scroll.setMinimumWidth(340)
+    controls_scroll.setWidget(controls)
+
+    def readout(title, editor):
+        panel = QWidget()
+        panel_layout = QVBoxLayout(panel)
+        panel_layout.setContentsMargins(0, 0, 0, 0)
+        label = QLabel(title)
+        label.setStyleSheet('font-weight: 600;')
+        panel_layout.addWidget(label)
+        panel_layout.addWidget(editor, 1)
+        return panel
+
+    readouts = QSplitter(Qt.Vertical)
+    readouts.setObjectName('firmwareReadoutSplitter')
+    readouts.setChildrenCollapsible(False)
+    readouts.setHandleWidth(8)
+    readouts.addWidget(readout('Changelog del firmware selezionato', changelog))
+    readouts.addWidget(readout('Avanzamento flash e messaggi USB', log))
+    readouts.setSizes([250, 400])
+    readouts.setStretchFactor(0, 2)
+    readouts.setStretchFactor(1, 3)
+    page_split = QSplitter(Qt.Horizontal)
+    page_split.setObjectName('firmwarePageSplitter')
+    page_split.setChildrenCollapsible(False)
+    page_split.setHandleWidth(10)
+    page_split.addWidget(controls_scroll)
+    page_split.addWidget(readouts)
+    page_split.setSizes([400, 800])
+    page_split.setStretchFactor(0, 0)
+    page_split.setStretchFactor(1, 1)
+    layout.addWidget(page_split, 1)
     process.started.connect(send_context)
     process.readyReadStandardOutput.connect(read_output)
     account.changed.connect(account_changed)
     window.firmware_controls = dict(port=port, identify=boot_detect, download=download, browse=browse,
-                                    start=start, package=package, log=log, restart=restart, versions=versions, release_refresh=releases_refresh)
+                                    start=start, package=package, log=log, restart=restart, versions=versions, release_refresh=releases_refresh,
+                                    changelog=changelog, readouts=readouts, page_split=page_split, controls_scroll=controls_scroll)
     window.firmware_account_changed = account_changed
     process.finished.connect(finished)
     process.errorOccurred.connect(failed_to_start)
@@ -473,7 +557,7 @@ def populate_update_page(window, layout):
         selected_version = None
         installed_matches = False
         package_version.clear()
-        changelog.hide()
+        changelog.clear()
         show_comparison("")
         package.clear()
         update_controls()

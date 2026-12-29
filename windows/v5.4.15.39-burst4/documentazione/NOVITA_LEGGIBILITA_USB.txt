@@ -1,0 +1,12 @@
+GOATS RT Manager V5.4.15.39 - leggibilità Firmware USB
+
+Comandi nella colonna sinistra, changelog e log del flash sulla destra.
+Riquadri multilinea visibili contemporaneamente, scorrimenti indipendenti
+e divisori trascinabili per regolare larghezza e altezza.
+
+Il log si aggiorna in fondo senza spostare la vista mentre si leggono
+messaggi precedenti. Torna in fondo per seguire i nuovi messaggi.
+Il testo dei riquadri è selezionabile e copiabile.
+
+Versione invariata: V5.4.15.39. Nessuna modifica alla logica di flash,
+downgrade, firma, autorizzazioni, protocolli o firmware.
